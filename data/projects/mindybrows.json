@@ -1,0 +1,141 @@
+{
+  "slug": "mindybrows",
+  "category": "app",
+  "order": 1,
+  "title": "MindyBrows",
+  "tagline": "Scalable booking and payment platform that automates onboarding, payment verification, and real-time communication across WhatsApp and Telegram.",
+  "description": "MindyBrows: a scalable booking and payment platform that automates onboarding, payment verification and real-time communication across WhatsApp and Telegram.",
+  "plain": "a business website where students sign up and upload their payment receipt, and the rest of the process runs on its own.",
+  "role": "Backend and full-stack engineer",
+  "status": "Live in production",
+  "stack": [
+    "Microservices",
+    "Django",
+    "WhatsApp API",
+    "Telegram API",
+    "Payments"
+  ],
+  "links": {
+    "live": "https://mindybrows.onrender.com/"
+  },
+  "cover": {
+    "src": "/img/projects/mindy_brows/hero.jpg",
+    "alt": "MindyBrows home page hero section"
+  },
+  "overview": {
+    "paragraphs": [
+      "MindyBrows is a production microservices platform built to run the day-to-day operations of a real makeup education and services business, from public-facing marketing pages to class registration, payment verification, and automated student communication across WhatsApp and Telegram.",
+      "The platform is built around automation, reliability, and reducing manual admin work. Students browse classes and services, register for a course, and upload proof of bank transfer payment directly on the site. Once an admin approves or rejects a registration, the system automatically fires off WhatsApp confirmations, sends a personalized Telegram invite link to a private class channel, and verifies channel membership, all without manual follow-up.",
+      "A background system keeps everything running smoothly by retrying failed WhatsApp messages, sending verification reminders, and re-delivering invites when needed. Admins are instantly notified of service issues by email, and students can check their registration status anytime using their transaction ID."
+    ],
+    "useCases": [
+      "Makeup class registration and payment verification",
+      "Automated multi-channel student onboarding (WhatsApp + Telegram)",
+      "Admin-driven approval workflows",
+      "Scheduled retry handling for failed notifications",
+      "Service health monitoring across distributed microservices"
+    ],
+    "status": "The public website, class registration and payment flow, admin approval system, WhatsApp and Telegram microservices, and the full background operation/data pipeline are complete and live in production.",
+    "positioning": "MindyBrows is best positioned as a real-world example of tying a central application together with independent messaging services to fully automate a service business's enrollment pipeline, built to run unattended, with built-in recovery when any one piece fails."
+  },
+  "features": [
+    {
+      "title": "Public website and class browsing",
+      "body": "Public-facing marketing pages let students browse the business's classes and services before they commit to anything.",
+      "plain": "A proper website for the business, not just a booking form."
+    },
+    {
+      "title": "Registration with payment receipt",
+      "body": "Payment is made manually by bank transfer. Students register for a course and upload their payment receipt directly during registration, so the whole sign-up happens in one place.",
+      "plain": "Pay by transfer, then upload the receipt as part of signing up."
+    },
+    {
+      "title": "Admin receipt validation",
+      "body": "An admin checks the uploaded receipt against the registration and approves or rejects it. That single decision is what sets the rest of the automation in motion.",
+      "plain": "One check from the admin and everything else follows."
+    },
+    {
+      "title": "WhatsApp confirmations",
+      "body": "As soon as a registration is decided, the system automatically sends the student a WhatsApp confirmation, with no manual follow-up.",
+      "plain": "Students hear back straight away, on the app they already use."
+    },
+    {
+      "title": "Telegram class invites",
+      "body": "Approved students automatically receive a personalized Telegram invite link to a private class channel, and the system then verifies that they actually joined.",
+      "plain": "Each student gets their own invite to the class channel, and the system checks they used it."
+    },
+    {
+      "title": "Background retries and reminders",
+      "body": "A background system retries failed WhatsApp messages, sends verification reminders and re-delivers invites when needed. Messaging runs through Celery task queues, decoupled from the business logic, so a slow or failing message never blocks a registration.",
+      "plain": "A message that fails is sent again; it never holds up a booking."
+    },
+    {
+      "title": "Admin alerts on service issues",
+      "body": "Admins are notified by email the moment a service has a problem, with health monitored across the distributed microservices.",
+      "plain": "If something breaks, the owner hears about it immediately."
+    },
+    {
+      "title": "Registration status lookup",
+      "body": "Students can check where their registration stands at any time using their transaction ID.",
+      "plain": "Fewer 'did you get my payment?' messages for the owner to answer."
+    },
+    {
+      "title": "Dashboard with all your data",
+      "body": "Every registration and receipt is kept and can be viewed and used at any time from the admin dashboard.",
+      "plain": "Nothing is lost; the owner can look anything up whenever she needs to."
+    },
+    {
+      "title": "Everything else automated",
+      "body": "Apart from the manual payment and the admin's receipt check, the pipeline runs on its own: confirmations, invites, membership checks, reminders, retries and alerts.",
+      "plain": "Only the payment itself is manual. The rest runs itself."
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/img/projects/mindy_brows/home_section.jpg",
+      "alt": "MindyBrows home page makeup section",
+      "caption": "Makeup section on the home page."
+    },
+    {
+      "src": "/img/projects/mindy_brows/home_class.jpg",
+      "alt": "Latest class shown on the home page",
+      "caption": "Latest class shown on the home page."
+    },
+    {
+      "src": "/img/projects/mindy_brows/services.jpg",
+      "alt": "MindyBrows services page",
+      "caption": "Services page."
+    },
+    {
+      "src": "/img/projects/mindy_brows/classes.jpg",
+      "alt": "MindyBrows classes page",
+      "caption": "Classes page."
+    },
+    {
+      "src": "/img/projects/mindy_brows/class_status.jpg",
+      "alt": "Class registration status page",
+      "caption": "Class registration status page."
+    },
+    {
+      "src": "/img/projects/mindy_brows/class_admin_view.jpg",
+      "alt": "Admin view of class registrations",
+      "caption": "Admin view of class registrations."
+    },
+    {
+      "src": "/img/projects/mindy_brows/class_admin_search.jpg",
+      "alt": "Admin search for class registrations",
+      "caption": "Admin search across registrations."
+    }
+  ],
+  "results": [
+    {
+      "value": "60%",
+      "label": "Reduction in administrative workload for the business owner."
+    }
+  ],
+  "testimonial": {
+    "quote": "Lekan delivered a clean and highly functional platform for my brand. The website is easy to navigate, and the automated booking and payment system significantly reduced my administrative workload. Managing student registrations is now seamless and efficient.",
+    "name": "Olamide Ojo",
+    "role": "CEO, MindyBrows, NG"
+  }
+}

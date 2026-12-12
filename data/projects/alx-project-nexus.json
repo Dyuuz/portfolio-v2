@@ -1,0 +1,60 @@
+{
+  "slug": "alx-project-nexus",
+  "category": "backend",
+  "order": 1,
+  "title": "ALX Project Nexus",
+  "tagline": "A production-grade architecture for e-commerce at scale, with clean service design, reliable order flow, and a storefront built to convert.",
+  "description": "ALX Project Nexus: a multi-vendor e-commerce platform engineered with clear separation of concerns, secure authentication flows, transactional integrity and scalability-oriented system design.",
+  "plain": "the engine of a multi-vendor online marketplace, where vendors list products and customers browse, order and check out.",
+  "role": "Backend engineer",
+  "status": "In development; payment integration in progress",
+  "facts": [{ "k": "Programme", "v": "ALX ProDev Advanced Backend Engineering" }],
+  "stack": ["Django", "PostgreSQL", "Auth Systems", "REST API", "CI/CD"],
+  "links": { "docs": "https://stockbridge-m2zc.onrender.com/api/docs", "github": "https://github.com/Dyuuz/alx-project-nexus" },
+  "cover": { "src": "/img/projects/alx_nexus/ecom_design.png", "alt": "ALX Project Nexus e-commerce design" },
+  "overview": {
+    "paragraphs": [
+      "StockBridge is a multi-vendor e-commerce platform in development, giving vendors a straightforward way to list and manage products, and giving customers a fast, reliable shopping experience from browsing to checkout. It supports product catalogs across multiple categories, vendor-managed inventory with real-time stock tracking, and a full cart-to-checkout purchase flow.",
+      "The platform is built around reliability, fair vendor access, and a smooth buying experience. Vendors can onboard, list products with pricing and discounts, and monitor stock. Customers can browse categories, manage a cart, complete checkout, and track order status and history. Payment processing is currently in active development and not yet complete."
+    ],
+    "useCases": [
+      "Multi-vendor product marketplace",
+      "Vendor inventory management",
+      "Customer checkout flow",
+      "Role-based marketplace access (customer / vendor / admin)"
+    ],
+    "status": "Customer and vendor onboarding, role-based access control, product catalog, cart, and checkout are complete. Only payment integration is in progress.",
+    "positioning": "StockBridge is best positioned as a practical foundation for vendors who want to sell online without friction, and customers who want a dependable path from browsing to a confirmed order."
+  },
+  "features": [
+    { "title": "Customer and vendor onboarding", "body": "Both customers and vendors can sign up and get started on the marketplace through their own onboarding flows.", "plain": "Buyers and sellers each have a clear way in." },
+    { "title": "Role-based access", "body": "Access is controlled by role (customer, vendor or admin), so each kind of user sees and does only what belongs to them.", "plain": "Everyone gets the right level of access, and no more." },
+    { "title": "Vendor product listings", "body": "Vendors list products with pricing and discounts across multiple categories, building up a multi-vendor catalog.", "plain": "Sellers put their products on sale and set their own prices." },
+    { "title": "Real-time stock tracking", "body": "Inventory is managed by the vendor, with stock tracked in real time so vendors can monitor what is left.", "plain": "Vendors always know how much stock they have." },
+    { "title": "Browsing by category", "body": "Customers browse a product catalog organized into categories to find what they want quickly.", "plain": "Shoppers find products without digging." },
+    { "title": "Cart and checkout", "body": "Customers manage a cart and complete checkout in a full cart-to-checkout purchase flow.", "plain": "A smooth path from picking items to placing an order." },
+    { "title": "Order status and history", "body": "After checkout, customers can track the status of an order and look back over their order history.", "plain": "Customers can see where an order is and what they bought before." },
+    { "title": "Payment processing (in progress)", "body": "Payment integration is in active development and is the one part of the purchase flow not yet complete.", "plain": "The last piece still being built." }
+  ],
+  "qualities": [
+    { "title": "Core architecture", "body": "Clear separation of concerns across the codebase, designed to stay maintainable as features are added.", "plain": "Easy to extend without breaking what exists." },
+    { "title": "Concurrency and integrity", "body": "Ordering is protected with transactional integrity, so simultaneous requests do not corrupt stock or orders.", "plain": "Two people cannot buy the same last item." },
+    { "title": "Performance", "body": "Scalability-oriented system design with attention to how the database is queried.", "plain": "Stays quick as it grows." },
+    { "title": "Reliability and security", "body": "Secure authentication flows and a CI/CD pipeline that checks changes before they ship.", "plain": "Accounts are protected and releases are safer." }
+  ],
+  "qualitiesTitle": "What it was built to get right",
+  "galleryIntro": "This project is a backend, so its interface is its interactive API documentation, shown here in two views.",
+  "gallery": [
+    { "src": "/img/projects/alx_nexus/alx_nexus2.jpg", "alt": "ALX Project Nexus API docs", "caption": "API docs." },
+    { "src": "/img/projects/alx_nexus/alx_nexus1.jpg", "alt": "ALX Project Nexus API ReDoc", "caption": "API ReDoc." }
+  ],
+  "architecture": {
+    "diagrams": [
+      { "src": "/img/projects/alx_nexus/SysArch.png", "alt": "ALX Project Nexus system architecture overview", "caption": "System architecture overview." },
+      { "src": "/img/projects/alx_nexus/ecom_design.png", "alt": "ALX Project Nexus entity relationship diagram", "caption": "Entity relationship diagram." },
+      { "src": "/img/projects/alx_nexus/UserAccount.png", "alt": "ALX Project Nexus user account lifecycle", "caption": "User account lifecycle." },
+      { "src": "/img/projects/alx_nexus/vendor_design.png", "alt": "ALX Project Nexus vendor lifecycle", "caption": "Vendor lifecycle." },
+      { "src": "/img/projects/alx_nexus/BankAccount.jpg", "alt": "ALX Project Nexus bank info lifecycle", "caption": "Bank info lifecycle." }
+    ]
+  }
+}

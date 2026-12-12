@@ -1,0 +1,52 @@
+{
+  "slug": "techscape",
+  "category": "app",
+  "order": 3,
+  "title": "TechScape",
+  "tagline": "A scalable tech blog platform with personalized content discovery, rich publishing tools, and a reader experience engineered for engagement.",
+  "description": "TechScape: a scalable tech blog platform with personalised content discovery, rich publishing tools and a reader experience engineered for engagement.",
+  "plain": "a tech blog where readers get recommendations based on what they like, and staff manage posts and subscribers.",
+  "role": "Full-stack engineer",
+  "status": "Live",
+  "stack": ["Django", "PostgreSQL", "CKEditor5", "CMS"],
+  "links": { "live": "https://techscape-9akf.onrender.com/", "github": "https://github.com/Dyuuz/Tech-Scape-Blog" },
+  "cover": { "src": "/img/projects/techscape/TecscapeTopics.jpg", "alt": "TechScape topics page" },
+  "overview": {
+    "paragraphs": [
+      "TechScape is a full-featured tech blog platform built to deliver curated content across software, hardware, blockchain, tech culture, and career development, with a reading experience designed around engagement and personalization. Built with Django and PostgreSQL, it supports rich-text blog posts, category-based browsing, and a full account system with email verification.",
+      "The platform is built around content discovery, reader engagement, and monetization readiness. Readers can register, verify their account by email, and personalize their experience by liking, bookmarking, and sharing posts, with a homepage feed that adapts to each user's reading habits based on their most-liked categories. Writers compose posts through a rich CKEditor interface with image uploads, and readers can subscribe to a newsletter and manage their profile, all backed by password reset and account recovery flows. An admin dashboard gives staff full control over posts, categories, and subscriber lists."
+    ],
+    "useCases": [
+      "Tech content publishing and discovery",
+      "Personalized content recommendations",
+      "Reader engagement tracking (likes, bookmarks, shares, views)",
+      "Newsletter subscriber management",
+      "Admin-driven content moderation"
+    ],
+    "status": "Account registration and email verification, blog publishing with rich-text editing, category browsing, personalized recommendations, likes/bookmarks/shares, newsletter subscription, and the admin dashboard are all complete and live.",
+    "positioning": "TechScape is best positioned as a practical foundation for a content-driven tech publication that wants reader engagement and personalization built in from day one."
+  },
+  "features": [
+    { "title": "Registration and email verification", "body": "Readers register an account and verify it by email before they can personalize their experience.", "plain": "Real, confirmed accounts rather than anonymous sign-ups." },
+    { "title": "Profiles and account recovery", "body": "Readers manage their own profile, backed by password reset and account recovery flows.", "plain": "Readers can fix their own account problems without asking for help." },
+    { "title": "Rich-text publishing", "body": "Writers compose posts in a rich CKEditor interface with image uploads, so articles are formatted properly rather than typed into a plain box.", "plain": "A real writing tool for the people who publish." },
+    { "title": "Category browsing", "body": "Content is organized across software, hardware, blockchain, tech culture and career development, so readers can browse by the topics they care about.", "plain": "Easy to find articles on a subject." },
+    { "title": "Personalized home feed", "body": "The homepage feed adapts to each reader's habits, surfacing content from the categories they like most.", "plain": "Readers see more of what they enjoy." },
+    { "title": "Likes, bookmarks, shares and views", "body": "Readers can like, bookmark and share posts, and the platform tracks reader engagement, including views.", "plain": "Readers keep what they love; the publication learns what works." },
+    { "title": "Newsletter subscription", "body": "Readers can subscribe to a newsletter, and subscriber lists are managed from the admin side.", "plain": "A direct line to the readers who want updates." },
+    { "title": "Admin dashboard", "body": "Staff get full control over posts, categories and subscriber lists, including content moderation.", "plain": "One place to run the whole publication." }
+  ],
+  "gallery": [
+    { "src": "/img/projects/techscape/today_picks.jpg", "alt": "TechScape today's picks, view 1", "caption": "Today's picks, view 1." },
+    { "src": "/img/projects/techscape/today_picks_2.jpg", "alt": "TechScape today's picks, view 2", "caption": "Today's picks, view 2." },
+    { "src": "/img/projects/techscape/recents.jpg", "alt": "TechScape recent posts, view 1", "caption": "Recent posts, view 1." },
+    { "src": "/img/projects/techscape/recents_2.jpg", "alt": "TechScape recent posts, view 2", "caption": "Recent posts, view 2." },
+    { "src": "/img/projects/techscape/post_detail.jpg", "alt": "TechScape post detail page", "caption": "Post details." },
+    { "src": "/img/projects/techscape/popular.jpg", "alt": "TechScape popular posts, view 1", "caption": "Popular posts, view 1." },
+    { "src": "/img/projects/techscape/popular_2.jpg", "alt": "TechScape popular posts, view 2", "caption": "Popular posts, view 2." },
+    { "src": "/img/projects/techscape/login_fail.jpg", "alt": "TechScape failed login", "caption": "Login failed." },
+    { "src": "/img/projects/techscape/login_success.jpg", "alt": "TechScape successful login", "caption": "Login success." },
+    { "src": "/img/projects/techscape/profile.jpg", "alt": "TechScape profile page", "caption": "Profile page." },
+    { "src": "/img/projects/techscape/admin_dashboard.jpg", "alt": "TechScape admin dashboard", "caption": "Admin dashboard." }
+  ]
+}

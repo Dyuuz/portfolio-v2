@@ -1,0 +1,49 @@
+{
+  "slug": "blocksigma",
+  "category": "app",
+  "order": 2,
+  "title": "BlockSigma",
+  "tagline": "Real-time ML crypto forecasting system with integrated data engineering and automated prediction pipelines. Processes high-frequency market signals with minimal latency.",
+  "description": "BlockSigma: a real-time ML crypto forecasting system with integrated data engineering and automated prediction pipelines, processing high-frequency market signals with minimal latency.",
+  "plain": "predicts crypto price direction over 4 and 12 hours, then publicly tracks how accurate those predictions turned out.",
+  "role": "Full-stack and data engineer",
+  "status": "Core complete; signals and email alerts ready to integrate",
+  "stack": ["FastAPI", "LSTM", "XGBoost", "ML Pipelines", "Real-Time Data", "API Integrations", "Cloud Services"],
+  "links": { "live": "https://blocksigma-vyk5.onrender.com/", "github": "https://github.com/Dyuuz/BlockSIgma" },
+  "cover": { "src": "/img/projects/blocksigma/main.jpg", "alt": "BlockSigma key features and how it works" },
+  "overview": {
+    "paragraphs": [
+      "BlockSigma is a cryptocurrency prediction system built to help traders track and anticipate price movement across active USDT trading pairs on Binance. It generates price predictions on two timeframes, 4-hour and 12-hour, using LSTM and XGBoost models trained on live market data, giving users a data-driven view of where an asset's price may be headed next.",
+      "The platform is built around accuracy, transparency, and continuous tracking. Predictions are generated on a recurring schedule and checked against real-time prices every 30 seconds to determine whether each prediction was reached. Technical indicators including RSI, MACD, StochRSI, and EMA feed into both the prediction models and a separate signal system that flags buy, sell, and hold conditions. Accuracy is tracked and summarized over time, so performance isn't just claimed, it's measurable and visible on the dashboard."
+    ],
+    "useCases": [
+      "Crypto price prediction tracking",
+      "Technical-indicator-based trading signals",
+      "Prediction accuracy monitoring",
+      "Automated asset/price data pipelines"
+    ],
+    "status": "Prediction generation (4hr/12hr), accuracy tracking and summaries, the live dashboard, and the price-tracking pipeline are complete. Trading signal generation and email notifications are ready to be integrated for use for clients.",
+    "positioning": "BlockSigma is best positioned as a practical analytics tool for traders who want model-backed price predictions with visible, trackable accuracy: not a black box, but a system that shows its own track record."
+  },
+  "features": [
+    { "title": "4-hour and 12-hour predictions", "body": "LSTM and XGBoost models trained on live market data generate price predictions on two timeframes, on a recurring schedule, across active USDT trading pairs on Binance.", "plain": "Two forecasts per coin: where the price may be in 4 hours and in 12." },
+    { "title": "Prediction checking every 30 seconds", "body": "Each prediction is checked against real-time prices every 30 seconds to determine whether it was reached.", "plain": "Every forecast is marked as hit or missed as the market moves." },
+    { "title": "Technical indicators", "body": "RSI, MACD, StochRSI and EMA feed into the prediction models and into a separate signal system.", "plain": "The forecasts are backed by the indicators traders already watch." },
+    { "title": "Buy, sell and hold signals", "body": "The signal system flags buy, sell and hold conditions from the technical indicators. Signal generation and email notifications are built and ready to be integrated for clients.", "plain": "Clear calls to act on, with email alerts ready to switch on." },
+    { "title": "Accuracy tracking and summaries", "body": "Accuracy is tracked and summarized over time and shown on the live dashboard, so performance is measurable and visible rather than just claimed.", "plain": "The system publishes its own track record." },
+    { "title": "Automated price-data pipeline", "body": "A price-tracking pipeline keeps asset and price data flowing automatically, feeding both the models and the dashboard.", "plain": "Fresh market data arrives without anyone touching it." }
+  ],
+  "gallery": [
+    { "src": "/img/projects/blocksigma/12hpage1.jpg", "alt": "BlockSigma 12-hour predictions, page 1", "caption": "12-hour predictions, page 1." },
+    { "src": "/img/projects/blocksigma/12hpage2.jpg", "alt": "BlockSigma 12-hour predictions, page 2", "caption": "12-hour predictions, page 2." },
+    { "src": "/img/projects/blocksigma/4hpage1.jpg", "alt": "BlockSigma 4-hour predictions, page 1", "caption": "4-hour predictions, page 1." },
+    { "src": "/img/projects/blocksigma/4hpage2.jpg", "alt": "BlockSigma 4-hour predictions, page 2", "caption": "4-hour predictions, page 2." },
+    { "src": "/img/projects/blocksigma/12h_data.jpg", "alt": "BlockSigma 12-hour prediction accuracy records", "caption": "12-hour prediction accuracy records." },
+    { "src": "/img/projects/blocksigma/12h_buy_data.jpg", "alt": "BlockSigma 12-hour buy prediction accuracy records", "caption": "12-hour buy prediction accuracy records." },
+    { "src": "/img/projects/blocksigma/4h_data.jpg", "alt": "BlockSigma 4-hour prediction accuracy records", "caption": "4-hour prediction accuracy records." },
+    { "src": "/img/projects/blocksigma/4h_buy_data.jpg", "alt": "BlockSigma 4-hour buy prediction accuracy records", "caption": "4-hour buy prediction accuracy records." }
+  ],
+  "results": [
+    { "value": "70%", "label": "Memory usage optimized." }
+  ]
+}
