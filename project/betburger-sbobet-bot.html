@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/CSS/styles.css">
+  <link rel="stylesheet" href="/CSS/project-app.css">
+  <link rel="stylesheet" href="/CSS/project-data.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/avatar.jpeg">
+  <title>BetBurger to Sbobet value-bet bot | Olamilekan Oyesunle</title>
+  <meta name="description" content="A Python bot that polls the BetBurger scanner, normalises and validates each value bet against configurable rules, reserves it through a bet tracker and places it on an Sbobet-powered sportsbook, with automatic session recovery, Google Sheets audit logging and a desktop config editor.">
+  <meta name="author" content="Olamilekan Oyesunle">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lekanoyesunle.com/project/betburger-sbobet-bot">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Olamilekan Oyesunle Portfolio">
+  <meta property="og:title" content="BetBurger to Sbobet value-bet bot">
+  <meta property="og:description" content="A Python bot that polls the BetBurger scanner, normalises and validates each value bet against configurable rules, reserves it through a bet tracker and places it on an Sbobet-powered sportsbook, with automatic session recovery, Google Sheets audit logging and a desktop config editor.">
+  <meta property="og:image" content="https://lekanoyesunle.com/avatar.jpeg">
+  <meta property="og:url" content="https://lekanoyesunle.com/project/betburger-sbobet-bot">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BetBurger to Sbobet value-bet bot">
+  <meta name="twitter:description" content="A Python bot that polls the BetBurger scanner, normalises and validates each value bet against configurable rules, reserves it through a bet tracker and places it on an Sbobet-powered sportsbook, with automatic session recovery, Google Sheets audit logging and a desktop config editor.">
+  <meta name="twitter:image" content="https://lekanoyesunle.com/avatar.jpeg">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-55TB5JM8K6"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-55TB5JM8K6');</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"BetBurger to Sbobet value-bet bot","description":"A Python bot that polls the BetBurger scanner, normalises and validates each value bet against configurable rules, reserves it through a bet tracker and places it on an Sbobet-powered sportsbook, with automatic session recovery, Google Sheets audit logging and a desktop config editor.","url":"https://lekanoyesunle.com/project/betburger-sbobet-bot","image":"https://lekanoyesunle.com/avatar.jpeg","author":{"@type":"Person","name":"Olamilekan Oyesunle","url":"https://lekanoyesunle.com"}}</script>
+</head><body class="pd" data-template="data" data-depth="both">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V6a2 2 0 012-2h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.2-6.8L5.3 22H2.2l7.7-8.8L2 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="pj-progress" id="pj-progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="/" class="nav__logo" aria-label="Lekan.dev, home">Lekan<span>.dev</span></a>
+    <nav class="nav__menu" id="nav-menu" aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#projects" class="active" aria-current="page">Projects</a></li>
+        <li><a href="/#social">Social</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#testimonials">Testimonials</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--ghost nav__resume" href="/resume/LekanOyeCVJune26.pdf" download data-track="resume_download" data-track-label="Navbar Resume">Resume <svg class="ico " aria-hidden="true"><use href="#i-down"/></svg></a>
+    </nav>
+    <div class="nav__tools">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">
+        <svg class="ico ico--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="ico ico--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <button class="icon-btn nav__toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<article>
+  <header class="pd-hero">
+    <div class="container">
+      <nav class="pj-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/?cat=data#projects">Data Engineering</a><span aria-hidden="true">/</span>
+        <span aria-current="page">BetBurger to Sbobet value-bet bot</span>
+      </nav>
+      <div class="pd-hero__grid">
+        <div>
+          <p class="pd-status"><span class="pd-pulse" aria-hidden="true"></span>Live monitoring loop</p>
+          <h1 class="pd-title">BetBurger to Sbobet value-bet bot</h1>
+          <p class="pd-lede">Polls a value-bet scanner every two seconds, checks each opportunity against your rules and places the bet on a sportsbook, recovering from expired sessions on its own.</p>
+          <ul class="chips "><li>Python</li><li>asyncio</li><li>aiohttp</li><li>httpx</li><li>Playwright</li><li>RapidFuzz</li><li>Google Sheets API</li><li>PySide6</li></ul>
+          <div class="pa-actions"><a class="btn btn--ghost" href="#pipeline">See how it works <svg class="ico " aria-hidden="true"><use href="#i-down"/></svg></a></div>
+        </div>
+        <dl class="pd-sheet" aria-label="Run sheet">
+          <div class="pd-sheet__head">Run sheet</div>
+          <div><dt>Source</dt><dd>BetBurger value-bet scanner, live and prematch feeds</dd></div><div><dt>Poll cycle</dt><dd>Every 2 seconds, plus a cooldown after each placed bet</dd></div><div><dt>Placement</dt><dd>Sportsbook API with a persistent Chrome session</dd></div><div><dt>Audit</dt><dd>Every real attempt appended to a Google Sheet</dd></div><div><dt>Settings</dt><dd>Desktop config editor that writes the config file</dd></div>
+        </dl>
+      </div>
+      <ul class="pd-metrics"><li><span class="pd-metrics__v">2s</span><span class="pd-metrics__l">Scanner poll interval</span></li><li><span class="pd-metrics__v">3</span><span class="pd-metrics__l">Rules checked before any bet is allowed</span></li><li><span class="pd-metrics__v">1</span><span class="pd-metrics__l">Live session, recovered automatically</span></li><li><span class="pd-metrics__v">2</span><span class="pd-metrics__l">Feeds watched: live and prematch</span></li></ul>
+    </div>
+  </header>
+
+  <div class="pd-bar" id="pd-bar">
+    <div class="container pd-bar__inner">
+      <ul class="pd-toc" aria-label="On this page"><li><a href="#why">Why it exists</a></li><li><a href="#inout">Inputs and outputs</a></li><li><a href="#pipeline">The pipeline</a></li><li><a href="#journey">One record’s journey</a></li><li><a href="#safeguards">What can go wrong</a></li><li><a href="#internals">Under the hood</a></li><li><a href="#output">Real output</a></li><li><a href="#decisions">Design decisions</a></li></ul>
+      <div class="pd-depth" role="group" aria-label="Level of detail">
+        <span class="pd-depth__label">Show</span>
+        <button type="button" data-depth="plain" aria-pressed="false">Plain English</button>
+        <button type="button" data-depth="both" aria-pressed="true">Both</button>
+        <button type="button" data-depth="tech" aria-pressed="false">Engineering</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container pd-body">
+    <section class="pd-sec" id="why" aria-label="Why it exists">
+    <h2>Why it exists</h2>
+    <div class="pd-voices">
+      <div class="pd-voice pd-plain"><h3>The situation</h3><p>A scanner service finds bets where the odds look better than they should be. Those moments are short, and acting on them by hand is slow and inconsistent. A bot has to act quickly, but it also has to be careful: never bet on both sides of one match, never repeat a bet, and never exceed the limits set for it.</p><p>This bot does the quick part and enforces the careful part.</p></div>
+      <div class="pd-voice pd-tech"><h3>The engineering problem</h3><p>The scanner's payload does not match what the sportsbook needs, so every item has to be normalised into the sportsbook's market, bet-type code, line and odds format.</p><p>Placement needs a live authenticated session, a three-call API flow (open ticket, verify, place), and rules enforced across concurrent attempts, including when the line the ticket resolves differs from the line the scanner promised.</p></div>
+    </div></section>
+<section class="pd-sec" id="inout" aria-label="Inputs and outputs">
+    <h2>What goes in, what comes out</h2>
+    <div class="pd-io">
+      <div class="pd-io__col"><h3>Comes in</h3><ul><li>Scanner items from the live and prematch value-bet feeds</li><li>Rules from the config file: sports, leagues, bet types, odds range, stake range, limits</li><li>An authenticated sportsbook session</li></ul></div>
+      <div class="pd-io__mid" aria-hidden="true"><span>Bot</span></div>
+      <div class="pd-io__col"><h3>Goes out</h3><ul><li>Bets placed on the sportsbook</li><li>A row in Google Sheets for every real attempt, placed or rejected</li><li>A persistent record of bets used to enforce limits</li></ul></div>
+    </div></section>
+<section class="pd-sec" id="pipeline" aria-label="The pipeline">
+    <h2>The pipeline</h2>
+    <p class="pd-intro">Seven stages from scanner item to audit row. Select a stage to see what it decides and how.</p>
+    <div class="pd-pipe" data-pipe>
+      <div class="pd-pipe__rail" role="tablist" aria-label="Pipeline stages">
+        <div class="pd-pipe__line" aria-hidden="true"><i></i><i></i><i></i></div>
+        <button class="pd-node" role="tab" id="stage-tab-0" aria-controls="stage-0" aria-selected="true" tabindex="0" type="button">
+          <span class="pd-node__dot" aria-hidden="true"></span>
+          <span class="pd-node__name">Poll</span>
+          <span class="pd-node__kind">Fetch</span>
+        </button><button class="pd-node" role="tab" id="stage-tab-1" aria-controls="stage-1" aria-selected="false" tabindex="-1" type="button">
+          <span class="pd-node__dot" aria-hidden="true"></span>
+          <span class="pd-node__name">Validate</span>
+          <span class="pd-node__kind">Normalise</span>
+        </button><button class="pd-node" role="tab" id="stage-tab-2" aria-controls="stage-2" aria-selected="false" tabindex="-1" type="button">
+          <span class="pd-node__dot" aria-hidden="true"></span>
+          <span class="pd-node__name">Reserve</span>
+          <span class="pd-node__kind">Guard</span>
+        </button><button class="pd-node" role="tab" id="stage-tab-3" aria-controls="stage-3" aria-selected="false" tabindex="-1" type="button">
+          <span class="pd-node__dot" aria-hidden="true"></span>
+          <span class="pd-node__name">Open ticket</span>
+          <span class="pd-node__kind">Quote</span>
+        </button><button class="pd-node" role="tab" id="stage-tab-4" aria-controls="stage-4" aria-selected="false" tabindex="-1" type="button">
+          <span class="pd-node__dot" aria-hidden="true"></span>
+          <span class="pd-node__name">Verify</span>
+          <span class="pd-node__kind">Check</span>
+        </button><button class="pd-node" role="tab" id="stage-tab-5" aria-controls="stage-5" aria-selected="false" tabindex="-1" type="button">
+          <span class="pd-node__dot" aria-hidden="true"></span>
+          <span class="pd-node__name">Place</span>
+          <span class="pd-node__kind">Execute</span>
+        </button><button class="pd-node" role="tab" id="stage-tab-6" aria-controls="stage-6" aria-selected="false" tabindex="-1" type="button">
+          <span class="pd-node__dot" aria-hidden="true"></span>
+          <span class="pd-node__name">Record</span>
+          <span class="pd-node__kind">Audit</span>
+        </button>
+      </div>
+      <div class="pd-stages">
+        <section class="pd-stage" role="tabpanel" id="stage-0" aria-labelledby="stage-tab-0" >
+          <header class="pd-stage__head">
+            <h3>Poll</h3>
+            <code class="pd-file">clients/betburger_client.py</code>
+          </header>
+          <p class="pd-stage__plain pd-plain">Asks the scanner for fresh opportunities every couple of seconds and keeps only the ones for the sportsbook being used.</p>
+          <ul class="pd-stage__tech pd-tech"><li>One pooled <code>aiohttp</code> session. The live and prematch feeds are requested concurrently, and either can be switched off in the config.</li><li>The response shape varies by endpoint, so items are normalised from a list or from a <code>bets</code>, <code>items</code> or <code>results</code> key, then filtered by bookmaker id.</li><li>After a bet is placed, the loop holds for a configurable cooldown before it looks again.</li></ul>
+          <p class="pd-emits"><span>Hands on</span> raw scanner items</p>
+        </section><section class="pd-stage" role="tabpanel" id="stage-1" aria-labelledby="stage-tab-1" hidden>
+          <header class="pd-stage__head">
+            <h3>Validate</h3>
+            <code class="pd-file">services/data_parser.py</code>
+          </header>
+          <p class="pd-stage__plain pd-plain">Checks each opportunity against your rules and translates it into the sportsbook's own language. Anything outside the rules is dropped here.</p>
+          <ul class="pd-stage__tech pd-tech"><li>Rejects unsupported sports, leagues outside the whitelist or on the blacklist (matched with fuzzy scoring on normalised names), and prematch games outside the allowed time window.</li><li>Maps the scanner's market and period to a bet-type code and checks it against the allowed list. Only regular time and first half are backable; other periods are deliberately left unclassified instead of guessed.</li><li>Converts odds between formats, checks them against the configured range, and generates a stake within the allowed range, rounded to the configured step.</li></ul>
+          <p class="pd-emits"><span>Hands on</span> a sportsbook-ready item</p>
+        </section><section class="pd-stage" role="tabpanel" id="stage-2" aria-labelledby="stage-tab-2" hidden>
+          <header class="pd-stage__head">
+            <h3>Reserve</h3>
+            <code class="pd-file">services/bet_tracker.py</code>
+          </header>
+          <p class="pd-stage__plain pd-plain">Before touching the sportsbook, the bot checks it is allowed to place this bet and holds a place for it.</p>
+          <ul class="pd-stage__tech pd-tech"><li>Three checks run against saved state plus in-flight reservations, under an async lock: <strong>no hedging</strong> (once one side of an event is backed, no other side ever is), <strong>no duplicates</strong> (the same bet type, line and option is never placed twice) and <strong>per-match limits</strong>.</li><li>A successful check makes an in-memory reservation. It is written to disk only on confirmed success and released on any other outcome.</li></ul>
+          <p class="pd-emits"><span>Hands on</span> a reservation, or a logged skip</p>
+        </section><section class="pd-stage" role="tabpanel" id="stage-3" aria-labelledby="stage-tab-3" hidden>
+          <header class="pd-stage__head">
+            <h3>Open ticket</h3>
+            <code class="pd-file">clients/sbobet_client.py</code>
+          </header>
+          <p class="pd-stage__plain pd-plain">Asks the sportsbook for a live quote on exactly this bet.</p>
+          <ul class="pd-stage__tech pd-tech"><li><code>openTicket</code> is called with the session's cookies using <code>httpx</code>. A missing cookie fails fast and triggers session recovery instead of a doomed request.</li><li>If the sportsbook resolves a different line from the scanner's (seen flipping sign on Asian handicap), a hook re-validates the bet type with the actual line and atomically swaps the reservation, or rejects the bet if the new type is not allowed.</li></ul>
+          <p class="pd-emits"><span>Hands on</span> a ticket with the real line and odds</p>
+        </section><section class="pd-stage" role="tabpanel" id="stage-4" aria-labelledby="stage-tab-4" hidden>
+          <header class="pd-stage__head">
+            <h3>Verify</h3>
+            <code class="pd-file">clients/sbobet_client.py</code>
+          </header>
+          <p class="pd-stage__plain pd-plain">Last look before money moves: is the stake allowed, is the price still good and is there enough balance?</p>
+          <ul class="pd-stage__tech pd-tech"><li>Validates stake against the ticket's limits, odds against the configured range and the scanner's price band, and balance against a protected minimum.</li><li>Any failed check returns a structured result with the stage and message, so nothing is left half-done.</li></ul>
+          <p class="pd-emits"><span>Hands on</span> a go or no-go</p>
+        </section><section class="pd-stage" role="tabpanel" id="stage-5" aria-labelledby="stage-tab-5" hidden>
+          <header class="pd-stage__head">
+            <h3>Place</h3>
+            <code class="pd-file">clients/sbobet_client.py</code>
+          </header>
+          <p class="pd-stage__plain pd-plain">Places the bet. If the login has expired, it signs back in rather than failing silently.</p>
+          <ul class="pd-stage__tech pd-tech"><li><code>placeBet</code> runs on the same session. The Playwright persistent Chrome profile keeps the login between runs and a live balance call confirms it is valid.</li><li>On a session error the bet attempt stops, the client walks back to the login page and signs in again, retrying without a cap. The original bet is not replayed, because the scanner item is likely stale by then; the poll loop simply picks up fresh items.</li><li>Account settings such as odds format are synchronised to match the config after login.</li></ul>
+          <p class="pd-emits"><span>Hands on</span> a placed bet, a rejection or a session recovery</p>
+        </section><section class="pd-stage" role="tabpanel" id="stage-6" aria-labelledby="stage-tab-6" hidden>
+          <header class="pd-stage__head">
+            <h3>Record</h3>
+            <code class="pd-file">services/sheets_logger.py</code>
+          </header>
+          <p class="pd-stage__plain pd-plain">Every real attempt is added to a spreadsheet, so there is always a human-readable trail.</p>
+          <ul class="pd-stage__tech pd-tech"><li>One row per attempt: date, match time, live or prematch, sport, league, event, market, line, odds, stake, max bet, bet id, status and message.</li><li>Authenticates with a service account, caches the client for the life of the process and guards it with a lock because several placements can log at once.</li><li>Early skips and session recoveries are not logged, since no real API attempt happened.</li></ul>
+          <p class="pd-emits"><span>Hands on</span> an audit row</p>
+        </section>
+      </div>
+    </div></section>
+<section class="pd-sec" id="journey" aria-label="One record’s journey">
+    <h2>Follow one opportunity through</h2>
+    <p class="pd-intro">A scanner item arrives. Here is every place it can be turned away, and why that is a good thing.</p>
+    <ol class="pd-journey">
+      <li class="pd-step ">
+        <div class="pd-step__main">
+          <p class="pd-step__text">The scanner returns a fresh value bet for this sportsbook.</p>
+          <p class="pd-step__tech pd-tech">poll_loop fetches live and prematch together every 2 seconds.</p>
+        </div>
+        <ul class="pd-branches"><li><span class="pd-if">it is for a different bookmaker</span><span class="pd-then pd-then--skip">filtered out</span></li></ul>
+      </li><li class="pd-step ">
+        <div class="pd-step__main">
+          <p class="pd-step__text">It is checked against your rules and translated.</p>
+          <p class="pd-step__tech pd-tech">data_parser.process_object</p>
+        </div>
+        <ul class="pd-branches"><li><span class="pd-if">wrong sport, league, period, time window or odds range</span><span class="pd-then pd-then--skip">rejected with a reason</span></li><li><span class="pd-if">its bet type is not on the allowed list</span><span class="pd-then pd-then--skip">rejected</span></li></ul>
+      </li><li class="pd-step ">
+        <div class="pd-step__main">
+          <p class="pd-step__text">The bot checks it is allowed to place the bet.</p>
+          <p class="pd-step__tech pd-tech">bet_tracker.reserve_bet</p>
+        </div>
+        <ul class="pd-branches"><li><span class="pd-if">the other side of this event was already backed</span><span class="pd-then pd-then--stop">skipped (no hedging)</span></li><li><span class="pd-if">the same selection was already bet</span><span class="pd-then pd-then--stop">skipped (no duplicates)</span></li><li><span class="pd-if">the per-match limit is reached</span><span class="pd-then pd-then--stop">skipped (limit)</span></li></ul>
+      </li><li class="pd-step ">
+        <div class="pd-step__main">
+          <p class="pd-step__text">A live quote is requested from the sportsbook.</p>
+          <p class="pd-step__tech pd-tech">openTicket with the session cookies</p>
+        </div>
+        <ul class="pd-branches"><li><span class="pd-if">the resolved line differs from the scanner's</span><span class="pd-then pd-then--ok">re-validated, reservation swapped or rejected</span></li><li><span class="pd-if">the session has expired</span><span class="pd-then pd-then--skip">login recovery starts, this bet is not replayed</span></li></ul>
+      </li><li class="pd-step ">
+        <div class="pd-step__main">
+          <p class="pd-step__text">Stake, price and balance are verified.</p>
+          <p class="pd-step__tech pd-tech">validate_stake, validate_odds, validate_balance</p>
+        </div>
+        <ul class="pd-branches"><li><span class="pd-if">any check fails</span><span class="pd-then pd-then--stop">reservation released, attempt logged</span></li></ul>
+      </li><li class="pd-step pd-step--end">
+        <div class="pd-step__main">
+          <p class="pd-step__text">The bet is placed, then recorded.</p>
+          <p class="pd-step__tech pd-tech">confirm_reservation writes state; log_bet appends a Sheets row; cooldown begins</p>
+        </div>
+        
+      </li>
+    </ol></section>
+<section class="pd-sec" id="safeguards" aria-label="What can go wrong">
+    <h2>What can go wrong, and what happens</h2>
+    <div class="pd-guards">
+      <article class="pd-guard">
+        <h3>Betting both sides</h3>
+        <p class="pd-guard__risk pd-plain">Backing opposing outcomes of one match locks in a loss.</p>
+        <p class="pd-guard__fix pd-tech">A hard no-hedge rule: once any option on an event id is bet, no other option on it is ever allowed.</p>
+      </article><article class="pd-guard">
+        <h3>Repeat bets</h3>
+        <p class="pd-guard__risk pd-plain">The scanner can show the same opportunity many times.</p>
+        <p class="pd-guard__fix pd-tech">The exact bet type, line and option can never be placed twice on a match.</p>
+      </article><article class="pd-guard">
+        <h3>Overlapping attempts</h3>
+        <p class="pd-guard__risk pd-plain">Two concurrent attempts could both think they are first.</p>
+        <p class="pd-guard__fix pd-tech">In-flight reservations under an async lock; written to disk only on confirmed success, released otherwise.</p>
+      </article><article class="pd-guard">
+        <h3>Expired login</h3>
+        <p class="pd-guard__risk pd-plain">The sportsbook session can lapse mid-run.</p>
+        <p class="pd-guard__fix pd-tech">Cookie preflight catches it, the client signs in again automatically and the stale bet is not replayed.</p>
+      </article><article class="pd-guard">
+        <h3>Line changes at quote time</h3>
+        <p class="pd-guard__risk pd-plain">The line the sportsbook returns can differ from the scanner's.</p>
+        <p class="pd-guard__fix pd-tech">A hook re-validates the bet type on the actual line and swaps the reservation atomically, or rejects.</p>
+      </article><article class="pd-guard">
+        <h3>Unreliable scanner shape</h3>
+        <p class="pd-guard__risk pd-plain">The payload format varies by endpoint.</p>
+        <p class="pd-guard__fix pd-tech">Items are normalised from every known response shape before anything else happens.</p>
+      </article><article class="pd-guard">
+        <h3>Low balance</h3>
+        <p class="pd-guard__risk pd-plain">Placing with insufficient funds wastes a cycle.</p>
+        <p class="pd-guard__fix pd-tech">A balance check against a protected minimum runs before every placement.</p>
+      </article><article class="pd-guard">
+        <h3>Hard-to-edit settings</h3>
+        <p class="pd-guard__risk pd-plain">A text config invites typos.</p>
+        <p class="pd-guard__fix pd-tech">A desktop editor presents each setting with the right control and writes the file for you.</p>
+      </article><article class="pd-guard">
+        <h3>Shutting down</h3>
+        <p class="pd-guard__risk pd-plain">Stopping mid-cycle could leave things half-done.</p>
+        <p class="pd-guard__fix pd-tech">Signal handlers finish the current cycle; a second signal forces an immediate exit.</p>
+      </article>
+    </div></section>
+<section class="pd-sec" id="internals" aria-label="Under the hood">
+    <h2>Under the hood</h2>
+    <p class="pd-intro pd-tech">Three clients and three services around one entry point. The tracker and logger are plain modules so each rule can be tested alone.</p>
+    <div class="pd-tree" role="table" aria-label="Project structure">
+      <div class="pd-tree__row" role="row"><code role="cell">bot.py</code><span role="cell">Entry point. Opens the sportsbook session, then runs the poll loop with a placement callback and signal handling.</span></div><div class="pd-tree__row" role="row"><code role="cell">clients/betburger_client.py</code><span role="cell">Scanner polling, response normalisation and the poll loop with cooldown.</span></div><div class="pd-tree__row" role="row"><code role="cell">clients/sbobet_client.py</code><span role="cell">Session capture, auto login, <code>openTicket</code>, validation and <code>placeBet</code> with recovery.</span></div><div class="pd-tree__row" role="row"><code role="cell">services/data_parser.py</code><span role="cell">Sport, league, period, window and odds validation; bet-type and stake building.</span></div><div class="pd-tree__row" role="row"><code role="cell">services/bet_tracker.py</code><span role="cell">No-hedge, no-duplicate and per-match limits with reservations.</span></div><div class="pd-tree__row" role="row"><code role="cell">services/sheets_logger.py</code><span role="cell">Google Sheets audit trail.</span></div><div class="pd-tree__row" role="row"><code role="cell">config.py and config.txt</code><span role="cell">Central configuration: filters, limits, odds and stake ranges, enabled feeds.</span></div><div class="pd-tree__row" role="row"><code role="cell">config_editor/</code><span role="cell">PySide6 desktop editor for the config file, with validation and hints.</span></div><div class="pd-tree__row" role="row"><code role="cell">bets.txt</code><span role="cell">Persisted bet state used to enforce limits across restarts.</span></div>
+    </div></section>
+<section class="pd-sec" id="output" aria-label="Real output">
+    <h2>What the system writes down</h2>
+    <p class="pd-intro">State is kept in readable files and a spreadsheet. These show the shape of both; identifiers are illustrative.</p>
+    <div class="pd-samples" data-samples>
+      <div class="pd-samples__tabs" role="tablist" aria-label="Output samples">
+        <button class="pd-stab" role="tab" id="sample-tab-0" aria-controls="sample-0" aria-selected="true" tabindex="0" type="button">Bet state</button><button class="pd-stab" role="tab" id="sample-tab-1" aria-controls="sample-1" aria-selected="false" tabindex="-1" type="button">Audit row</button><button class="pd-stab" role="tab" id="sample-tab-2" aria-controls="sample-2" aria-selected="false" tabindex="-1" type="button">Config shape</button>
+      </div>
+      <div class="pd-sample" role="tabpanel" id="sample-0" aria-labelledby="sample-tab-0" >
+        <div class="pd-sample__bar"><span>bets.txt</span><button class="pd-copy" type="button" data-copy aria-label="Copy Bet state"><svg class="ico " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+        <pre><code>{
+  &quot;matches&quot;: {
+    &quot;&lt;eventId&gt;:live&quot;: {
+      &quot;selections&quot;: { &quot;18:-3.5:a&quot;: 1, &quot;19:-3.5:a&quot;: 1 },
+      &quot;bet_types&quot;: { &quot;18&quot;: 2, &quot;19&quot;: 1 },
+      &quot;total&quot;: 3
+    }
+  },
+  &quot;hedge&quot;: { &quot;&lt;eventId&gt;&quot;: { &quot;a&quot;: 3 } }
+}</code></pre>
+        <p class="pd-sample__cap">Selection keys are bet type : line : option. The hedge block records which option was backed per event, so the no-hedge and no-duplicate rules still hold after a restart.</p>
+      </div><div class="pd-sample" role="tabpanel" id="sample-1" aria-labelledby="sample-tab-1" hidden>
+        <div class="pd-sample__bar"><span>Google Sheet columns</span><button class="pd-copy" type="button" data-copy aria-label="Copy Audit row"><svg class="ico " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+        <pre><code>DATE_LOGGED | MATCH_DATETIME | BET TIMING | SPORT | LEAGUE
+EVENT_NAME  | MARKET_NAME    | LINE       | ODDS TYPE | ODDS
+STAKE       | MAX BET        | BET ID     | STATUS    | MESSAGE</code></pre>
+        <p class="pd-sample__cap">One row for every real attempt, with the status and the sportsbook's message.</p>
+      </div><div class="pd-sample" role="tabpanel" id="sample-2" aria-labelledby="sample-tab-2" hidden>
+        <div class="pd-sample__bar"><span>config.txt (values illustrative)</span><button class="pd-copy" type="button" data-copy aria-label="Copy Config shape"><svg class="ico " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+        <pre><code>PREMATCH_ENABLED=true
+LIVE_ENABLED=true
+ODDS_INPUT={&quot;odds type&quot;: {...}, &quot;min&quot;: 1.6, &quot;max&quot;: 2.5}
+BETTING_LIMIT={&quot;per_match_betting&quot;: 3, &quot;betting_type&quot;: 2}
+STAKE_RANGE={&quot;min&quot;: 8, &quot;max&quot;: 12}
+INTERVAL_TIME_BETTING=30
+BET_TYPE=[&quot;FT-1X2&quot;, &quot;FT-Totals&quot;, &quot;HT-Totals&quot;, ...]</code></pre>
+        <p class="pd-sample__cap">Every rule above comes from here. Login details and API keys are kept out of the page and out of version control.</p>
+      </div>
+    </div></section>
+<section class="pd-sec" id="decisions" aria-label="Design decisions">
+    <h2>Design decisions</h2>
+    <dl class="pd-decisions">
+      <div><dt>Reserve first, then call the sportsbook</dt><dd>The tracker decides before any network call. Rejected opportunities cost nothing, and concurrent attempts cannot race each other.</dd></div><div><dt>Reservations live in memory until success</dt><dd>Disk state only ever describes bets that really happened. A failed attempt leaves no trace to clean up.</dd></div><div><dt>Do not replay a bet after recovering a session</dt><dd>By the time a login is restored the opportunity is probably gone. Waiting for the next fresh item is safer than acting on a stale one.</dd></div><div><dt>Call the sportsbook API directly</dt><dd>Using the live session's cookies with an HTTP client is faster and sturdier than automating the page, and the browser is used only for login.</dd></div><div><dt>Re-validate when the line changes</dt><dd>A flipped handicap sign can turn an allowed bet type into a forbidden one, so the rules run again on the real line.</dd></div><div><dt>A GUI for the config</dt><dd>Rules change often. A form with validation prevents the typos a text file invites.</dd></div>
+    </dl></section>
+    <p class="pd-note">This page documents the architecture and behaviour of the system. Credentials, API keys and account details are not published.</p>
+  </div>
+
+  <div class="container"><nav class="pj-pager pj-pager--one" aria-label="More projects">
+    <a class="pj-pager__card pj-pager__card--next" href="/project/blogabet-madmarket-automation">
+      <span class="pj-pager__dir">Next project <svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <span class="pj-pager__title">Blogabet to MadMarket bet automation</span>
+      <span class="pj-pager__sub">Watches a tipster feed, reads each new pick, finds the same game on a betting platform and places the matching bet, with no one at the keyboard.</span>
+    </a></nav></div>
+</article>
+<section class="pj-cta" aria-labelledby="cta-title">
+  <div class="container pj-cta__inner">
+    <div>
+      <h2 id="cta-title">Need a system that runs without supervision?</h2>
+      <p>I build real-time pipelines and automation that keep working when the network, the website or the data does not behave.</p>
+    </div>
+    <div class="pj-cta__actions">
+      <a class="btn btn--primary" href="mailto:lekanoyesunle@gmail.com?subject=Project%20enquiry">Email me <svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></a>
+      <a class="btn btn--ghost" href="/#projects">All projects</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="/" class="nav__logo">Lekan<span>.dev</span></a>
+      <p>Scalable Architectures · Clean APIs · Reliable Systems</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="/#skills">Skills</a><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#services">Services</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="footer__social">
+      <a href="https://github.com/Dyuuz" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico " aria-hidden="true"><use href="#i-github"/></svg></a>
+      <a href="https://www.linkedin.com/in/dyuuz" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico " aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+      <a href="https://x.com/PearlAviz" target="_blank" rel="noopener" aria-label="X"><svg class="ico " aria-hidden="true"><use href="#i-x"/></svg></a>
+      <a href="mailto:lekanoyesunle@gmail.com" aria-label="Email"><svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></a>
+    </div>
+  </div>
+  <div class="container footer__legal">© 2026 Oyesunle Olamilekan</div>
+</footer>
+<script src="/JS/project.js"></script>
+</body>
+</html>
