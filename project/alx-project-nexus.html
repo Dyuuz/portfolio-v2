@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/CSS/styles.css">
+  <link rel="stylesheet" href="/CSS/project-app.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/avatar.jpeg">
+  <title>ALX Project Nexus | Olamilekan Oyesunle</title>
+  <meta name="description" content="ALX Project Nexus: a multi-vendor e-commerce platform engineered with clear separation of concerns, secure authentication flows, transactional integrity and scalability-oriented system design.">
+  <meta name="author" content="Olamilekan Oyesunle">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lekanoyesunle.com/project/alx-project-nexus">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Olamilekan Oyesunle Portfolio">
+  <meta property="og:title" content="ALX Project Nexus">
+  <meta property="og:description" content="ALX Project Nexus: a multi-vendor e-commerce platform engineered with clear separation of concerns, secure authentication flows, transactional integrity and scalability-oriented system design.">
+  <meta property="og:image" content="https://lekanoyesunle.com/img/projects/alx_nexus/ecom_design.png">
+  <meta property="og:url" content="https://lekanoyesunle.com/project/alx-project-nexus">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ALX Project Nexus">
+  <meta name="twitter:description" content="ALX Project Nexus: a multi-vendor e-commerce platform engineered with clear separation of concerns, secure authentication flows, transactional integrity and scalability-oriented system design.">
+  <meta name="twitter:image" content="https://lekanoyesunle.com/img/projects/alx_nexus/ecom_design.png">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-55TB5JM8K6"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-55TB5JM8K6');</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"ALX Project Nexus","description":"ALX Project Nexus: a multi-vendor e-commerce platform engineered with clear separation of concerns, secure authentication flows, transactional integrity and scalability-oriented system design.","url":"https://lekanoyesunle.com/project/alx-project-nexus","image":"https://lekanoyesunle.com/img/projects/alx_nexus/ecom_design.png","author":{"@type":"Person","name":"Olamilekan Oyesunle","url":"https://lekanoyesunle.com"}}</script>
+</head><body class="pa" data-template="app">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V6a2 2 0 012-2h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.2-6.8L5.3 22H2.2l7.7-8.8L2 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="pj-progress" id="pj-progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="/" class="nav__logo" aria-label="Lekan.dev, home">Lekan<span>.dev</span></a>
+    <nav class="nav__menu" id="nav-menu" aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#projects" class="active" aria-current="page">Projects</a></li>
+        <li><a href="/#social">Social</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#testimonials">Testimonials</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--ghost nav__resume" href="/resume/LekanOyeCVJune26.pdf" download data-track="resume_download" data-track-label="Navbar Resume">Resume <svg class="ico " aria-hidden="true"><use href="#i-down"/></svg></a>
+    </nav>
+    <div class="nav__tools">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">
+        <svg class="ico ico--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="ico ico--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <button class="icon-btn nav__toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<article>
+  <header class="pa-hero">
+    <div class="container">
+      <nav class="pj-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/?cat=backend#projects">Backend Services</a><span aria-hidden="true">/</span>
+        <span aria-current="page">ALX Project Nexus</span>
+      </nav>
+      <div class="pa-hero__grid">
+        <div class="pa-hero__copy">
+          <h1 class="pa-title">ALX Project Nexus</h1>
+          <p class="pa-lede">A production-grade architecture for e-commerce at scale, with clean service design, reliable order flow, and a storefront built to convert.</p>
+          <p class="pa-plain"><strong>In short:</strong> the engine of a multi-vendor online marketplace, where vendors list products and customers browse, order and check out.</p>
+          <div class="pa-actions"><a class="btn btn--primary" href="https://stockbridge-m2zc.onrender.com/api/docs" target="_blank" rel="noopener" data-track="project_link" data-track-label="alx-project-nexus:docs">Open API docs <svg class="ico " aria-hidden="true"><use href="#i-ext"/></svg></a>
+<a class="btn btn--ghost" href="https://github.com/Dyuuz/alx-project-nexus" target="_blank" rel="noopener" data-track="project_link" data-track-label="alx-project-nexus:github">View source <svg class="ico " aria-hidden="true"><use href="#i-github"/></svg></a></div>
+        </div>
+        <dl class="pa-facts">
+          <div><dt>Type</dt><dd>Backend Service</dd></div><div><dt>My role</dt><dd>Backend engineer</dd></div><div><dt>Status</dt><dd>In development; payment integration in progress</dd></div><div><dt>Programme</dt><dd>ALX ProDev Advanced Backend Engineering</dd></div>
+          <div class="pa-facts__stack"><dt>Built with</dt><dd><ul class="chips chips--accent"><li>Django</li><li>PostgreSQL</li><li>Auth Systems</li><li>REST API</li><li>CI/CD</li></ul></dd></div>
+        </dl>
+      </div>
+      <figure class="pa-cover"><div class="pa-cover__bar" aria-hidden="true"><i></i><i></i><i></i><span>stockbridge-m2zc.onrender.com/api/docs</span></div><div class="pa-cover__img"><img class="" src="/img/projects/alx_nexus/ecom_design.png" alt="ALX Project Nexus e-commerce design" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></div></figure>
+    </div>
+  </header>
+
+  <div class="container pa-layout">
+    <aside class="pa-rail" aria-label="On this page">
+      <p class="pa-rail__title">On this page</p>
+      <ul class="pa-toc"><li><a href="#overview">Overview</a></li><li><a href="#features">What it does</a></li><li><a href="#engineering">Engineering focus</a></li><li><a href="#interface">User Interface</a></li><li><a href="#architecture">How it is built</a></li></ul>
+      <a class="pa-rail__back" href="/?cat=backend#projects"><svg class="ico " aria-hidden="true"><use href="#i-back"/></svg> All backend services</a>
+    </aside>
+    <div class="pa-body">
+      <section class="pa-sec" id="overview" aria-label="Overview"><h2>Project overview</h2>
+      <div class="pa-prose"><p>StockBridge is a multi-vendor e-commerce platform in development, giving vendors a straightforward way to list and manage products, and giving customers a fast, reliable shopping experience from browsing to checkout. It supports product catalogs across multiple categories, vendor-managed inventory with real-time stock tracking, and a full cart-to-checkout purchase flow.</p><p>The platform is built around reliability, fair vendor access, and a smooth buying experience. Vendors can onboard, list products with pricing and discounts, and monitor stock. Customers can browse categories, manage a cart, complete checkout, and track order status and history. Payment processing is currently in active development and not yet complete.</p></div>
+      <div class="pa-ov">
+        <div class="pa-ov__box">
+          <h3>Use cases</h3>
+          <ul class="pa-usecases"><li>Multi-vendor product marketplace</li><li>Vendor inventory management</li><li>Customer checkout flow</li><li>Role-based marketplace access (customer / vendor / admin)</li></ul>
+        </div>
+        <div class="pa-ov__box pa-ov__box--status">
+          <h3>Current status</h3>
+          <p>Customer and vendor onboarding, role-based access control, product catalog, cart, and checkout are complete. Only payment integration is in progress.</p>
+        </div>
+      </div>
+      <p class="pa-positioning">StockBridge is best positioned as a practical foundation for vendors who want to sell online without friction, and customers who want a dependable path from browsing to a confirmed order.</p></section>
+<section class="pa-sec" id="features" aria-label="What it does"><h2>What it does</h2>
+      
+      <ul class="pa-features">
+        <li class="pa-feature">
+          <h3>Customer and vendor onboarding</h3>
+          <p>Both customers and vendors can sign up and get started on the marketplace through their own onboarding flows.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Buyers and sellers each have a clear way in.</p>
+        </li><li class="pa-feature">
+          <h3>Role-based access</h3>
+          <p>Access is controlled by role (customer, vendor or admin), so each kind of user sees and does only what belongs to them.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Everyone gets the right level of access, and no more.</p>
+        </li><li class="pa-feature">
+          <h3>Vendor product listings</h3>
+          <p>Vendors list products with pricing and discounts across multiple categories, building up a multi-vendor catalog.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Sellers put their products on sale and set their own prices.</p>
+        </li><li class="pa-feature">
+          <h3>Real-time stock tracking</h3>
+          <p>Inventory is managed by the vendor, with stock tracked in real time so vendors can monitor what is left.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Vendors always know how much stock they have.</p>
+        </li><li class="pa-feature">
+          <h3>Browsing by category</h3>
+          <p>Customers browse a product catalog organized into categories to find what they want quickly.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Shoppers find products without digging.</p>
+        </li><li class="pa-feature">
+          <h3>Cart and checkout</h3>
+          <p>Customers manage a cart and complete checkout in a full cart-to-checkout purchase flow.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> A smooth path from picking items to placing an order.</p>
+        </li><li class="pa-feature">
+          <h3>Order status and history</h3>
+          <p>After checkout, customers can track the status of an order and look back over their order history.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Customers can see where an order is and what they bought before.</p>
+        </li><li class="pa-feature">
+          <h3>Payment processing (in progress)</h3>
+          <p>Payment integration is in active development and is the one part of the purchase flow not yet complete.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> The last piece still being built.</p>
+        </li>
+      </ul></section>
+<section class="pa-sec" id="engineering" aria-label="Engineering focus"><h2>What it was built to get right</h2>
+      <ul class="pa-features">
+        <li class="pa-feature">
+          <h3>Core architecture</h3>
+          <p>Clear separation of concerns across the codebase, designed to stay maintainable as features are added.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Easy to extend without breaking what exists.</p>
+        </li><li class="pa-feature">
+          <h3>Concurrency and integrity</h3>
+          <p>Ordering is protected with transactional integrity, so simultaneous requests do not corrupt stock or orders.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Two people cannot buy the same last item.</p>
+        </li><li class="pa-feature">
+          <h3>Performance</h3>
+          <p>Scalability-oriented system design with attention to how the database is queried.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Stays quick as it grows.</p>
+        </li><li class="pa-feature">
+          <h3>Reliability and security</h3>
+          <p>Secure authentication flows and a CI/CD pipeline that checks changes before they ship.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Accounts are protected and releases are safer.</p>
+        </li>
+      </ul></section>
+<section class="pa-sec" id="interface" aria-label="User Interface"><h2>User Interface</h2>
+      <p class="pa-intro">This project is a backend, so its interface is its interactive API documentation, shown here in two views.</p>
+      <div class="pa-gallery pa-gallery--ui">
+        <figure class="pa-shot"><a class="pa-shot__frame" href="/img/projects/alx_nexus/alx_nexus2.jpg" target="_blank" rel="noopener" aria-label="Open full size: ALX Project Nexus API docs"><img class="" src="/img/projects/alx_nexus/alx_nexus2.jpg" alt="ALX Project Nexus API docs" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></a><figcaption>API docs.</figcaption></figure><figure class="pa-shot"><a class="pa-shot__frame" href="/img/projects/alx_nexus/alx_nexus1.jpg" target="_blank" rel="noopener" aria-label="Open full size: ALX Project Nexus API ReDoc"><img class="" src="/img/projects/alx_nexus/alx_nexus1.jpg" alt="ALX Project Nexus API ReDoc" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></a><figcaption>API ReDoc.</figcaption></figure>
+      </div></section>
+<section class="pa-sec" id="architecture" aria-label="How it is built"><h2>How it is built</h2>
+      
+      
+      <div class="pa-gallery pa-gallery--diagrams">
+        <figure class="pa-shot"><a class="pa-shot__frame" href="/img/projects/alx_nexus/SysArch.png" target="_blank" rel="noopener" aria-label="Open full size: ALX Project Nexus system architecture overview"><img class="" src="/img/projects/alx_nexus/SysArch.png" alt="ALX Project Nexus system architecture overview" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></a><figcaption>System architecture overview.</figcaption></figure><figure class="pa-shot"><a class="pa-shot__frame" href="/img/projects/alx_nexus/ecom_design.png" target="_blank" rel="noopener" aria-label="Open full size: ALX Project Nexus entity relationship diagram"><img class="" src="/img/projects/alx_nexus/ecom_design.png" alt="ALX Project Nexus entity relationship diagram" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></a><figcaption>Entity relationship diagram.</figcaption></figure><figure class="pa-shot"><a class="pa-shot__frame" href="/img/projects/alx_nexus/UserAccount.png" target="_blank" rel="noopener" aria-label="Open full size: ALX Project Nexus user account lifecycle"><img class="" src="/img/projects/alx_nexus/UserAccount.png" alt="ALX Project Nexus user account lifecycle" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></a><figcaption>User account lifecycle.</figcaption></figure><figure class="pa-shot"><a class="pa-shot__frame" href="/img/projects/alx_nexus/vendor_design.png" target="_blank" rel="noopener" aria-label="Open full size: ALX Project Nexus vendor lifecycle"><img class="" src="/img/projects/alx_nexus/vendor_design.png" alt="ALX Project Nexus vendor lifecycle" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></a><figcaption>Vendor lifecycle.</figcaption></figure><figure class="pa-shot"><a class="pa-shot__frame" href="/img/projects/alx_nexus/BankAccount.jpg" target="_blank" rel="noopener" aria-label="Open full size: ALX Project Nexus bank info lifecycle"><img class="" src="/img/projects/alx_nexus/BankAccount.jpg" alt="ALX Project Nexus bank info lifecycle" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></a><figcaption>Bank info lifecycle.</figcaption></figure>
+      </div></section>
+    </div>
+  </div>
+
+  <div class="container"></div>
+</article>
+<section class="pj-cta" aria-labelledby="cta-title">
+  <div class="container pj-cta__inner">
+    <div>
+      <h2 id="cta-title">Need something like this built?</h2>
+      <p>I take backend systems and full-stack products from first sketch to production. Tell me what you are working on.</p>
+    </div>
+    <div class="pj-cta__actions">
+      <a class="btn btn--primary" href="mailto:lekanoyesunle@gmail.com?subject=Project%20enquiry">Email me <svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></a>
+      <a class="btn btn--ghost" href="/#projects">All projects</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="/" class="nav__logo">Lekan<span>.dev</span></a>
+      <p>Scalable Architectures · Clean APIs · Reliable Systems</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="/#skills">Skills</a><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#services">Services</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="footer__social">
+      <a href="https://github.com/Dyuuz" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico " aria-hidden="true"><use href="#i-github"/></svg></a>
+      <a href="https://www.linkedin.com/in/dyuuz" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico " aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+      <a href="https://x.com/PearlAviz" target="_blank" rel="noopener" aria-label="X"><svg class="ico " aria-hidden="true"><use href="#i-x"/></svg></a>
+      <a href="mailto:lekanoyesunle@gmail.com" aria-label="Email"><svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></a>
+    </div>
+  </div>
+  <div class="container footer__legal">© 2026 Oyesunle Olamilekan</div>
+</footer>
+<script src="/JS/project.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/CSS/styles.css">
+  <link rel="stylesheet" href="/CSS/project-app.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/avatar.jpeg">
+  <title>MindyBrows | Olamilekan Oyesunle</title>
+  <meta name="description" content="MindyBrows: a scalable booking and payment platform that automates onboarding, payment verification and real-time communication across WhatsApp and Telegram.">
+  <meta name="author" content="Olamilekan Oyesunle">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lekanoyesunle.com/project/mindybrows">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Olamilekan Oyesunle Portfolio">
+  <meta property="og:title" content="MindyBrows">
+  <meta property="og:description" content="MindyBrows: a scalable booking and payment platform that automates onboarding, payment verification and real-time communication across WhatsApp and Telegram.">
+  <meta property="og:image" content="https://lekanoyesunle.com/img/projects/mindy_brows/hero.jpg">
+  <meta property="og:url" content="https://lekanoyesunle.com/project/mindybrows">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MindyBrows">
+  <meta name="twitter:description" content="MindyBrows: a scalable booking and payment platform that automates onboarding, payment verification and real-time communication across WhatsApp and Telegram.">
+  <meta name="twitter:image" content="https://lekanoyesunle.com/img/projects/mindy_brows/hero.jpg">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-55TB5JM8K6"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-55TB5JM8K6');</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"MindyBrows","description":"MindyBrows: a scalable booking and payment platform that automates onboarding, payment verification and real-time communication across WhatsApp and Telegram.","url":"https://lekanoyesunle.com/project/mindybrows","image":"https://lekanoyesunle.com/img/projects/mindy_brows/hero.jpg","author":{"@type":"Person","name":"Olamilekan Oyesunle","url":"https://lekanoyesunle.com"}}</script>
+</head><body class="pa" data-template="app">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V6a2 2 0 012-2h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.2-6.8L5.3 22H2.2l7.7-8.8L2 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="pj-progress" id="pj-progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="/" class="nav__logo" aria-label="Lekan.dev, home">Lekan<span>.dev</span></a>
+    <nav class="nav__menu" id="nav-menu" aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#projects" class="active" aria-current="page">Projects</a></li>
+        <li><a href="/#social">Social</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#testimonials">Testimonials</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--ghost nav__resume" href="/resume/LekanOyeCVJune26.pdf" download data-track="resume_download" data-track-label="Navbar Resume">Resume <svg class="ico " aria-hidden="true"><use href="#i-down"/></svg></a>
+    </nav>
+    <div class="nav__tools">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">
+        <svg class="ico ico--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="ico ico--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <button class="icon-btn nav__toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<article>
+  <header class="pa-hero">
+    <div class="container">
+      <nav class="pj-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/?cat=fullstack#projects">Full-Stack Applications</a><span aria-hidden="true">/</span>
+        <span aria-current="page">MindyBrows</span>
+      </nav>
+      <div class="pa-hero__grid">
+        <div class="pa-hero__copy">
+          <h1 class="pa-title">MindyBrows</h1>
+          <p class="pa-lede">Scalable booking and payment platform that automates onboarding, payment verification, and real-time communication across WhatsApp and Telegram.</p>
+          <p class="pa-plain"><strong>In short:</strong> a business website where students sign up and upload their payment receipt, and the rest of the process runs on its own.</p>
+          <div class="pa-actions"><a class="btn btn--primary" href="https://mindybrows.onrender.com/" target="_blank" rel="noopener" data-track="project_link" data-track-label="mindybrows:live">Visit live site <svg class="ico " aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </div>
+        <dl class="pa-facts">
+          <div><dt>Type</dt><dd>Full-Stack Application</dd></div><div><dt>My role</dt><dd>Backend and full-stack engineer</dd></div><div><dt>Status</dt><dd>Live in production</dd></div>
+          <div class="pa-facts__stack"><dt>Built with</dt><dd><ul class="chips chips--accent"><li>Microservices</li><li>Django</li><li>WhatsApp API</li><li>Telegram API</li><li>Payments</li></ul></dd></div>
+        </dl>
+      </div>
+      <figure class="pa-cover"><div class="pa-cover__bar" aria-hidden="true"><i></i><i></i><i></i><span>mindybrows.onrender.com</span></div><div class="pa-cover__img"><img class="" src="/img/projects/mindy_brows/hero.jpg" alt="MindyBrows home page hero section" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></div></figure>
+    </div>
+  </header>
+
+  <div class="container pa-layout">
+    <aside class="pa-rail" aria-label="On this page">
+      <p class="pa-rail__title">On this page</p>
+      <ul class="pa-toc"><li><a href="#overview">Overview</a></li><li><a href="#features">What it does</a></li><li><a href="#interface">User Interface</a></li><li><a href="#results">Results</a></li><li><a href="#feedback">Client feedback</a></li></ul>
+      <a class="pa-rail__back" href="/?cat=fullstack#projects"><svg class="ico " aria-hidden="true"><use href="#i-back"/></svg> All full-stack applications</a>
+    </aside>
+    <div class="pa-body">
+      <section class="pa-sec" id="overview" aria-label="Overview"><h2>Project overview</h2>
+      <div class="pa-prose"><p>MindyBrows is a production microservices platform built to run the day-to-day operations of a real makeup education and services business, from public-facing marketing pages to class registration, payment verification, and automated student communication across WhatsApp and Telegram.</p><p>The platform is built around automation, reliability, and reducing manual admin work. Students browse classes and services, register for a course, and upload proof of bank transfer payment directly on the site. Once an admin approves or rejects a registration, the system automatically fires off WhatsApp confirmations, sends a personalized Telegram invite link to a private class channel, and verifies channel membership, all without manual follow-up.</p><p>A background system keeps everything running smoothly by retrying failed WhatsApp messages, sending verification reminders, and re-delivering invites when needed. Admins are instantly notified of service issues by email, and students can check their registration status anytime using their transaction ID.</p></div>
+      <div class="pa-ov">
+        <div class="pa-ov__box">
+          <h3>Use cases</h3>
+          <ul class="pa-usecases"><li>Makeup class registration and payment verification</li><li>Automated multi-channel student onboarding (WhatsApp + Telegram)</li><li>Admin-driven approval workflows</li><li>Scheduled retry handling for failed notifications</li><li>Service health monitoring across distributed microservices</li></ul>
+        </div>
+        <div class="pa-ov__box pa-ov__box--status">
+          <h3>Current status</h3>
+          <p>The public website, class registration and payment flow, admin approval system, WhatsApp and Telegram microservices, and the full background operation/data pipeline are complete and live in production.</p>
+        </div>
+      </div>
+      <p class="pa-positioning">MindyBrows is best positioned as a real-world example of tying a central application together with independent messaging services to fully automate a service business's enrollment pipeline, built to run unattended, with built-in recovery when any one piece fails.</p></section>
+<section class="pa-sec" id="features" aria-label="What it does"><h2>What it does</h2>
+      
+      <ul class="pa-features">
+        <li class="pa-feature">
+          <h3>Public website and class browsing</h3>
+          <p>Public-facing marketing pages let students browse the business's classes and services before they commit to anything.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> A proper website for the business, not just a booking form.</p>
+        </li><li class="pa-feature">
+          <h3>Registration with payment receipt</h3>
+          <p>Payment is made manually by bank transfer. Students register for a course and upload their payment receipt directly during registration, so the whole sign-up happens in one place.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Pay by transfer, then upload the receipt as part of signing up.</p>
+        </li><li class="pa-feature">
+          <h3>Admin receipt validation</h3>
+          <p>An admin checks the uploaded receipt against the registration and approves or rejects it. That single decision is what sets the rest of the automation in motion.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> One check from the admin and everything else follows.</p>
+        </li><li class="pa-feature">
+          <h3>WhatsApp confirmations</h3>
+          <p>As soon as a registration is decided, the system automatically sends the student a WhatsApp confirmation, with no manual follow-up.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Students hear back straight away, on the app they already use.</p>
+        </li><li class="pa-feature">
+          <h3>Telegram class invites</h3>
+          <p>Approved students automatically receive a personalized Telegram invite link to a private class channel, and the system then verifies that they actually joined.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Each student gets their own invite to the class channel, and the system checks they used it.</p>
+        </li><li class="pa-feature">
+          <h3>Background retries and reminders</h3>
+          <p>A background system retries failed WhatsApp messages, sends verification reminders and re-delivers invites when needed. Messaging runs through Celery task queues, decoupled from the business logic, so a slow or failing message never blocks a registration.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> A message that fails is sent again; it never holds up a booking.</p>
+        </li><li class="pa-feature">
+          <h3>Admin alerts on service issues</h3>
+          <p>Admins are notified by email the moment a service has a problem, with health monitored across the distributed microservices.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> If something breaks, the owner hears about it immediately.</p>
+        </li><li class="pa-feature">
+          <h3>Registration status lookup</h3>
+          <p>Students can check where their registration stands at any time using their transaction ID.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Fewer 'did you get my payment?' messages for the owner to answer.</p>
+        </li><li class="pa-feature">
+          <h3>Dashboard with all your data</h3>
+          <p>Every registration and receipt is kept and can be viewed and used at any time from the admin dashboard.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Nothing is lost; the owner can look anything up whenever she needs to.</p>
+        </li><li class="pa-feature">
+          <h3>Everything else automated</h3>
+          <p>Apart from the manual payment and the admin's receipt check, the pipeline runs on its own: confirmations, invites, membership checks, reminders, retries and alerts.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Only the payment itself is manual. The rest runs itself.</p>
+        </li>
+      </ul></section>
+<section class="pa-sec" id="interface" aria-label="User Interface"><h2>User Interface</h2>
+      
+      <div class="pa-gallery pa-gallery--ui">
+        <figure class="pa-shot"><a class="pa-shot__frame" href="/img/projects/mindy_brows/home_section.jpg" target="_blank" rel="noopener" aria-label="Open full size: MindyBrows home page makeup section"><img class="" src="/img/projects/mindy_brows/home_section.jpg" alt="MindyBrows home page makeup section" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></a><figcaption>Makeup section on the home page.</figcaption></figure><figure class="pa-shot"><a class="pa-shot__frame" href="/img/projects/mindy_brows/home_class.jpg" target="_blank" rel="noopener" aria-label="Open full size: Latest class shown on the home page"><img class="" src="/img/projects/mindy_brows/home_class.jpg" alt="Latest class shown on the home page" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></a><figcaption>Latest class shown on the home page.</figcaption></figure><figure class="pa-shot"><a class="pa-shot__frame" href="/img/projects/mindy_brows/services.jpg" target="_blank" rel="noopener" aria-label="Open full size: MindyBrows services page"><img class="" src="/img/projects/mindy_brows/services.jpg" alt="MindyBrows services page" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></a><figcaption>Services page.</figcaption></figure><figure class="pa-shot"><a class="pa-shot__frame" href="/img/projects/mindy_brows/classes.jpg" target="_blank" rel="noopener" aria-label="Open full size: MindyBrows classes page"><img class="" src="/img/projects/mindy_brows/classes.jpg" alt="MindyBrows classes page" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></a><figcaption>Classes page.</figcaption></figure><figure class="pa-shot"><a class="pa-shot__frame" href="/img/projects/mindy_brows/class_status.jpg" target="_blank" rel="noopener" aria-label="Open full size: Class registration status page"><img class="" src="/img/projects/mindy_brows/class_status.jpg" alt="Class registration status page" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></a><figcaption>Class registration status page.</figcaption></figure><figure class="pa-shot"><a class="pa-shot__frame" href="/img/projects/mindy_brows/class_admin_view.jpg" target="_blank" rel="noopener" aria-label="Open full size: Admin view of class registrations"><img class="" src="/img/projects/mindy_brows/class_admin_view.jpg" alt="Admin view of class registrations" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></a><figcaption>Admin view of class registrations.</figcaption></figure><figure class="pa-shot"><a class="pa-shot__frame" href="/img/projects/mindy_brows/class_admin_search.jpg" target="_blank" rel="noopener" aria-label="Open full size: Admin search for class registrations"><img class="" src="/img/projects/mindy_brows/class_admin_search.jpg" alt="Admin search for class registrations" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></a><figcaption>Admin search across registrations.</figcaption></figure>
+      </div></section>
+<section class="pa-sec" id="results" aria-label="Results"><h2>Results</h2>
+      <ul class="pa-results">
+        <li><span class="pa-results__v">60%</span><span class="pa-results__l">Reduction in administrative workload for the business owner.</span></li>
+      </ul></section>
+<section class="pa-sec" id="feedback" aria-label="Client feedback"><h2>Client feedback</h2>
+      <figure class="pa-quote">
+        <blockquote>Lekan delivered a clean and highly functional platform for my brand. The website is easy to navigate, and the automated booking and payment system significantly reduced my administrative workload. Managing student registrations is now seamless and efficient.</blockquote>
+        <figcaption><strong>Olamide Ojo</strong><span>CEO, MindyBrows, NG</span></figcaption>
+      </figure></section>
+    </div>
+  </div>
+
+  <div class="container"><nav class="pj-pager" aria-label="More projects">
+    <a class="pj-pager__card pj-pager__card--prev" href="/project/techscape">
+      <span class="pj-pager__dir"><svg class="ico " aria-hidden="true"><use href="#i-back"/></svg> Previous project</span>
+      <span class="pj-pager__title">TechScape</span>
+      <span class="pj-pager__sub">A scalable tech blog platform with personalized content discovery, rich publishing tools, and a reader experience engineered for engagement.</span>
+    </a>
+    <a class="pj-pager__card pj-pager__card--next" href="/project/blocksigma">
+      <span class="pj-pager__dir">Next project <svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <span class="pj-pager__title">BlockSigma</span>
+      <span class="pj-pager__sub">Real-time ML crypto forecasting system with integrated data engineering and automated prediction pipelines. Processes high-frequency market signals with minimal latency.</span>
+    </a></nav></div>
+</article>
+<section class="pj-cta" aria-labelledby="cta-title">
+  <div class="container pj-cta__inner">
+    <div>
+      <h2 id="cta-title">Need something like this built?</h2>
+      <p>I take backend systems and full-stack products from first sketch to production. Tell me what you are working on.</p>
+    </div>
+    <div class="pj-cta__actions">
+      <a class="btn btn--primary" href="mailto:lekanoyesunle@gmail.com?subject=Project%20enquiry">Email me <svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></a>
+      <a class="btn btn--ghost" href="/#projects">All projects</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="/" class="nav__logo">Lekan<span>.dev</span></a>
+      <p>Scalable Architectures · Clean APIs · Reliable Systems</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="/#skills">Skills</a><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#services">Services</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="footer__social">
+      <a href="https://github.com/Dyuuz" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico " aria-hidden="true"><use href="#i-github"/></svg></a>
+      <a href="https://www.linkedin.com/in/dyuuz" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico " aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+      <a href="https://x.com/PearlAviz" target="_blank" rel="noopener" aria-label="X"><svg class="ico " aria-hidden="true"><use href="#i-x"/></svg></a>
+      <a href="mailto:lekanoyesunle@gmail.com" aria-label="Email"><svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></a>
+    </div>
+  </div>
+  <div class="container footer__legal">© 2026 Oyesunle Olamilekan</div>
+</footer>
+<script src="/JS/project.js"></script>
+</body>
+</html>
