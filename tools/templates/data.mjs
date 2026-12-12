@@ -1,0 +1,167 @@
+// Template B: Data Engineering projects.
+// Story told in this order: why it exists -> what goes in/out -> the pipeline (interactive)
+// -> one record's journey -> what can go wrong -> internals -> real output -> decisions.
+// Each block carries a plain-English voice (.pd-plain) and an engineering voice (.pd-tech);
+// the reader can switch between them with the depth control.
+import { esc, md, icon, chips, linkButtons, head, chromeTop, chromeBottom, pager, cta, CATEGORIES } from './shared.mjs';
+
+const FONTS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap';
+
+export function renderData(p, siblings) {
+  const cat = CATEGORIES.data;
+  const S = [];
+
+  // 1. Why it exists
+  if (p.problem) S.push({ id: 'why', label: 'Why it exists', html: `
+    <h2>Why it exists</h2>
+    <div class="pd-voices">
+      <div class="pd-voice pd-plain"><h3>The situation</h3>${(p.problem.plain || []).map(t => `<p>${md(t)}</p>`).join('')}</div>
+      <div class="pd-voice pd-tech"><h3>The engineering problem</h3>${(p.problem.tech || []).map(t => `<p>${md(t)}</p>`).join('')}</div>
+    </div>` });
+
+  // 2. In -> system -> out
+  if (p.io) S.push({ id: 'inout', label: 'Inputs and outputs', html: `
+    <h2>What goes in, what comes out</h2>
+    <div class="pd-io">
+      <div class="pd-io__col"><h3>Comes in</h3><ul>${p.io.inputs.map(i => `<li>${md(i)}</li>`).join('')}</ul></div>
+      <div class="pd-io__mid" aria-hidden="true"><span>${esc(p.io.system || 'The system')}</span></div>
+      <div class="pd-io__col"><h3>Goes out</h3><ul>${p.io.outputs.map(i => `<li>${md(i)}</li>`).join('')}</ul></div>
+    </div>` });
+
+  // 3. Pipeline (the interactive centrepiece)
+  if (p.pipeline?.length) {
+    const st = p.pipeline;
+    S.push({ id: 'pipeline', label: 'The pipeline', html: `
+    <h2>The pipeline</h2>
+    <p class="pd-intro">${md(p.pipelineIntro || 'Select a stage to see what it does and how it is built.')}</p>
+    <div class="pd-pipe" data-pipe>
+      <div class="pd-pipe__rail" role="tablist" aria-label="Pipeline stages">
+        <div class="pd-pipe__line" aria-hidden="true"><i></i><i></i><i></i></div>
+        ${st.map((s, i) => `<button class="pd-node" role="tab" id="stage-tab-${i}" aria-controls="stage-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" type="button">
+          <span class="pd-node__dot" aria-hidden="true"></span>
+          <span class="pd-node__name">${esc(s.name)}</span>
+          <span class="pd-node__kind">${esc(s.kind || '')}</span>
+        </button>`).join('')}
+      </div>
+      <div class="pd-stages">
+        ${st.map((s, i) => `<section class="pd-stage" role="tabpanel" id="stage-${i}" aria-labelledby="stage-tab-${i}" ${i ? 'hidden' : ''}>
+          <header class="pd-stage__head">
+            <h3>${esc(s.name)}</h3>
+            ${s.file ? `<code class="pd-file">${esc(s.file)}</code>` : ''}
+          </header>
+          <p class="pd-stage__plain pd-plain">${md(s.plain)}</p>
+          ${s.tech?.length ? `<ul class="pd-stage__tech pd-tech">${s.tech.map(t => `<li>${md(t)}</li>`).join('')}</ul>` : ''}
+          ${s.emits ? `<p class="pd-emits"><span>Hands on</span> ${md(s.emits)}</p>` : ''}
+        </section>`).join('')}
+      </div>
+    </div>` });
+  }
+
+  // 4. One record's journey
+  if (p.journey?.length) S.push({ id: 'journey', label: 'One record’s journey', html: `
+    <h2>${esc(p.journeyTitle || 'Follow one record through')}</h2>
+    ${p.journeyIntro ? `<p class="pd-intro">${md(p.journeyIntro)}</p>` : ''}
+    <ol class="pd-journey">
+      ${p.journey.map(j => `<li class="pd-step ${j.outcome ? 'pd-step--end' : ''}">
+        <div class="pd-step__main">
+          <p class="pd-step__text">${md(j.text)}</p>
+          ${j.tech ? `<p class="pd-step__tech pd-tech">${md(j.tech)}</p>` : ''}
+        </div>
+        ${j.branches?.length ? `<ul class="pd-branches">${j.branches.map(b => `<li><span class="pd-if">${md(b.when)}</span><span class="pd-then ${b.kind ? 'pd-then--' + b.kind : ''}">${md(b.then)}</span></li>`).join('')}</ul>` : ''}
+      </li>`).join('')}
+    </ol>` });
+
+  // 5. Safeguards
+  if (p.safeguards?.length) S.push({ id: 'safeguards', label: 'What can go wrong', html: `
+    <h2>What can go wrong, and what happens</h2>
+    <div class="pd-guards">
+      ${p.safeguards.map(g => `<article class="pd-guard">
+        <h3>${esc(g.name)}</h3>
+        <p class="pd-guard__risk pd-plain">${md(g.risk)}</p>
+        <p class="pd-guard__fix pd-tech">${md(g.fix)}</p>
+      </article>`).join('')}
+    </div>` });
+
+  // 6. Internals
+  if (p.components?.length) S.push({ id: 'internals', label: 'Under the hood', html: `
+    <h2>Under the hood</h2>
+    ${p.internalsIntro ? `<p class="pd-intro pd-tech">${md(p.internalsIntro)}</p>` : ''}
+    <div class="pd-tree" role="table" aria-label="Project structure">
+      ${p.components.map(c => `<div class="pd-tree__row" role="row"><code role="cell">${esc(c.path)}</code><span role="cell">${md(c.role)}</span></div>`).join('')}
+    </div>` });
+
+  // 7. Real output
+  if (p.samples?.length) S.push({ id: 'output', label: 'Real output', html: `
+    <h2>What the system writes down</h2>
+    ${p.samplesIntro ? `<p class="pd-intro">${md(p.samplesIntro)}</p>` : ''}
+    <div class="pd-samples" data-samples>
+      <div class="pd-samples__tabs" role="tablist" aria-label="Output samples">
+        ${p.samples.map((s, i) => `<button class="pd-stab" role="tab" id="sample-tab-${i}" aria-controls="sample-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" type="button">${esc(s.label)}</button>`).join('')}
+      </div>
+      ${p.samples.map((s, i) => `<div class="pd-sample" role="tabpanel" id="sample-${i}" aria-labelledby="sample-tab-${i}" ${i ? 'hidden' : ''}>
+        <div class="pd-sample__bar"><span>${esc(s.file)}</span><button class="pd-copy" type="button" data-copy aria-label="Copy ${esc(s.label)}">${icon('copy')}<span>Copy</span></button></div>
+        <pre><code>${esc(s.code)}</code></pre>
+        ${s.caption ? `<p class="pd-sample__cap">${md(s.caption)}</p>` : ''}
+      </div>`).join('')}
+    </div>` });
+
+  // 8. Decisions
+  if (p.decisions?.length) S.push({ id: 'decisions', label: 'Design decisions', html: `
+    <h2>Design decisions</h2>
+    <dl class="pd-decisions">
+      ${p.decisions.map(d => `<div><dt>${md(d.decision)}</dt><dd>${md(d.why)}</dd></div>`).join('')}
+    </dl>` });
+
+  const toc = S.map(s => `<li><a href="#${s.id}">${esc(s.label)}</a></li>`).join('');
+
+  return head({ title: p.title, description: p.description, slug: p.slug, cssFiles: ['/CSS/project-app.css', '/CSS/project-data.css'], fonts: FONTS })
+    + chromeTop('pd', 'data-template="data" data-depth="both"') + `
+<main id="main">
+<article>
+  <header class="pd-hero">
+    <div class="container">
+      <nav class="pj-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/?cat=${cat.param}#projects">${esc(cat.label)}</a><span aria-hidden="true">/</span>
+        <span aria-current="page">${esc(p.title)}</span>
+      </nav>
+      <div class="pd-hero__grid">
+        <div>
+          <p class="pd-status"><span class="pd-pulse" aria-hidden="true"></span>${esc(p.status || 'Runs continuously')}</p>
+          <h1 class="pd-title">${esc(p.title)}</h1>
+          <p class="pd-lede">${md(p.tagline)}</p>
+          ${chips(p.stack, '')}
+          <div class="pa-actions">${linkButtons(p.links, p.slug)}${!Object.keys(p.links || {}).length ? '' : ''}<a class="btn btn--ghost" href="#pipeline">See how it works ${icon('down')}</a></div>
+        </div>
+        <dl class="pd-sheet" aria-label="Run sheet">
+          <div class="pd-sheet__head">Run sheet</div>
+          ${(p.facts || []).map(f => `<div><dt>${esc(f.k)}</dt><dd>${md(f.v)}</dd></div>`).join('')}
+        </dl>
+      </div>
+      ${p.metrics?.length ? `<ul class="pd-metrics">${p.metrics.map(m => `<li><span class="pd-metrics__v">${esc(m.value)}</span><span class="pd-metrics__l">${esc(m.label)}</span></li>`).join('')}</ul>` : ''}
+    </div>
+  </header>
+
+  <div class="pd-bar" id="pd-bar">
+    <div class="container pd-bar__inner">
+      <ul class="pd-toc" aria-label="On this page">${toc}</ul>
+      <div class="pd-depth" role="group" aria-label="Level of detail">
+        <span class="pd-depth__label">Show</span>
+        <button type="button" data-depth="plain" aria-pressed="false">Plain English</button>
+        <button type="button" data-depth="both" aria-pressed="true">Both</button>
+        <button type="button" data-depth="tech" aria-pressed="false">Engineering</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container pd-body">
+    ${S.map(s => `<section class="pd-sec" id="${s.id}" aria-label="${esc(s.label)}">${s.html}</section>`).join('\n')}
+    ${p.notes ? `<p class="pd-note">${md(p.notes)}</p>` : ''}
+  </div>
+
+  <div class="container">${pager(p, siblings)}</div>
+</article>
+${cta('Need a system that runs without supervision?', 'I build real-time pipelines and automation that keep working when the network, the website or the data does not behave.')}
+</main>
+` + chromeBottom();
+}
