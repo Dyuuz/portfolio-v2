@@ -481,22 +481,22 @@
           <div class="cards cards--grid">
             <article class="card card--tile">
               <p class="card__kicker">02 · Data Engineering · Real-Time</p>
-              <h3 class="card__title">Real-Time Sports Betting Arbitrage Engine</h3>
-              <p class="card__desc">A WebSocket-driven arbitrage detection system that streams live odds across multiple sportsbooks, matches opposing prices in real time, and auto-verifies opportunities via REST before logging them — with dual-logger observability and Google Sheets persistence.</p>
-              <p class="card__plain"><strong>In short:</strong> watches live prices across sportsbooks and flags price gaps, double-checked before they are logged.</p>
-              <ul class="chips chips--accent"><li>Python</li><li>WebSockets</li><li>REST Verification</li><li>Deduplication</li><li>Google Sheets API</li></ul>
-              <p class="card__result">3 sportsbooks, dual-verified arbs, zero duplicate triggers</p>
-              <div class="card__links"><a class="link link--main" href="/project/data-systems">See in Data Systems <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+              <h3 class="card__title">Blogabet to MadMarket Bet Automation</h3>
+              <p class="card__desc">A Python and Playwright pipeline that watches new tips on Blogabet, reads each pick, finds the same game on MadMarket and places the bet through its API — with duplicate protection, automatic retries and a record of every decision.</p>
+              <p class="card__plain"><strong>In short:</strong> spots a tipster's pick, matches the game on the betting platform and places the bet, with no one at the keyboard.</p>
+              <ul class="chips chips--accent"><li>Python</li><li>Playwright</li><li>Fuzzy Matching</li><li>REST APIs</li><li>CAPTCHA Solver</li></ul>
+              <p class="card__result">24/7 coverage, 3 sports, 2 duplicate checks, 100% of picks logged</p>
+              <div class="card__links"><a class="link link--main" href="/project/blogabet-madmarket-automation">Full breakdown<svg class="ico"><use href="#i-arrow"/></svg></a></div>
             </article>
 
             <article class="card card--tile">
-              <p class="card__kicker">03 · Data Engineering · Streaming</p>
-              <h3 class="card__title">Live Odds WebSocket Aggregator</h3>
-              <p class="card__desc">Constructs dynamic WebSocket URLs across multiple betting markets — match winner, over/under, BTTS, Asian handicap. Manages session lifecycle, reconnection logic, and price reconciliation between WebSocket streams and REST fallback endpoints to guarantee consistency under dropout.</p>
-              <p class="card__plain"><strong>In short:</strong> keeps a live price feed flowing and consistent, even when the connection drops.</p>
-              <ul class="chips chips--accent"><li>Python</li><li>WebSockets</li><li>REST Fallback</li><li>Data Reconciliation</li></ul>
-              <p class="card__result">10+ markets, auto-reconnect, WS/REST reconciliation</p>
-              <div class="card__links"><a class="link link--main" href="/project/data-systems">See in Data Systems <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+              <p class="card__kicker">03 · Data Engineering · Real-Time</p>
+              <h3 class="card__title">BetBurger to Sbobet Value-Bet Bot</h3>
+              <p class="card__desc">A Python bot that watches the BetBurger scanner, checks every value bet against your rules and places it on an Sbobet-powered sportsbook in seconds — with no hedged or repeated bets, automatic login recovery and a full Google Sheets audit trail.</p>
+              <p class="card__plain"><strong>In short:</strong> turns a value-bet scanner into bets placed in seconds, inside your rules, with no one watching the screen.</p>
+              <ul class="chips chips--accent"><li>Python</li><li>asyncio</li><li>Playwright</li><li>RapidFuzz</li><li>Google Sheets API</li></ul>
+              <p class="card__result">2s scanner polling, zero hedged or repeated bets, 100% of attempts logged</p>
+              <div class="card__links"><a class="link link--main" href="/project/betburger-sbobet-bot">Full breakdown<svg class="ico"><use href="#i-arrow"/></svg></a></div>
             </article>
 
             <article class="card card--tile card--wide">
