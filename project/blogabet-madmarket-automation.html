@@ -14,30 +14,29 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/CSS/styles.css">
   <link rel="stylesheet" href="/CSS/project-app.css">
-  <link rel="stylesheet" href="/CSS/project-data.css">
   <link rel="icon" type="image/png" sizes="32x32" href="/avatar.jpeg">
   <title>Blogabet to MadMarket bet automation | Olamilekan Oyesunle</title>
-  <meta name="description" content="A Python and Playwright pipeline that listens for new tips on Blogabet, extracts structured bet data, fuzzy-matches the event on MadMarket and places the bet through its API, with deduplication, retries and pre-live parking.">
+  <meta name="description" content="A Python and Playwright pipeline that watches new tips on Blogabet, reads each pick, finds the same game on MadMarket and places the bet through its API, with duplicate protection, automatic retries and a record of every decision.">
   <meta name="author" content="Olamilekan Oyesunle">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://lekanoyesunle.com/project/blogabet-madmarket-automation">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Olamilekan Oyesunle Portfolio">
   <meta property="og:title" content="Blogabet to MadMarket bet automation">
-  <meta property="og:description" content="A Python and Playwright pipeline that listens for new tips on Blogabet, extracts structured bet data, fuzzy-matches the event on MadMarket and places the bet through its API, with deduplication, retries and pre-live parking.">
+  <meta property="og:description" content="A Python and Playwright pipeline that watches new tips on Blogabet, reads each pick, finds the same game on MadMarket and places the bet through its API, with duplicate protection, automatic retries and a record of every decision.">
   <meta property="og:image" content="https://lekanoyesunle.com/avatar.jpeg">
   <meta property="og:url" content="https://lekanoyesunle.com/project/blogabet-madmarket-automation">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Blogabet to MadMarket bet automation">
-  <meta name="twitter:description" content="A Python and Playwright pipeline that listens for new tips on Blogabet, extracts structured bet data, fuzzy-matches the event on MadMarket and places the bet through its API, with deduplication, retries and pre-live parking.">
+  <meta name="twitter:description" content="A Python and Playwright pipeline that watches new tips on Blogabet, reads each pick, finds the same game on MadMarket and places the bet through its API, with duplicate protection, automatic retries and a record of every decision.">
   <meta name="twitter:image" content="https://lekanoyesunle.com/avatar.jpeg">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-55TB5JM8K6"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-55TB5JM8K6');</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Blogabet to MadMarket bet automation","description":"A Python and Playwright pipeline that listens for new tips on Blogabet, extracts structured bet data, fuzzy-matches the event on MadMarket and places the bet through its API, with deduplication, retries and pre-live parking.","url":"https://lekanoyesunle.com/project/blogabet-madmarket-automation","image":"https://lekanoyesunle.com/avatar.jpeg","author":{"@type":"Person","name":"Olamilekan Oyesunle","url":"https://lekanoyesunle.com"}}</script>
-</head><body class="pd" data-template="data" data-depth="both">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Blogabet to MadMarket bet automation","description":"A Python and Playwright pipeline that watches new tips on Blogabet, reads each pick, finds the same game on MadMarket and places the bet through its API, with duplicate protection, automatic retries and a record of every decision.","url":"https://lekanoyesunle.com/project/blogabet-madmarket-automation","image":"https://lekanoyesunle.com/avatar.jpeg","author":{"@type":"Person","name":"Olamilekan Oyesunle","url":"https://lekanoyesunle.com"}}</script>
+</head><body class="pa" data-template="data-v2">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -84,300 +83,239 @@
 
 <main id="main">
 <article>
-  <header class="pd-hero">
+  <header class="pa-hero dx-hero">
     <div class="container">
       <nav class="pj-crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a><span aria-hidden="true">/</span>
         <a href="/?cat=data#projects">Data Engineering</a><span aria-hidden="true">/</span>
         <span aria-current="page">Blogabet to MadMarket bet automation</span>
       </nav>
-      <div class="pd-hero__grid">
-        <div>
-          <p class="pd-status"><span class="pd-pulse" aria-hidden="true"></span>Runs continuously until stopped</p>
-          <h1 class="pd-title">Blogabet to MadMarket bet automation</h1>
-          <p class="pd-lede">Watches a tipster feed, reads each new pick, finds the same game on a betting platform and places the matching bet, with no one at the keyboard.</p>
-          <ul class="chips "><li>Python 3.11</li><li>asyncio</li><li>Playwright</li><li>Fuzzy matching</li><li>REST APIs</li><li>CAPTCHA solver API</li></ul>
-          <div class="pa-actions"><a class="btn btn--ghost" href="#pipeline">See how it works <svg class="ico " aria-hidden="true"><use href="#i-down"/></svg></a></div>
+      <div class="pa-hero__grid">
+        <div class="pa-hero__copy">
+          <p class="dx-status"><span class="dx-status__dot" aria-hidden="true"></span>Runs continuously</p>
+          <h1 class="pa-title">Blogabet to MadMarket bet automation</h1>
+          <p class="pa-lede">Follows a tipster's picks and places the matching bets for you, within seconds, with no one at the keyboard.</p>
+          <div class="pa-actions">
+            <a class="btn btn--primary" href="mailto:lekanoyesunle@gmail.com?subject=Project%20enquiry%3A%20Blogabet%20to%20MadMarket%20bet%20automation" data-track="project_enquiry" data-track-label="blogabet-madmarket-automation">Discuss a similar build <svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#what">See how it works <svg class="ico " aria-hidden="true"><use href="#i-down"/></svg></a>
+          </div>
         </div>
-        <dl class="pd-sheet" aria-label="Run sheet">
-          <div class="pd-sheet__head">Run sheet</div>
-          <div><dt>Language</dt><dd>Python 3.11, fully <code>asyncio</code></dd></div><div><dt>Browsers</dt><dd>Firefox for the tip source, Chromium for the betting platform</dd></div><div><dt>Sports</dt><dd>Football, basketball, volleyball</dd></div><div><dt>Stakes</dt><dd>Fixed amount and odds tolerance from a plain config file</dd></div><div><dt>Restarts</dt><dd>Safe: sessions and seen-lists are saved to disk</dd></div>
+        <dl class="pa-facts" aria-label="At a glance">
+          <div><dt>Type</dt><dd>Automation pipeline, built in Python</dd></div><div><dt>Reads from</dt><dd>The tipster's Blogabet feed</dd></div><div><dt>Places on</dt><dd>MadMarket betting platform</dd></div><div><dt>Covers</dt><dd>Football, basketball and volleyball</dd></div><div><dt>You control</dt><dd>Stake and price tolerance, from a plain settings file</dd></div><div><dt>You see</dt><dd>Every pick recorded with its outcome and reason</dd></div>
         </dl>
       </div>
-      <ul class="pd-metrics"><li><span class="pd-metrics__v">4</span><span class="pd-metrics__l">Concurrent workers on one event loop</span></li><li><span class="pd-metrics__v">2</span><span class="pd-metrics__l">Queues decoupling reading from betting</span></li><li><span class="pd-metrics__v">2</span><span class="pd-metrics__l">Levels of duplicate protection</span></li><li><span class="pd-metrics__v">3</span><span class="pd-metrics__l">Ways to listen: API, observer, refresh</span></li></ul>
+      <ul class="dx-results" aria-label="Results"><li>
+        <span class="dx-results__v">24/7</span>
+        <span class="dx-results__l">Runs continuously until stopped, with no one at the keyboard</span>
+      </li><li>
+        <span class="dx-results__v">2</span>
+        <span class="dx-results__l">Levels of duplicate protection, both saved so restarts never repeat a bet</span>
+      </li><li>
+        <span class="dx-results__v">3</span>
+        <span class="dx-results__l">Sports covered: football, basketball and volleyball</span>
+      </li><li>
+        <span class="dx-results__v">100%</span>
+        <span class="dx-results__l">Of picks recorded, placed or skipped, with the reason</span>
+      </li></ul>
     </div>
   </header>
 
-  <div class="pd-bar" id="pd-bar">
-    <div class="container pd-bar__inner">
-      <ul class="pd-toc" aria-label="On this page"><li><a href="#why">Why it exists</a></li><li><a href="#inout">Inputs and outputs</a></li><li><a href="#pipeline">The pipeline</a></li><li><a href="#journey">One record’s journey</a></li><li><a href="#safeguards">What can go wrong</a></li><li><a href="#internals">Under the hood</a></li><li><a href="#output">Real output</a></li><li><a href="#decisions">Design decisions</a></li></ul>
-      <div class="pd-depth" role="group" aria-label="Level of detail">
-        <span class="pd-depth__label">Show</span>
-        <button type="button" data-depth="plain" aria-pressed="false">Plain English</button>
-        <button type="button" data-depth="both" aria-pressed="true">Both</button>
-        <button type="button" data-depth="tech" aria-pressed="false">Engineering</button>
-      </div>
+  <div class="container pa-layout">
+    <aside class="pa-rail" aria-label="On this page">
+      <p class="pa-rail__title">On this page</p>
+      <ul class="pa-toc"><li><a href="#what">What it does</a></li><li><a href="#pictures">Pictures</a></li><li><a href="#solution">Problem and solution</a></li><li><a href="#benefits">Benefits</a></li><li><a href="#risks">What can go wrong</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#stack">Tech stack</a></li></ul>
+      <a class="pa-rail__back" href="/?cat=data#projects"><svg class="ico " aria-hidden="true"><use href="#i-back"/></svg> All data engineering</a>
+    </aside>
+    <div class="pa-body">
+      <section class="pa-sec" id="what" aria-label="What it does">
+    <h2>What it does</h2>
+    <p class="dx-lead">It watches a tipster's feed for new picks, reads each one, finds the same game on the betting platform and places the matching bet, then writes down what happened.</p>
+    <ol class="dx-flow"><li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">1</span>
+      <h3>Spot</h3>
+      <p>Notices a new pick on the tipster's dashboard the moment it appears.</p>
+    </li><li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">2</span>
+      <h3>Read</h3>
+      <p>Opens the pick and reads the game, market, side, line and odds.</p>
+    </li><li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">3</span>
+      <h3>Match</h3>
+      <p>Finds the same game on the betting platform, even when team names are spelled differently.</p>
+    </li><li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">4</span>
+      <h3>Place</h3>
+      <p>Places the bet with a small safety margin on the price, then records the result.</p>
+    </li></ol></section>
+<section class="pa-sec" id="pictures" aria-label="Pictures">
+    <h2>The project in pictures</h2>
+    
+    <div class="pa-gallery pa-gallery--ui">
+      <figure class="pa-shot">
+        <a class="pa-shot__frame"
+          href="/img/projects/blogabet/bot-startup.jpg"
+          target="_blank"
+          rel="noopener"
+          aria-label="Open full size: Record of bet attempts with outcome and reason">
+          <img src="/img/projects/blogabet/bot-startup.jpg"
+              alt="Record of bet attempts with outcome and reason"
+              loading="lazy"
+              decoding="async"
+              onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+        </a>
+        <figcaption>Bot startup loading playwright browsers</figcaption>
+      </figure>
+
+      <figure class="pa-shot">
+        <a class="pa-shot__frame"
+          href="/img/projects/blogabet/live-bot.jpg"
+          target="_blank"
+          rel="noopener"
+          aria-label="Open full size: The pipeline running: listening, reading and placing bets">
+          <img src="/img/projects/blogabet/live-bot.jpg"
+              alt="The pipeline running: listening, reading and placing bets"
+              loading="lazy"
+              decoding="async"
+              onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+        </a>
+        <figcaption>The pipeline running: spotting, reading and placing.</figcaption>
+      </figure>
+
+      <figure class="pa-shot">
+        <a class="pa-shot__frame"
+          href="/img/projects/blogabet/live-bet.jpg"
+          target="_blank"
+          rel="noopener"
+          aria-label="Open full size: The same game recognised across the two sites">
+          <img src="/img/projects/blogabet/live-bet.jpg"
+              alt="The same game recognised across the two sites"
+              loading="lazy"
+              decoding="async"
+              onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+        </a>
+        <figcaption>Spotted on the tipster site → matched on the betting platform → bet placed.</figcaption>
+      </figure>
     </div>
-  </div>
-
-  <div class="container pd-body">
-    <section class="pd-sec" id="why" aria-label="Why it exists">
-    <h2>Why it exists</h2>
-    <div class="pd-voices">
-      <div class="pd-voice pd-plain"><h3>The situation</h3><p>A tipster publishes picks throughout the day, and a pick is only worth acting on while the price is still good. Doing that by hand means watching a screen all day, retyping every detail into a different website, and hoping you have not already backed the same game.</p><p>This system does that whole loop on its own, and when it cannot (the game is not listed yet, the market is not supported) it says why and carries on.</p></div>
-      <div class="pd-voice pd-tech"><h3>The engineering problem</h3><p>Two websites with no shared identifiers: a tip feed that exposes a free-text pick line, and a betting platform that wants a coded bet type against its own event id.</p><p>The pipeline has to detect new picks quickly, parse inconsistent pick formats, resolve the event across different team-name spellings, place the order against an API using a logged-in browser session, and never place the same bet twice, including across restarts.</p></div>
-    </div></section>
-<section class="pd-sec" id="inout" aria-label="Inputs and outputs">
-    <h2>What goes in, what comes out</h2>
-    <div class="pd-io">
-      <div class="pd-io__col"><h3>Comes in</h3><ul><li>New paid picks on the tipster's dashboard</li><li>Each pick's detail page: event, market, selection, line, odds, kickoff</li><li>Settings: stake, odds tolerance, listen mode</li></ul></div>
-      <div class="pd-io__mid" aria-hidden="true"><span>Pipeline</span></div>
-      <div class="pd-io__col"><h3>Goes out</h3><ul><li>A bet order on the betting platform</li><li>A result record for every attempt: success, failed or skipped, with the reason</li><li>A parked list of picks to retry when the game is not listed yet</li></ul></div>
-    </div></section>
-<section class="pd-sec" id="pipeline" aria-label="The pipeline">
-    <h2>The pipeline</h2>
-    <p class="pd-intro">Seven stages, from spotting a pick to recording what happened. Select a stage; use the controls above to switch between plain English and engineering detail.</p>
-    <div class="pd-pipe" data-pipe>
-      <div class="pd-pipe__rail" role="tablist" aria-label="Pipeline stages">
-        <div class="pd-pipe__line" aria-hidden="true"><i></i><i></i><i></i></div>
-        <button class="pd-node" role="tab" id="stage-tab-0" aria-controls="stage-0" aria-selected="true" tabindex="0" type="button">
-          <span class="pd-node__dot" aria-hidden="true"></span>
-          <span class="pd-node__name">Listen</span>
-          <span class="pd-node__kind">Detect</span>
-        </button><button class="pd-node" role="tab" id="stage-tab-1" aria-controls="stage-1" aria-selected="false" tabindex="-1" type="button">
-          <span class="pd-node__dot" aria-hidden="true"></span>
-          <span class="pd-node__name">Extract</span>
-          <span class="pd-node__kind">Read</span>
-        </button><button class="pd-node" role="tab" id="stage-tab-2" aria-controls="stage-2" aria-selected="false" tabindex="-1" type="button">
-          <span class="pd-node__dot" aria-hidden="true"></span>
-          <span class="pd-node__name">Translate</span>
-          <span class="pd-node__kind">Normalise</span>
-        </button><button class="pd-node" role="tab" id="stage-tab-3" aria-controls="stage-3" aria-selected="false" tabindex="-1" type="button">
-          <span class="pd-node__dot" aria-hidden="true"></span>
-          <span class="pd-node__name">Match</span>
-          <span class="pd-node__kind">Resolve</span>
-        </button><button class="pd-node" role="tab" id="stage-tab-4" aria-controls="stage-4" aria-selected="false" tabindex="-1" type="button">
-          <span class="pd-node__dot" aria-hidden="true"></span>
-          <span class="pd-node__name">Place</span>
-          <span class="pd-node__kind">Execute</span>
-        </button><button class="pd-node" role="tab" id="stage-tab-5" aria-controls="stage-5" aria-selected="false" tabindex="-1" type="button">
-          <span class="pd-node__dot" aria-hidden="true"></span>
-          <span class="pd-node__name">Park and retry</span>
-          <span class="pd-node__kind">Recover</span>
-        </button><button class="pd-node" role="tab" id="stage-tab-6" aria-controls="stage-6" aria-selected="false" tabindex="-1" type="button">
-          <span class="pd-node__dot" aria-hidden="true"></span>
-          <span class="pd-node__name">Record</span>
-          <span class="pd-node__kind">Audit</span>
-        </button>
+</section>
+<section class="pa-sec" id="solution" aria-label="Problem and solution">
+    <h2>The problem, and the solution</h2>
+    <div class="dx-ps">
+      <div class="dx-ps__card">
+        <p class="dx-ps__tag">The problem</p>
+        <p>A tipster's picks are only worth acting on while the price is still good. Doing it by hand means watching a screen all day, retyping every detail into a second website and hoping you have not already backed the same game.</p>
       </div>
-      <div class="pd-stages">
-        <section class="pd-stage" role="tabpanel" id="stage-0" aria-labelledby="stage-tab-0" >
-          <header class="pd-stage__head">
-            <h3>Listen</h3>
-            <code class="pd-file">services/tip_listener.py</code>
-          </header>
-          <p class="pd-stage__plain pd-plain">Keeps an eye on the tipster's dashboard and spots a new paid pick the moment it appears.</p>
-          <ul class="pd-stage__tech pd-tech"><li>Three interchangeable modes: <strong>api</strong> (default) polls the dashboard's AJAX endpoint with no page reload and falls back to a refresh cycle on error; <strong>observer</strong> attaches a JavaScript <code>MutationObserver</code> for push-style detection, with a health check; <strong>refresh</strong> reloads the page on an interval.</li><li>Each pick is checked against the seen-picks file and the pending-retry list (duplicate protection, level 1) before it is queued.</li><li>Existing picks are scanned on start-up so a restart never replays history.</li></ul>
-          <p class="pd-emits"><span>Hands on</span> a <code>NEW_TIP</code> event on the tip queue</p>
-        </section><section class="pd-stage" role="tabpanel" id="stage-1" aria-labelledby="stage-tab-1" hidden>
-          <header class="pd-stage__head">
-            <h3>Extract</h3>
-            <code class="pd-file">services/data_extractor.py</code>
-          </header>
-          <p class="pd-stage__plain pd-plain">Opens the pick's own page and reads the details: which game, which market, which side, the line and the odds.</p>
-          <ul class="pd-stage__tech pd-tech"><li>Runs on a dedicated browser tab so it never disturbs the listener. A reCAPTCHA v2 challenge, when shown, is solved through a solver service and retried on failure.</li><li>Combination picks and paywalled picks are detected and skipped permanently. Only football, basketball and volleyball continue.</li><li>The pick line is parsed from several formats into <code>market_name</code>, <code>selection</code> and <code>handicap_line</code>. A fingerprint <code>event|market|selection|line|date</code> is checked against saved fingerprints (duplicate protection, level 2).</li><li>A pick is marked as seen only after a successful extraction, so a temporary failure is retried on the next run.</li></ul>
-          <p class="pd-emits"><span>Hands on</span> a <code>BET_DATA</code> event on the bet queue</p>
-        </section><section class="pd-stage" role="tabpanel" id="stage-2" aria-labelledby="stage-tab-2" hidden>
-          <header class="pd-stage__head">
-            <h3>Translate</h3>
-            <code class="pd-file">utils/parser.py</code>
-          </header>
-          <p class="pd-stage__plain pd-plain">Turns the tipster's wording into the exact bet code the betting platform understands.</p>
-          <ul class="pd-stage__tech pd-tech"><li>Per-sport builders produce the platform's bet-type string for over/under (full time and first half), Asian handicap, 1X2, Asian corners, total goals and team totals (football), and game lines, handicap and moneyline (basketball, volleyball).</li><li>Handicap text is converted to numeric values, and the Asian-handicap side is resolved by comparing the selection with the home and away names.</li><li>Unsupported markets (such as match shots or number of cards) return nothing and are recorded as skipped with the reason, rather than guessed.</li></ul>
-          <p class="pd-emits"><span>Hands on</span> a deterministic bet type, or a logged skip</p>
-        </section><section class="pd-stage" role="tabpanel" id="stage-3" aria-labelledby="stage-tab-3" hidden>
-          <header class="pd-stage__head">
-            <h3>Match</h3>
-            <code class="pd-file">services/bet_executor.py</code>
-          </header>
-          <p class="pd-stage__plain pd-plain">Finds the same game on the betting platform, even when the two sites spell the team names differently.</p>
-          <ul class="pd-stage__tech pd-tech"><li>Searches the sport page with a cleaned query, then scores candidates with <code>token_sort_ratio</code> on home, away and full title.</li><li>Three threshold sets are accepted: standard (home 50, away 50, full 65), strong home (80, 45, 65) and strong away (45, 80, 65). The asymmetry tolerates a partial name on one side when the other is near-exact.</li><li>Example: <code>FC PORTO - VFB STUTTGART</code> against <code>FC Porto vs. VfB Stuttgart</code> scores 95, 90 and 85, which is a match.</li></ul>
-          <p class="pd-emits"><span>Hands on</span> the platform's event id, or a no-match result</p>
-        </section><section class="pd-stage" role="tabpanel" id="stage-4" aria-labelledby="stage-tab-4" hidden>
-          <header class="pd-stage__head">
-            <h3>Place</h3>
-            <code class="pd-file">services/bet_executor.py</code>
-          </header>
-          <p class="pd-stage__plain pd-plain">Places the bet with a small safety margin on the price, in case it moved since the tip went out.</p>
-          <ul class="pd-stage__tech pd-tech"><li>Odds are reduced by a configurable tolerance (5% by default, so 1.849 becomes 1.757) to absorb movement between detection and placement.</li><li>Talks to the platform's betslip and order endpoints directly, using the cookies from the logged-in Chromium session, instead of clicking through the interface.</li><li>Betslip creation, order creation and the whole placement flow each retry up to three times. Validation errors are final and are not retried.</li></ul>
-          <p class="pd-emits"><span>Hands on</span> an order, or a recorded failure</p>
-        </section><section class="pd-stage" role="tabpanel" id="stage-5" aria-labelledby="stage-tab-5" hidden>
-          <header class="pd-stage__head">
-            <h3>Park and retry</h3>
-            <code class="pd-file">services/pending_retry_worker.py</code>
-          </header>
-          <p class="pd-stage__plain pd-plain">If the game is not listed yet, the pick is set aside and tried again later, until the match starts.</p>
-          <ul class="pd-stage__tech pd-tech"><li>Pre-live picks with no match are written to <code>pending_retries.jsonl</code> instead of being dropped.</li><li>A background worker wakes every five minutes. Pre-live entries are retried every 30 minutes; at kickoff they are promoted to live and retried every five minutes, then discarded after ten attempts.</li><li>Retries re-enter the normal bet queue, so they get the same duplicate checks as a fresh pick.</li></ul>
-          <p class="pd-emits"><span>Hands on</span> the pick back onto the bet queue</p>
-        </section><section class="pd-stage" role="tabpanel" id="stage-6" aria-labelledby="stage-tab-6" hidden>
-          <header class="pd-stage__head">
-            <h3>Record</h3>
-            <code class="pd-file">logs/bet_results.txt</code>
-          </header>
-          <p class="pd-stage__plain pd-plain">Writes down what happened to every pick, including the ones it chose not to bet on, and why.</p>
-          <ul class="pd-stage__tech pd-tech"><li>One JSON record per attempt with timestamp, event, sport, bet type, odds, stake, status (<code>success</code>, <code>failed</code>, <code>skipped</code>) and a reason code.</li><li>Console and file logging run side by side, with module names for tracing a single pick through all workers.</li></ul>
-          <p class="pd-emits"><span>Hands on</span> an audit line you can read or load</p>
-        </section>
+      <span class="dx-ps__arrow" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <div class="dx-ps__card dx-ps__card--win">
+        <p class="dx-ps__tag">The solution</p>
+        <p>A pipeline that does the whole loop on its own, quickly and without repeating itself. When it cannot place a pick, because the game is not listed yet or the market is not supported, it says why and carries on.</p>
       </div>
     </div></section>
-<section class="pd-sec" id="journey" aria-label="One record’s journey">
-    <h2>Follow one pick through</h2>
-    <p class="pd-intro">The same pipeline, as the story of a single pick. The side notes show where it can leave the path and what happens when it does.</p>
-    <ol class="pd-journey">
-      <li class="pd-step ">
-        <div class="pd-step__main">
-          <p class="pd-step__text">A new paid pick appears on the tipster's dashboard.</p>
-          <p class="pd-step__tech pd-tech">tip_listener detects it in api, observer or refresh mode.</p>
-        </div>
-        <ul class="pd-branches"><li><span class="pd-if">it has already been seen</span><span class="pd-then pd-then--skip">ignored (level 1 check)</span></li></ul>
-      </li><li class="pd-step ">
-        <div class="pd-step__main">
-          <p class="pd-step__text">Its page is opened and the details are read.</p>
-          <p class="pd-step__tech pd-tech">data_extractor loads the slug page and solves a CAPTCHA if shown.</p>
-        </div>
-        <ul class="pd-branches"><li><span class="pd-if">it is a combination or paywalled pick</span><span class="pd-then pd-then--skip">skipped for good</span></li><li><span class="pd-if">the sport is not football, basketball or volleyball</span><span class="pd-then pd-then--skip">filtered out</span></li></ul>
-      </li><li class="pd-step ">
-        <div class="pd-step__main">
-          <p class="pd-step__text">The same bet is recognised if it was already placed.</p>
-          <p class="pd-step__tech pd-tech">fingerprint = event | market | selection | line | date</p>
-        </div>
-        <ul class="pd-branches"><li><span class="pd-if">the fingerprint exists</span><span class="pd-then pd-then--skip">dropped (level 2 check)</span></li></ul>
-      </li><li class="pd-step ">
-        <div class="pd-step__main">
-          <p class="pd-step__text">The tipster's wording becomes the platform's bet code.</p>
-          <p class="pd-step__tech pd-tech">parser.build_bet_type per sport</p>
-        </div>
-        <ul class="pd-branches"><li><span class="pd-if">the market is not supported</span><span class="pd-then pd-then--skip">logged as skipped with the reason</span></li></ul>
-      </li><li class="pd-step ">
-        <div class="pd-step__main">
-          <p class="pd-step__text">The game is found on the betting platform.</p>
-          <p class="pd-step__tech pd-tech">fuzzy match on home, away and full title</p>
-        </div>
-        <ul class="pd-branches"><li><span class="pd-if">no match and the game has not started</span><span class="pd-then pd-then--ok">parked and retried later</span></li><li><span class="pd-if">no match and kickoff has passed</span><span class="pd-then pd-then--stop">recorded and dropped</span></li></ul>
-      </li><li class="pd-step ">
-        <div class="pd-step__main">
-          <p class="pd-step__text">A betslip is created and the order is placed at a slightly safer price.</p>
-          <p class="pd-step__tech pd-tech">odds x (1 - tolerance), up to 3 attempts per step</p>
-        </div>
-        <ul class="pd-branches"><li><span class="pd-if">the platform rejects it as invalid</span><span class="pd-then pd-then--stop">recorded as failed, no further retry</span></li></ul>
-      </li><li class="pd-step pd-step--end">
-        <div class="pd-step__main">
-          <p class="pd-step__text">The result is written down.</p>
-          <p class="pd-step__tech pd-tech">bet_results.txt and the dedup stores are updated</p>
-        </div>
-        
-      </li>
-    </ol></section>
-<section class="pd-sec" id="safeguards" aria-label="What can go wrong">
-    <h2>What can go wrong, and what happens</h2>
-    <div class="pd-guards">
-      <article class="pd-guard">
-        <h3>Duplicate bets</h3>
-        <p class="pd-guard__risk pd-plain">The same pick can show up more than once, or again after a restart.</p>
-        <p class="pd-guard__fix pd-tech">Two persisted checks: pick id and URL (stops re-reading) and a bet fingerprint (stops re-betting). Both survive restarts.</p>
-      </article><article class="pd-guard">
-        <h3>CAPTCHA challenges</h3>
-        <p class="pd-guard__risk pd-plain">The tip pages sometimes ask to prove the visitor is human.</p>
-        <p class="pd-guard__fix pd-tech">A reCAPTCHA v2 solver service handles it, with retry. Picks are marked seen only after successful extraction.</p>
-      </article><article class="pd-guard">
-        <h3>Unsupported bets</h3>
-        <p class="pd-guard__risk pd-plain">Some picks use markets the platform does not offer.</p>
-        <p class="pd-guard__fix pd-tech">Detected before placement. They are skipped with a reason code such as <code>unsupported_market</code>, never guessed.</p>
-      </article><article class="pd-guard">
-        <h3>Moving prices</h3>
-        <p class="pd-guard__risk pd-plain">The price can change between the tip and the order.</p>
-        <p class="pd-guard__fix pd-tech">A configurable tolerance lowers the requested odds before placement.</p>
-      </article><article class="pd-guard">
-        <h3>Different team names</h3>
-        <p class="pd-guard__risk pd-plain">The two sites do not spell teams the same way.</p>
-        <p class="pd-guard__fix pd-tech">Fuzzy scoring on home, away and full title with three asymmetric threshold sets.</p>
-      </article><article class="pd-guard">
-        <h3>Game not listed yet</h3>
-        <p class="pd-guard__risk pd-plain">Pre-match games may appear on the platform later than the tip.</p>
-        <p class="pd-guard__fix pd-tech">Parked in a file and retried every 30 minutes, then every 5 once live, up to ten attempts.</p>
-      </article><article class="pd-guard">
-        <h3>Session expiry</h3>
-        <p class="pd-guard__risk pd-plain">Logins on both sites eventually expire.</p>
-        <p class="pd-guard__fix pd-tech">Persistent browser profiles restore sessions on restart. The listener re-authenticates if it finds itself logged out.</p>
-      </article><article class="pd-guard">
-        <h3>Temporary failures</h3>
-        <p class="pd-guard__risk pd-plain">Networks and pages fail intermittently.</p>
-        <p class="pd-guard__fix pd-tech">Retry at each stage with its own limits. Permanent conditions are never retried.</p>
-      </article><article class="pd-guard">
-        <h3>One slow part</h3>
-        <p class="pd-guard__risk pd-plain">A slow CAPTCHA must not make the system miss new picks.</p>
-        <p class="pd-guard__fix pd-tech">Listening, extracting and betting run as separate workers joined by queues.</p>
-      </article>
-    </div></section>
-<section class="pd-sec" id="internals" aria-label="Under the hood">
-    <h2>Under the hood</h2>
-    <p class="pd-intro pd-tech">Four workers share one event loop and talk only through queues. Each browser has its own engine and profile, so the two logins never interfere.</p>
-    <div class="pd-tree" role="table" aria-label="Project structure">
-      <div class="pd-tree__row" role="row"><code role="cell">main.py</code><span role="cell">Starts both browsers, signs in, then runs the listener, slug worker, executor worker and retry worker together.</span></div><div class="pd-tree__row" role="row"><code role="cell">browsers/blogabet.py</code><span role="cell">Firefox context with two pages: the listener tab and the extraction tab.</span></div><div class="pd-tree__row" role="row"><code role="cell">browsers/madmarket.py</code><span role="cell">Isolated Chromium context for the betting platform.</span></div><div class="pd-tree__row" role="row"><code role="cell">queues/event_queue.py</code><span role="cell"><code>tip_queue</code> for new tips and <code>bet_queue</code> for bet data, with traceable logging.</span></div><div class="pd-tree__row" role="row"><code role="cell">services/tip_listener.py</code><span role="cell">Detects new picks in api, observer or refresh mode.</span></div><div class="pd-tree__row" role="row"><code role="cell">services/data_extractor.py</code><span role="cell">Reads pick pages, handles CAPTCHA, parses and fingerprints.</span></div><div class="pd-tree__row" role="row"><code role="cell">services/bet_executor.py</code><span role="cell">Searches, fuzzy-matches, builds the betslip and places the order.</span></div><div class="pd-tree__row" role="row"><code role="cell">services/pending_retry_worker.py</code><span role="cell">Retries parked picks until kickoff or the attempt limit.</span></div><div class="pd-tree__row" role="row"><code role="cell">utils/parser.py</code><span role="cell">Builds bet types for football, basketball and volleyball.</span></div><div class="pd-tree__row" role="row"><code role="cell">utils/dedup_store.py</code><span role="cell">Persists seen picks and fingerprints.</span></div><div class="pd-tree__row" role="row"><code role="cell">utils/captcha_solver.py</code><span role="cell">reCAPTCHA v2 solving through a solver API.</span></div><div class="pd-tree__row" role="row"><code role="cell">logs/</code><span role="cell">App log, seen picks, fingerprints, bet results and the retry list.</span></div>
-    </div></section>
-<section class="pd-sec" id="output" aria-label="Real output">
-    <h2>What the system writes down</h2>
-    <p class="pd-intro">Everything the system decides is written to plain files, so any outcome can be traced after the fact. Examples below are real output formats; no credentials or account details appear in them.</p>
-    <div class="pd-samples" data-samples>
-      <div class="pd-samples__tabs" role="tablist" aria-label="Output samples">
-        <button class="pd-stab" role="tab" id="sample-tab-0" aria-controls="sample-0" aria-selected="true" tabindex="0" type="button">Bet result</button><button class="pd-stab" role="tab" id="sample-tab-1" aria-controls="sample-1" aria-selected="false" tabindex="-1" type="button">Fingerprints</button><button class="pd-stab" role="tab" id="sample-tab-2" aria-controls="sample-2" aria-selected="false" tabindex="-1" type="button">Fuzzy match</button>
-      </div>
-      <div class="pd-sample" role="tabpanel" id="sample-0" aria-labelledby="sample-tab-0" >
-        <div class="pd-sample__bar"><span>logs/bet_results.txt</span><button class="pd-copy" type="button" data-copy aria-label="Copy Bet result"><svg class="ico " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
-        <pre><code>{&quot;timestamp&quot;: &quot;2026-03-21T19:00:07&quot;, &quot;event_name&quot;: &quot;FC Zürich - FC Thun 1898&quot;, &quot;sport&quot;: &quot;football&quot;, &quot;bet_type&quot;: &quot;for,ahover,12&quot;, &quot;odds&quot;: 1.671, &quot;stake&quot;: 1.0, &quot;status&quot;: &quot;success&quot;, &quot;reason&quot;: &quot;&quot;}
-{&quot;timestamp&quot;: &quot;2026-03-21T20:07:09&quot;, &quot;event_name&quot;: &quot;Athletico Paranaense - Coritiba&quot;, &quot;sport&quot;: &quot;football&quot;, &quot;bet_type&quot;: &quot;&quot;, &quot;odds&quot;: 1.815, &quot;stake&quot;: 0, &quot;status&quot;: &quot;skipped&quot;, &quot;reason&quot;: &quot;unsupported_market:Number Of Cards In Match&quot;}</code></pre>
-        <p class="pd-sample__cap">One line per attempt. The second line is a deliberate skip, with the reason recorded.</p>
-      </div><div class="pd-sample" role="tabpanel" id="sample-1" aria-labelledby="sample-tab-1" hidden>
-        <div class="pd-sample__bar"><span>logs/seen_fingerprints.txt</span><button class="pd-copy" type="button" data-copy aria-label="Copy Fingerprints"><svg class="ico " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
-        <pre><code>FC Zürich - FC Thun 1898|O/U|Over|3|21 Mar 2026
-Athletico Paranaense - Coritiba|Number Of Cards In Match|Over|5.5|22 Mar 2026</code></pre>
-        <p class="pd-sample__cap">The level 2 duplicate check: event, market, selection, line and date.</p>
-      </div><div class="pd-sample" role="tabpanel" id="sample-2" aria-labelledby="sample-tab-2" hidden>
-        <div class="pd-sample__bar"><span>example</span><button class="pd-copy" type="button" data-copy aria-label="Copy Fuzzy match"><svg class="ico " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
-        <pre><code>Tip site:     FC PORTO - VFB STUTTGART
-Betting site: FC Porto vs. VfB Stuttgart
-
-home_score = token_sort_ratio(&quot;FC PORTO&quot;,      &quot;FC Porto&quot;)      -&gt; 95
-away_score = token_sort_ratio(&quot;VFB STUTTGART&quot;, &quot;VfB Stuttgart&quot;) -&gt; 90
-full_score = token_sort_ratio(full_name, title)                 -&gt; 85
-
-accepted if any set passes:
-  standard     home &gt;= 50  away &gt;= 50  full &gt;= 65
-  strong home  home &gt;= 80  away &gt;= 45  full &gt;= 65
-  strong away  home &gt;= 45  away &gt;= 80  full &gt;= 65</code></pre>
-        <p class="pd-sample__cap">How two spellings of the same game are recognised as one.</p>
+<section class="pa-sec" id="benefits" aria-label="Benefits">
+    <h2>What you get</h2>
+    <ul class="dx-benefits"><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Never miss a pick</h3>
+      <p>New picks are spotted and acted on within seconds, around the clock, without anyone watching.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>No repeat bets</h3>
+      <p>The same pick is never bet twice, even after a restart, because both duplicate checks are saved.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Games listed late are still caught</h3>
+      <p>If the game is not on the platform yet, the pick is set aside and retried until the match starts.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>A safety margin on the price</h3>
+      <p>Odds are lowered slightly before the bet goes in, so a small price move does not cause a failed order.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>A clear record of every decision</h3>
+      <p>Each pick is logged as placed, failed or skipped with the reason, so nothing disappears silently.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Safe to stop and restart</h3>
+      <p>Logins and the list of seen picks are saved, so a restart picks up where it left off.</p>
+    </li></ul></section>
+<section class="pa-sec" id="risks" aria-label="What can go wrong">
+    <h2>What can go wrong, and how it is handled</h2>
+    <div class="dx-risks" role="table" aria-label="Risks and how they are handled">
+      <div class="dx-risks__head" role="row"><span role="columnheader">If this happens</span><span role="columnheader">This is what happens</span></div>
+      <div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">The same pick shows up more than once</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>Two saved checks, one on the pick and one on the bet itself, stop it being read or placed twice.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">The tip site asks to prove you are human</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>A solver service completes the check and retries if needed, so the pick is not lost.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">A pick uses a market the platform does not offer</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>It is skipped and recorded with the reason. The system never guesses a bet.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">The price moves before the bet goes in</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>A configurable tolerance lowers the requested odds slightly to absorb the move.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">The two sites spell team names differently</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>Fuzzy matching on both teams and the full title recognises the same game.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">The game is not on the platform yet</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>The pick is parked and retried every 30 minutes, then every 5 once the game is live.</p>
       </div>
     </div></section>
-<section class="pd-sec" id="decisions" aria-label="Design decisions">
+<section class="pa-sec" id="decisions" aria-label="Design decisions">
     <h2>Design decisions</h2>
-    <dl class="pd-decisions">
-      <div><dt>Queues between the stages</dt><dd>A slow step such as a CAPTCHA or a retry must never delay new picks being noticed. Queues let each worker run at its own speed.</dd></div><div><dt>Two browsers, two engines</dt><dd>Firefox for the tip source and Chromium for the platform keep the sessions, cookies and profiles fully isolated.</dd></div><div><dt>Place orders through the API, not the interface</dt><dd>Calling the betslip and order endpoints with the live session is faster and far less fragile than clicking through pages.</dd></div><div><dt>Persist the duplicate checks</dt><dd>A restart should never mean a repeated bet, so both levels of protection are saved to disk.</dd></div><div><dt>Park instead of dropping</dt><dd>A game that is not listed yet is not a failure. Storing it and retrying turns a missed opportunity into a delayed one.</dd></div><div><dt>Skip loudly, never guess</dt><dd>An unsupported market is recorded with a reason code. A wrong guess would cost money; a skip costs nothing.</dd></div>
-    </dl></section>
-    <p class="pd-note">This page documents the architecture and behaviour of the system. Credentials, account details and the full source are not published.</p>
+    <ol class="dx-decisions"><li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">01</span>
+      <h3>Separate workers joined by queues</h3>
+      <p>A slow step like a CAPTCHA never delays spotting new picks, because each part runs at its own pace.</p>
+    </li><li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">02</span>
+      <h3>Two separate browsers</h3>
+      <p>One for the tip site and one for the betting platform, so the two logins never interfere with each other.</p>
+    </li><li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">03</span>
+      <h3>Place orders through the platform's API</h3>
+      <p>Faster and far less fragile than clicking through its pages, using the live login.</p>
+    </li><li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">04</span>
+      <h3>Park a pick instead of dropping it</h3>
+      <p>A game that is not listed yet is not a failure. Retrying turns a missed bet into a delayed one.</p>
+    </li></ol></section>
+<section class="pa-sec" id="stack" aria-label="Tech stack">
+    <h2>Tech stack</h2>
+    <ul class="dx-stack"><li class="dx-stack__item">
+      <strong>Python 3.11 and asyncio</strong>
+      <span>Runs spotting, reading and betting side by side without blocking.</span>
+    </li><li class="dx-stack__item">
+      <strong>Playwright</strong>
+      <span>Drives real browsers to stay logged in to both sites.</span>
+    </li><li class="dx-stack__item">
+      <strong>Fuzzy matching</strong>
+      <span>Recognises the same game across different team spellings.</span>
+    </li><li class="dx-stack__item">
+      <strong>REST APIs</strong>
+      <span>Places orders directly with the betting platform.</span>
+    </li><li class="dx-stack__item">
+      <strong>CAPTCHA solver API</strong>
+      <span>Gets past human-checks so picks are not missed.</span>
+    </li><li class="dx-stack__item">
+      <strong>Worker queues</strong>
+      <span>Keeps each stage independent so nothing blocks.</span>
+    </li></ul></section>
+    </div>
   </div>
 
   <div class="container"><nav class="pj-pager pj-pager--one" aria-label="More projects">
     <a class="pj-pager__card pj-pager__card--next" href="/project/betburger-sbobet-bot">
       <span class="pj-pager__dir">Next project <svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></span>
       <span class="pj-pager__title">BetBurger to Sbobet value-bet bot</span>
-      <span class="pj-pager__sub">Polls a value-bet scanner every two seconds, checks each opportunity against your rules and places the bet on a sportsbook, recovering from expired sessions on its own.</span>
+      <span class="pj-pager__sub">Turns a value-bet scanner into bets placed in seconds, inside your rules, with no one watching the screen.</span>
     </a></nav></div>
 </article>
 <section class="pj-cta" aria-labelledby="cta-title">
   <div class="container pj-cta__inner">
     <div>
-      <h2 id="cta-title">Need a system that runs without supervision?</h2>
-      <p>I build real-time pipelines and automation that keep working when the network, the website or the data does not behave.</p>
+      <h2 id="cta-title">Want automation like this for your workflow?</h2>
+      <p>I build pipelines that watch a source, act quickly, avoid repeating themselves and recover when things break.</p>
     </div>
     <div class="pj-cta__actions">
       <a class="btn btn--primary" href="mailto:lekanoyesunle@gmail.com?subject=Project%20enquiry">Email me <svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></a>
