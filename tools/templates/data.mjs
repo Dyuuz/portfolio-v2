@@ -7,7 +7,7 @@ import { esc, md, icon, chips, linkButtons, head, chromeTop, chromeBottom, pager
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap';
 
-export function renderData(p, siblings) {
+function renderDataLegacy(p, siblings) {
   const cat = CATEGORIES.data;
   const S = [];
 
@@ -164,4 +164,146 @@ export function renderData(p, siblings) {
 ${cta('Need a system that runs without supervision?', 'I build real-time pipelines and automation that keep working when the network, the website or the data does not behave.')}
 </main>
 ` + chromeBottom();
+}
+
+
+// ---------------------------------------------------------------------------
+// Data Engineering, client-facing layout ("v2").
+// Used when the project JSON has a `results` list. Same look as the app pages
+// (hero, left "On this page" rail, tokens), with the order built to convert:
+//   hero -> results band -> what it does -> problem and solution -> benefits
+//   -> what can go wrong -> design decisions -> tech stack -> CTA -> previous / next
+// ---------------------------------------------------------------------------
+const FONTS_V2 = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap';
+
+const shotV2 = g => `<figure class="pa-shot"><a class="pa-shot__frame" href="${esc(g.src)}" target="_blank" rel="noopener" aria-label="Open full size: ${esc(g.alt || g.caption || 'image')}"><img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></a>${g.caption ? `<figcaption>${md(g.caption)}</figcaption>` : ''}</figure>`;
+
+function renderDataV2(p, siblings) {
+  const cat = CATEGORIES.data;
+  const S = [];
+
+  // What it does: one plain sentence, then the flow in four steps
+  if (p.summary || p.flow?.length) S.push({ id: 'what', label: 'What it does', html: `
+    <h2>What it does</h2>
+    ${p.summary ? `<p class="dx-lead">${md(p.summary)}</p>` : ''}
+    ${p.flow?.length ? `<ol class="dx-flow">${p.flow.map((f, i) => `<li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">${i + 1}</span>
+      <h3>${esc(f.name)}</h3>
+      <p>${md(f.text)}</p>
+    </li>`).join('')}</ol>` : ''}` });
+
+  // Proof: pictures of the project (opens in the same pop-up viewer as the other pages)
+  if (p.gallery?.length) S.push({ id: 'pictures', label: 'Pictures', html: `
+    <h2>The project in pictures</h2>
+    ${p.galleryIntro ? `<p class="pa-intro">${md(p.galleryIntro)}</p>` : ''}
+    <div class="pa-gallery pa-gallery--ui">${p.gallery.map(shotV2).join('')}</div>` });
+
+  // The problem and the solution
+  if (p.problem && p.solution) S.push({ id: 'solution', label: 'Problem and solution', html: `
+    <h2>The problem, and the solution</h2>
+    <div class="dx-ps">
+      <div class="dx-ps__card">
+        <p class="dx-ps__tag">The problem</p>
+        <p>${md(p.problem)}</p>
+      </div>
+      <span class="dx-ps__arrow" aria-hidden="true">${icon('arrow')}</span>
+      <div class="dx-ps__card dx-ps__card--win">
+        <p class="dx-ps__tag">The solution</p>
+        <p>${md(p.solution)}</p>
+      </div>
+    </div>` });
+
+  // Benefits
+  if (p.benefits?.length) S.push({ id: 'benefits', label: 'Benefits', html: `
+    <h2>What you get</h2>
+    <ul class="dx-benefits">${p.benefits.map(b => `<li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true">${icon('check')}</span>
+      <h3>${esc(b.title)}</h3>
+      <p>${md(b.body)}</p>
+    </li>`).join('')}</ul>` });
+
+  // What can go wrong and how it is handled
+  if (p.risks?.length) S.push({ id: 'risks', label: 'What can go wrong', html: `
+    <h2>What can go wrong, and how it is handled</h2>
+    <div class="dx-risks" role="table" aria-label="Risks and how they are handled">
+      <div class="dx-risks__head" role="row"><span role="columnheader">If this happens</span><span role="columnheader">This is what happens</span></div>
+      ${p.risks.map(r => `<div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">${md(r.risk)}</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true">${icon('check')}</span>${md(r.handled)}</p>
+      </div>`).join('')}
+    </div>` });
+
+  // Design decisions
+  if (p.decisions?.length) S.push({ id: 'decisions', label: 'Design decisions', html: `
+    <h2>Design decisions</h2>
+    <ol class="dx-decisions">${p.decisions.map((d, i) => `<li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+      <h3>${md(d.decision)}</h3>
+      <p>${md(d.why)}</p>
+    </li>`).join('')}</ol>` });
+
+  // Tech stack
+  if (p.techStack?.length) S.push({ id: 'stack', label: 'Tech stack', html: `
+    <h2>Tech stack</h2>
+    <ul class="dx-stack">${p.techStack.map(t => `<li class="dx-stack__item">
+      <strong>${esc(t.name)}</strong>
+      <span>${md(t.role)}</span>
+    </li>`).join('')}</ul>` });
+
+  const toc = S.map(s => `<li><a href="#${s.id}">${esc(s.label)}</a></li>`).join('');
+  const facts = (p.facts || []).map(f => [f.k, f.v]);
+  const enquiry = `mailto:lekanoyesunle@gmail.com?subject=${encodeURIComponent('Project enquiry: ' + p.title)}`;
+
+  return head({ title: p.title, description: p.description, slug: p.slug, cssFiles: ['/CSS/project-app.css'], fonts: FONTS_V2 })
+    + chromeTop('pa', 'data-template="data-v2"') + `
+<main id="main">
+<article>
+  <header class="pa-hero dx-hero">
+    <div class="container">
+      <nav class="pj-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/?cat=${cat.param}#projects">${esc(cat.label)}</a><span aria-hidden="true">/</span>
+        <span aria-current="page">${esc(p.title)}</span>
+      </nav>
+      <div class="pa-hero__grid">
+        <div class="pa-hero__copy">
+          ${p.status ? `<p class="dx-status"><span class="dx-status__dot" aria-hidden="true"></span>${esc(p.status)}</p>` : ''}
+          <h1 class="pa-title">${esc(p.title)}</h1>
+          <p class="pa-lede">${md(p.tagline)}</p>
+          <div class="pa-actions">
+            <a class="btn btn--primary" href="${esc(enquiry)}" data-track="project_enquiry" data-track-label="${esc(p.slug)}">Discuss a similar build ${icon('arrow')}</a>
+            <a class="btn btn--ghost" href="#what">See how it works ${icon('down')}</a>
+          </div>
+        </div>
+        <dl class="pa-facts" aria-label="At a glance">
+          ${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${md(v)}</dd></div>`).join('')}
+        </dl>
+      </div>
+      ${p.results?.length ? `<ul class="dx-results" aria-label="Results">${p.results.map(r => `<li>
+        <span class="dx-results__v">${esc(r.value)}</span>
+        <span class="dx-results__l">${md(r.label)}</span>
+      </li>`).join('')}</ul>` : ''}
+    </div>
+  </header>
+
+  <div class="container pa-layout">
+    <aside class="pa-rail" aria-label="On this page">
+      <p class="pa-rail__title">On this page</p>
+      <ul class="pa-toc">${toc}</ul>
+      <a class="pa-rail__back" href="/?cat=${cat.param}#projects">${icon('back')} All ${esc(cat.label.toLowerCase())}</a>
+    </aside>
+    <div class="pa-body">
+      ${S.map(s => `<section class="pa-sec" id="${s.id}" aria-label="${esc(s.label)}">${s.html}</section>`).join('\n')}
+    </div>
+  </div>
+
+  <div class="container">${pager(p, siblings)}</div>
+</article>
+${cta(p.ctaHeading || 'Want a system like this?', p.ctaText || 'I build automation and data pipelines that act quickly, stay inside your rules and recover when things break.')}
+</main>
+` + chromeBottom();
+}
+
+export function renderData(p, siblings) {
+  return p.results ? renderDataV2(p, siblings) : renderDataLegacy(p, siblings);
 }
