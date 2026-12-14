@@ -3,383 +3,183 @@
   "category": "data",
   "order": 2,
   "title": "BetBurger to Sbobet value-bet bot",
-  "tagline": "Polls a value-bet scanner every two seconds, checks each opportunity against your rules and places the bet on a sportsbook, recovering from expired sessions on its own.",
-  "description": "A Python bot that polls the BetBurger scanner, normalises and validates each value bet against configurable rules, reserves it through a bet tracker and places it on an Sbobet-powered sportsbook, with automatic session recovery, Google Sheets audit logging and a desktop config editor.",
-  "status": "Live monitoring loop",
-  "stack": [
-    "Python",
-    "asyncio",
-    "aiohttp",
-    "httpx",
-    "Playwright",
-    "RapidFuzz",
-    "Google Sheets API",
-    "PySide6"
-  ],
-  "links": {},
+  "tagline": "Turns a value-bet scanner into bets placed in seconds, inside your rules, with no one watching the screen.",
+  "description": "A Python bot that watches the BetBurger scanner, checks every value bet against your rules and places it on an Sbobet-powered sportsbook in seconds, with no hedged or repeated bets, automatic login recovery and a full Google Sheets audit trail.",
+  "status": "Live",
   "facts": [
     {
-      "k": "Source",
-      "v": "BetBurger value-bet scanner, live and prematch feeds"
+      "k": "Type",
+      "v": "Automation bot, built in Python"
     },
     {
-      "k": "Poll cycle",
-      "v": "Every 2 seconds, plus a cooldown after each placed bet"
+      "k": "Reads from",
+      "v": "BetBurger value-bet scanner, live and prematch"
     },
     {
-      "k": "Placement",
-      "v": "Sportsbook API with a persistent Chrome session"
+      "k": "Places on",
+      "v": "Sbobet-powered sportsbook"
     },
     {
-      "k": "Audit",
-      "v": "Every real attempt appended to a Google Sheet"
+      "k": "You control",
+      "v": "Sports, leagues, odds, stakes and limits, from a desktop editor"
     },
     {
-      "k": "Settings",
-      "v": "Desktop config editor that writes the config file"
+      "k": "You see",
+      "v": "Every attempt logged to Google Sheets"
     }
   ],
-  "metrics": [
+  "results": [
     {
       "value": "2s",
-      "label": "Scanner poll interval"
+      "label": "Scanner checked every two seconds, live and prematch"
+    },
+    {
+      "value": "0",
+      "label": "Hedged or repeated bets allowed: both are blocked by rule"
+    },
+    {
+      "value": "100%",
+      "label": "Of real bet attempts logged to a spreadsheet"
     },
     {
       "value": "3",
-      "label": "Rules checked before any bet is allowed"
-    },
-    {
-      "value": "1",
-      "label": "Live session, recovered automatically"
-    },
-    {
-      "value": "2",
-      "label": "Feeds watched: live and prematch"
+      "label": "Safety rules checked before any bet is placed"
     }
   ],
-  "problem": {
-    "plain": [
-      "A scanner service finds bets where the odds look better than they should be. Those moments are short, and acting on them by hand is slow and inconsistent. A bot has to act quickly, but it also has to be careful: never bet on both sides of one match, never repeat a bet, and never exceed the limits set for it.",
-      "This bot does the quick part and enforces the careful part."
-    ],
-    "tech": [
-      "The scanner's payload does not match what the sportsbook needs, so every item has to be normalised into the sportsbook's market, bet-type code, line and odds format.",
-      "Placement needs a live authenticated session, a three-call API flow (open ticket, verify, place), and rules enforced across concurrent attempts, including when the line the ticket resolves differs from the line the scanner promised."
-    ]
-  },
-  "io": {
-    "system": "Bot",
-    "inputs": [
-      "Scanner items from the live and prematch value-bet feeds",
-      "Rules from the config file: sports, leagues, bet types, odds range, stake range, limits",
-      "An authenticated sportsbook session"
-    ],
-    "outputs": [
-      "Bets placed on the sportsbook",
-      "A row in Google Sheets for every real attempt, placed or rejected",
-      "A persistent record of bets used to enforce limits"
-    ]
-  },
-  "pipelineIntro": "Seven stages from scanner item to audit row. Select a stage to see what it decides and how.",
-  "pipeline": [
+  "summary": "It watches the BetBurger scanner for value bets, checks each one against your rules, places the good ones on the sportsbook for you and writes down everything it does.",
+  "flow": [
     {
-      "name": "Poll",
-      "kind": "Fetch",
-      "file": "clients/betburger_client.py",
-      "plain": "Asks the scanner for fresh opportunities every couple of seconds and keeps only the ones for the sportsbook being used.",
-      "tech": [
-        "One pooled `aiohttp` session. The live and prematch feeds are requested concurrently, and either can be switched off in the config.",
-        "The response shape varies by endpoint, so items are normalised from a list or from a `bets`, `items` or `results` key, then filtered by bookmaker id.",
-        "After a bet is placed, the loop holds for a configurable cooldown before it looks again."
-      ],
-      "emits": "raw scanner items"
+      "name": "Find",
+      "text": "Checks the scanner every 2 seconds for new live and prematch opportunities."
     },
     {
-      "name": "Validate",
-      "kind": "Normalise",
-      "file": "services/data_parser.py",
-      "plain": "Checks each opportunity against your rules and translates it into the sportsbook's own language. Anything outside the rules is dropped here.",
-      "tech": [
-        "Rejects unsupported sports, leagues outside the whitelist or on the blacklist (matched with fuzzy scoring on normalised names), and prematch games outside the allowed time window.",
-        "Maps the scanner's market and period to a bet-type code and checks it against the allowed list. Only regular time and first half are backable; other periods are deliberately left unclassified instead of guessed.",
-        "Converts odds between formats, checks them against the configured range, and generates a stake within the allowed range, rounded to the configured step."
-      ],
-      "emits": "a sportsbook-ready item"
-    },
-    {
-      "name": "Reserve",
-      "kind": "Guard",
-      "file": "services/bet_tracker.py",
-      "plain": "Before touching the sportsbook, the bot checks it is allowed to place this bet and holds a place for it.",
-      "tech": [
-        "Three checks run against saved state plus in-flight reservations, under an async lock: **no hedging** (once one side of an event is backed, no other side ever is), **no duplicates** (the same bet type, line and option is never placed twice) and **per-match limits**.",
-        "A successful check makes an in-memory reservation. It is written to disk only on confirmed success and released on any other outcome."
-      ],
-      "emits": "a reservation, or a logged skip"
-    },
-    {
-      "name": "Open ticket",
-      "kind": "Quote",
-      "file": "clients/sbobet_client.py",
-      "plain": "Asks the sportsbook for a live quote on exactly this bet.",
-      "tech": [
-        "`openTicket` is called with the session's cookies using `httpx`. A missing cookie fails fast and triggers session recovery instead of a doomed request.",
-        "If the sportsbook resolves a different line from the scanner's (seen flipping sign on Asian handicap), a hook re-validates the bet type with the actual line and atomically swaps the reservation, or rejects the bet if the new type is not allowed."
-      ],
-      "emits": "a ticket with the real line and odds"
-    },
-    {
-      "name": "Verify",
-      "kind": "Check",
-      "file": "clients/sbobet_client.py",
-      "plain": "Last look before money moves: is the stake allowed, is the price still good and is there enough balance?",
-      "tech": [
-        "Validates stake against the ticket's limits, odds against the configured range and the scanner's price band, and balance against a protected minimum.",
-        "Any failed check returns a structured result with the stage and message, so nothing is left half-done."
-      ],
-      "emits": "a go or no-go"
+      "name": "Check",
+      "text": "Drops anything outside your sports, leagues, odds and stake rules."
     },
     {
       "name": "Place",
-      "kind": "Execute",
-      "file": "clients/sbobet_client.py",
-      "plain": "Places the bet. If the login has expired, it signs back in rather than failing silently.",
-      "tech": [
-        "`placeBet` runs on the same session. The Playwright persistent Chrome profile keeps the login between runs and a live balance call confirms it is valid.",
-        "On a session error the bet attempt stops, the client walks back to the login page and signs in again, retrying without a cap. The original bet is not replayed, because the scanner item is likely stale by then; the poll loop simply picks up fresh items.",
-        "Account settings such as odds format are synchronised to match the config after login."
-      ],
-      "emits": "a placed bet, a rejection or a session recovery"
+      "text": "Gets a live quote, confirms price and balance, then places the bet."
     },
     {
       "name": "Record",
-      "kind": "Audit",
-      "file": "services/sheets_logger.py",
-      "plain": "Every real attempt is added to a spreadsheet, so there is always a human-readable trail.",
-      "tech": [
-        "One row per attempt: date, match time, live or prematch, sport, league, event, market, line, odds, stake, max bet, bet id, status and message.",
-        "Authenticates with a service account, caches the client for the life of the process and guards it with a lock because several placements can log at once.",
-        "Early skips and session recoveries are not logged, since no real API attempt happened."
-      ],
-      "emits": "an audit row"
+      "text": "Adds every attempt to Google Sheets so you can see exactly what happened."
     }
   ],
-  "journeyTitle": "Follow one opportunity through",
-  "journeyIntro": "A scanner item arrives. Here is every place it can be turned away, and why that is a good thing.",
-  "journey": [
+  "gallery": [
     {
-      "text": "The scanner returns a fresh value bet for this sportsbook.",
-      "tech": "poll_loop fetches live and prematch together every 2 seconds.",
-      "branches": [
-        {
-          "when": "it is for a different bookmaker",
-          "then": "filtered out",
-          "kind": "skip"
-        }
-      ]
+      "src": "/img/projects/betburger/audit-sheet.jpg",
+      "alt": "Google Sheet audit log of every bet attempt",
+      "caption": "Every attempt, placed or rejected, logged to Google Sheets."
     },
     {
-      "text": "It is checked against your rules and translated.",
-      "tech": "data_parser.process_object",
-      "branches": [
-        {
-          "when": "wrong sport, league, period, time window or odds range",
-          "then": "rejected with a reason",
-          "kind": "skip"
-        },
-        {
-          "when": "its bet type is not on the allowed list",
-          "then": "rejected",
-          "kind": "skip"
-        }
-      ]
+      "src": "/img/projects/betburger/config-editor.jpg",
+      "alt": "Desktop editor for the bot's rules",
+      "caption": "The desktop editor where you set your rules."
     },
     {
-      "text": "The bot checks it is allowed to place the bet.",
-      "tech": "bet_tracker.reserve_bet",
-      "branches": [
-        {
-          "when": "the other side of this event was already backed",
-          "then": "skipped (no hedging)",
-          "kind": "stop"
-        },
-        {
-          "when": "the same selection was already bet",
-          "then": "skipped (no duplicates)",
-          "kind": "stop"
-        },
-        {
-          "when": "the per-match limit is reached",
-          "then": "skipped (limit)",
-          "kind": "stop"
-        }
-      ]
-    },
-    {
-      "text": "A live quote is requested from the sportsbook.",
-      "tech": "openTicket with the session cookies",
-      "branches": [
-        {
-          "when": "the resolved line differs from the scanner's",
-          "then": "re-validated, reservation swapped or rejected",
-          "kind": "ok"
-        },
-        {
-          "when": "the session has expired",
-          "then": "login recovery starts, this bet is not replayed",
-          "kind": "skip"
-        }
-      ]
-    },
-    {
-      "text": "Stake, price and balance are verified.",
-      "tech": "validate_stake, validate_odds, validate_balance",
-      "branches": [
-        {
-          "when": "any check fails",
-          "then": "reservation released, attempt logged",
-          "kind": "stop"
-        }
-      ]
-    },
-    {
-      "text": "The bet is placed, then recorded.",
-      "tech": "confirm_reservation writes state; log_bet appends a Sheets row; cooldown begins",
-      "outcome": true
+      "src": "/img/projects/betburger/live-run.jpg",
+      "alt": "The bot running: scanning, checking and placing bets",
+      "caption": "The bot running: scanning, checking and placing."
     }
   ],
-  "safeguards": [
+  "problem": "Value-bet opportunities are short-lived. Acting on them by hand is slow, and speed without discipline leads to costly mistakes like backing both sides of a match or repeating a bet.",
+  "solution": "A bot that acts in seconds but only inside your rules. It will not bet both sides, repeat a bet or go past your limits, and it signs itself back in when the sportsbook logs it out.",
+  "benefits": [
     {
-      "name": "Betting both sides",
-      "risk": "Backing opposing outcomes of one match locks in a loss.",
-      "fix": "A hard no-hedge rule: once any option on an event id is bet, no other option on it is ever allowed."
+      "title": "Speed without the stress",
+      "body": "Opportunities are acted on within seconds. Nobody has to sit and watch the scanner."
     },
     {
-      "name": "Repeat bets",
-      "risk": "The scanner can show the same opportunity many times.",
-      "fix": "The exact bet type, line and option can never be placed twice on a match."
+      "title": "Protected from costly mistakes",
+      "body": "No betting both sides of a match, no repeat bets and no going past your per-match limits."
     },
     {
-      "name": "Overlapping attempts",
-      "risk": "Two concurrent attempts could both think they are first.",
-      "fix": "In-flight reservations under an async lock; written to disk only on confirmed success, released otherwise."
+      "title": "Your rules, your control",
+      "body": "Set sports, leagues, bet types, odds and stake ranges in a simple desktop editor. No code needed."
     },
     {
-      "name": "Expired login",
-      "risk": "The sportsbook session can lapse mid-run.",
-      "fix": "Cookie preflight catches it, the client signs in again automatically and the stale bet is not replayed."
+      "title": "Keeps running on its own",
+      "body": "Expired logins are recovered automatically, so a lapsed session does not stop the bot."
     },
     {
-      "name": "Line changes at quote time",
-      "risk": "The line the sportsbook returns can differ from the scanner's.",
-      "fix": "A hook re-validates the bet type on the actual line and swaps the reservation atomically, or rejects."
+      "title": "A full audit trail",
+      "body": "Every attempt, placed or rejected, is logged in a Google Sheet with the sportsbook's reply."
     },
     {
-      "name": "Unreliable scanner shape",
-      "risk": "The payload format varies by endpoint.",
-      "fix": "Items are normalised from every known response shape before anything else happens."
-    },
-    {
-      "name": "Low balance",
-      "risk": "Placing with insufficient funds wastes a cycle.",
-      "fix": "A balance check against a protected minimum runs before every placement."
-    },
-    {
-      "name": "Hard-to-edit settings",
-      "risk": "A text config invites typos.",
-      "fix": "A desktop editor presents each setting with the right control and writes the file for you."
-    },
-    {
-      "name": "Shutting down",
-      "risk": "Stopping mid-cycle could leave things half-done.",
-      "fix": "Signal handlers finish the current cycle; a second signal forces an immediate exit."
+      "title": "Safe to stop and restart",
+      "body": "Bet history is saved, so your limits still hold after a restart."
     }
   ],
-  "internalsIntro": "Three clients and three services around one entry point. The tracker and logger are plain modules so each rule can be tested alone.",
-  "components": [
+  "risks": [
     {
-      "path": "bot.py",
-      "role": "Entry point. Opens the sportsbook session, then runs the poll loop with a placement callback and signal handling."
+      "risk": "The sportsbook login expires mid-run",
+      "handled": "Caught before the request goes out. The bot signs in again and moves on to fresh opportunities instead of acting on a stale one."
     },
     {
-      "path": "clients/betburger_client.py",
-      "role": "Scanner polling, response normalisation and the poll loop with cooldown."
+      "risk": "The same opportunity appears again and again",
+      "handled": "The exact same bet can never be placed twice on a match."
     },
     {
-      "path": "clients/sbobet_client.py",
-      "role": "Session capture, auto login, `openTicket`, validation and `placeBet` with recovery."
+      "risk": "The bot is about to back the other side of a match",
+      "handled": "Blocked outright. Once one side is backed, no other side is ever placed."
     },
     {
-      "path": "services/data_parser.py",
-      "role": "Sport, league, period, window and odds validation; bet-type and stake building."
+      "risk": "The sportsbook's line differs from the scanner's",
+      "handled": "The bet is re-checked against your rules on the real line, and rejected if it is no longer allowed."
     },
     {
-      "path": "services/bet_tracker.py",
-      "role": "No-hedge, no-duplicate and per-match limits with reservations."
+      "risk": "Two attempts happen at the same moment",
+      "handled": "Each bet is reserved first and only saved once it is confirmed, so attempts cannot collide."
     },
     {
-      "path": "services/sheets_logger.py",
-      "role": "Google Sheets audit trail."
-    },
-    {
-      "path": "config.py and config.txt",
-      "role": "Central configuration: filters, limits, odds and stake ranges, enabled feeds."
-    },
-    {
-      "path": "config_editor/",
-      "role": "PySide6 desktop editor for the config file, with validation and hints."
-    },
-    {
-      "path": "bets.txt",
-      "role": "Persisted bet state used to enforce limits across restarts."
-    }
-  ],
-  "samplesIntro": "State is kept in readable files and a spreadsheet. These show the shape of both; identifiers are illustrative.",
-  "samples": [
-    {
-      "label": "Bet state",
-      "file": "bets.txt",
-      "code": "{\n  \"matches\": {\n    \"<eventId>:live\": {\n      \"selections\": { \"18:-3.5:a\": 1, \"19:-3.5:a\": 1 },\n      \"bet_types\": { \"18\": 2, \"19\": 1 },\n      \"total\": 3\n    }\n  },\n  \"hedge\": { \"<eventId>\": { \"a\": 3 } }\n}",
-      "caption": "Selection keys are bet type : line : option. The hedge block records which option was backed per event, so the no-hedge and no-duplicate rules still hold after a restart."
-    },
-    {
-      "label": "Audit row",
-      "file": "Google Sheet columns",
-      "code": "DATE_LOGGED | MATCH_DATETIME | BET TIMING | SPORT | LEAGUE\nEVENT_NAME  | MARKET_NAME    | LINE       | ODDS TYPE | ODDS\nSTAKE       | MAX BET        | BET ID     | STATUS    | MESSAGE",
-      "caption": "One row for every real attempt, with the status and the sportsbook's message."
-    },
-    {
-      "label": "Config shape",
-      "file": "config.txt (values illustrative)",
-      "code": "PREMATCH_ENABLED=true\nLIVE_ENABLED=true\nODDS_INPUT={\"odds type\": {...}, \"min\": 1.6, \"max\": 2.5}\nBETTING_LIMIT={\"per_match_betting\": 3, \"betting_type\": 2}\nSTAKE_RANGE={\"min\": 8, \"max\": 12}\nINTERVAL_TIME_BETTING=30\nBET_TYPE=[\"FT-1X2\", \"FT-Totals\", \"HT-Totals\", ...]",
-      "caption": "Every rule above comes from here. Login details and API keys are kept out of the page and out of version control."
+      "risk": "The account balance is too low",
+      "handled": "Balance is checked against a protected minimum before every bet."
     }
   ],
   "decisions": [
     {
-      "decision": "Reserve first, then call the sportsbook",
-      "why": "The tracker decides before any network call. Rejected opportunities cost nothing, and concurrent attempts cannot race each other."
+      "decision": "Check the rules before contacting the sportsbook",
+      "why": "Rejected opportunities cost nothing, and simultaneous attempts cannot get in each other's way."
     },
     {
-      "decision": "Reservations live in memory until success",
-      "why": "Disk state only ever describes bets that really happened. A failed attempt leaves no trace to clean up."
+      "decision": "Talk to the sportsbook directly, not through its web pages",
+      "why": "Faster and sturdier than clicking through a site. The browser is only used to sign in."
     },
     {
-      "decision": "Do not replay a bet after recovering a session",
-      "why": "By the time a login is restored the opportunity is probably gone. Waiting for the next fresh item is safer than acting on a stale one."
+      "decision": "Never replay a bet after a login recovery",
+      "why": "By then the opportunity has usually gone. Waiting for a fresh one is safer than acting on a stale one."
     },
     {
-      "decision": "Call the sportsbook API directly",
-      "why": "Using the live session's cookies with an HTTP client is faster and sturdier than automating the page, and the browser is used only for login."
-    },
-    {
-      "decision": "Re-validate when the line changes",
-      "why": "A flipped handicap sign can turn an allowed bet type into a forbidden one, so the rules run again on the real line."
-    },
-    {
-      "decision": "A GUI for the config",
-      "why": "Rules change often. A form with validation prevents the typos a text file invites."
+      "decision": "Settings in a desktop editor, not a text file",
+      "why": "Rules change often, and a form with validation prevents the typos a text file invites."
     }
   ],
-  "notes": "This page documents the architecture and behaviour of the system. Credentials, API keys and account details are not published."
+  "techStack": [
+    {
+      "name": "Python",
+      "role": "The core language behind the whole bot."
+    },
+    {
+      "name": "asyncio, aiohttp and httpx",
+      "role": "Fast, concurrent scanner polling and sportsbook calls."
+    },
+    {
+      "name": "Playwright",
+      "role": "Keeps the sportsbook login alive in a real browser session."
+    },
+    {
+      "name": "RapidFuzz",
+      "role": "Matches league and team names reliably despite spelling differences."
+    },
+    {
+      "name": "Google Sheets API",
+      "role": "Writes the audit trail you can read at a glance."
+    },
+    {
+      "name": "PySide6",
+      "role": "The desktop editor for changing your rules."
+    }
+  ],
+  "ctaHeading": "Want a bot like this for your workflow?",
+  "ctaText": "I build automation that acts quickly, stays inside your rules and recovers when things break."
 }

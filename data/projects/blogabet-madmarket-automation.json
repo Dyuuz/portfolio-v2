@@ -3,194 +3,67 @@
   "category": "data",
   "order": 1,
   "title": "Blogabet to MadMarket bet automation",
-  "tagline": "Watches a tipster feed, reads each new pick, finds the same game on a betting platform and places the matching bet, with no one at the keyboard.",
-  "description": "A Python and Playwright pipeline that listens for new tips on Blogabet, extracts structured bet data, fuzzy-matches the event on MadMarket and places the bet through its API, with deduplication, retries and pre-live parking.",
-  "status": "Runs continuously until stopped",
-  "stack": ["Python 3.11", "asyncio", "Playwright", "Fuzzy matching", "REST APIs", "CAPTCHA solver API"],
-  "links": {},
+  "tagline": "Follows a tipster's picks and places the matching bets for you, within seconds, with no one at the keyboard.",
+  "description": "A Python and Playwright pipeline that watches new tips on Blogabet, reads each pick, finds the same game on MadMarket and places the bet through its API, with duplicate protection, automatic retries and a record of every decision.",
+  "status": "Runs continuously",
   "facts": [
-    { "k": "Language", "v": "Python 3.11, fully `asyncio`" },
-    { "k": "Browsers", "v": "Firefox for the tip source, Chromium for the betting platform" },
-    { "k": "Sports", "v": "Football, basketball, volleyball" },
-    { "k": "Stakes", "v": "Fixed amount and odds tolerance from a plain config file" },
-    { "k": "Restarts", "v": "Safe: sessions and seen-lists are saved to disk" }
+    { "k": "Type", "v": "Automation pipeline, built in Python" },
+    { "k": "Reads from", "v": "The tipster's Blogabet feed" },
+    { "k": "Places on", "v": "MadMarket betting platform" },
+    { "k": "Covers", "v": "Football, basketball and volleyball" },
+    { "k": "You control", "v": "Stake and price tolerance, from a plain settings file" },
+    { "k": "You see", "v": "Every pick recorded with its outcome and reason" }
   ],
-  "metrics": [
-    { "value": "4", "label": "Concurrent workers on one event loop" },
-    { "value": "2", "label": "Queues decoupling reading from betting" },
-    { "value": "2", "label": "Levels of duplicate protection" },
-    { "value": "3", "label": "Ways to listen: API, observer, refresh" }
+  "results": [
+    { "value": "24/7", "label": "Runs continuously until stopped, with no one at the keyboard" },
+    { "value": "2", "label": "Levels of duplicate protection, both saved so restarts never repeat a bet" },
+    { "value": "3", "label": "Sports covered: football, basketball and volleyball" },
+    { "value": "100%", "label": "Of picks recorded, placed or skipped, with the reason" }
   ],
-  "problem": {
-    "plain": [
-      "A tipster publishes picks throughout the day, and a pick is only worth acting on while the price is still good. Doing that by hand means watching a screen all day, retyping every detail into a different website, and hoping you have not already backed the same game.",
-      "This system does that whole loop on its own, and when it cannot (the game is not listed yet, the market is not supported) it says why and carries on."
-    ],
-    "tech": [
-      "Two websites with no shared identifiers: a tip feed that exposes a free-text pick line, and a betting platform that wants a coded bet type against its own event id.",
-      "The pipeline has to detect new picks quickly, parse inconsistent pick formats, resolve the event across different team-name spellings, place the order against an API using a logged-in browser session, and never place the same bet twice, including across restarts."
-    ]
-  },
-  "io": {
-    "system": "Pipeline",
-    "inputs": [
-      "New paid picks on the tipster's dashboard",
-      "Each pick's detail page: event, market, selection, line, odds, kickoff",
-      "Settings: stake, odds tolerance, listen mode"
-    ],
-    "outputs": [
-      "A bet order on the betting platform",
-      "A result record for every attempt: success, failed or skipped, with the reason",
-      "A parked list of picks to retry when the game is not listed yet"
-    ]
-  },
-  "pipelineIntro": "Seven stages, from spotting a pick to recording what happened. Select a stage; use the controls above to switch between plain English and engineering detail.",
-  "pipeline": [
-    {
-      "name": "Listen", "kind": "Detect", "file": "services/tip_listener.py",
-      "plain": "Keeps an eye on the tipster's dashboard and spots a new paid pick the moment it appears.",
-      "tech": [
-        "Three interchangeable modes: **api** (default) polls the dashboard's AJAX endpoint with no page reload and falls back to a refresh cycle on error; **observer** attaches a JavaScript `MutationObserver` for push-style detection, with a health check; **refresh** reloads the page on an interval.",
-        "Each pick is checked against the seen-picks file and the pending-retry list (duplicate protection, level 1) before it is queued.",
-        "Existing picks are scanned on start-up so a restart never replays history."
-      ],
-      "emits": "a `NEW_TIP` event on the tip queue"
-    },
-    {
-      "name": "Extract", "kind": "Read", "file": "services/data_extractor.py",
-      "plain": "Opens the pick's own page and reads the details: which game, which market, which side, the line and the odds.",
-      "tech": [
-        "Runs on a dedicated browser tab so it never disturbs the listener. A reCAPTCHA v2 challenge, when shown, is solved through a solver service and retried on failure.",
-        "Combination picks and paywalled picks are detected and skipped permanently. Only football, basketball and volleyball continue.",
-        "The pick line is parsed from several formats into `market_name`, `selection` and `handicap_line`. A fingerprint `event|market|selection|line|date` is checked against saved fingerprints (duplicate protection, level 2).",
-        "A pick is marked as seen only after a successful extraction, so a temporary failure is retried on the next run."
-      ],
-      "emits": "a `BET_DATA` event on the bet queue"
-    },
-    {
-      "name": "Translate", "kind": "Normalise", "file": "utils/parser.py",
-      "plain": "Turns the tipster's wording into the exact bet code the betting platform understands.",
-      "tech": [
-        "Per-sport builders produce the platform's bet-type string for over/under (full time and first half), Asian handicap, 1X2, Asian corners, total goals and team totals (football), and game lines, handicap and moneyline (basketball, volleyball).",
-        "Handicap text is converted to numeric values, and the Asian-handicap side is resolved by comparing the selection with the home and away names.",
-        "Unsupported markets (such as match shots or number of cards) return nothing and are recorded as skipped with the reason, rather than guessed."
-      ],
-      "emits": "a deterministic bet type, or a logged skip"
-    },
-    {
-      "name": "Match", "kind": "Resolve", "file": "services/bet_executor.py",
-      "plain": "Finds the same game on the betting platform, even when the two sites spell the team names differently.",
-      "tech": [
-        "Searches the sport page with a cleaned query, then scores candidates with `token_sort_ratio` on home, away and full title.",
-        "Three threshold sets are accepted: standard (home 50, away 50, full 65), strong home (80, 45, 65) and strong away (45, 80, 65). The asymmetry tolerates a partial name on one side when the other is near-exact.",
-        "Example: `FC PORTO - VFB STUTTGART` against `FC Porto vs. VfB Stuttgart` scores 95, 90 and 85, which is a match."
-      ],
-      "emits": "the platform's event id, or a no-match result"
-    },
-    {
-      "name": "Place", "kind": "Execute", "file": "services/bet_executor.py",
-      "plain": "Places the bet with a small safety margin on the price, in case it moved since the tip went out.",
-      "tech": [
-        "Odds are reduced by a configurable tolerance (5% by default, so 1.849 becomes 1.757) to absorb movement between detection and placement.",
-        "Talks to the platform's betslip and order endpoints directly, using the cookies from the logged-in Chromium session, instead of clicking through the interface.",
-        "Betslip creation, order creation and the whole placement flow each retry up to three times. Validation errors are final and are not retried."
-      ],
-      "emits": "an order, or a recorded failure"
-    },
-    {
-      "name": "Park and retry", "kind": "Recover", "file": "services/pending_retry_worker.py",
-      "plain": "If the game is not listed yet, the pick is set aside and tried again later, until the match starts.",
-      "tech": [
-        "Pre-live picks with no match are written to `pending_retries.jsonl` instead of being dropped.",
-        "A background worker wakes every five minutes. Pre-live entries are retried every 30 minutes; at kickoff they are promoted to live and retried every five minutes, then discarded after ten attempts.",
-        "Retries re-enter the normal bet queue, so they get the same duplicate checks as a fresh pick."
-      ],
-      "emits": "the pick back onto the bet queue"
-    },
-    {
-      "name": "Record", "kind": "Audit", "file": "logs/bet_results.txt",
-      "plain": "Writes down what happened to every pick, including the ones it chose not to bet on, and why.",
-      "tech": [
-        "One JSON record per attempt with timestamp, event, sport, bet type, odds, stake, status (`success`, `failed`, `skipped`) and a reason code.",
-        "Console and file logging run side by side, with module names for tracing a single pick through all workers."
-      ],
-      "emits": "an audit line you can read or load"
-    }
+  "summary": "It watches a tipster's feed for new picks, reads each one, finds the same game on the betting platform and places the matching bet, then writes down what happened.",
+  "flow": [
+    { "name": "Spot", "text": "Notices a new pick on the tipster's dashboard the moment it appears." },
+    { "name": "Read", "text": "Opens the pick and reads the game, market, side, line and odds." },
+    { "name": "Match", "text": "Finds the same game on the betting platform, even when team names are spelled differently." },
+    { "name": "Place", "text": "Places the bet with a small safety margin on the price, then records the result." }
   ],
-  "journeyTitle": "Follow one pick through",
-  "journeyIntro": "The same pipeline, as the story of a single pick. The side notes show where it can leave the path and what happens when it does.",
-  "journey": [
-    { "text": "A new paid pick appears on the tipster's dashboard.", "tech": "tip_listener detects it in api, observer or refresh mode.",
-      "branches": [{ "when": "it has already been seen", "then": "ignored (level 1 check)", "kind": "skip" }] },
-    { "text": "Its page is opened and the details are read.", "tech": "data_extractor loads the slug page and solves a CAPTCHA if shown.",
-      "branches": [
-        { "when": "it is a combination or paywalled pick", "then": "skipped for good", "kind": "skip" },
-        { "when": "the sport is not football, basketball or volleyball", "then": "filtered out", "kind": "skip" }
-      ] },
-    { "text": "The same bet is recognised if it was already placed.", "tech": "fingerprint = event | market | selection | line | date",
-      "branches": [{ "when": "the fingerprint exists", "then": "dropped (level 2 check)", "kind": "skip" }] },
-    { "text": "The tipster's wording becomes the platform's bet code.", "tech": "parser.build_bet_type per sport",
-      "branches": [{ "when": "the market is not supported", "then": "logged as skipped with the reason", "kind": "skip" }] },
-    { "text": "The game is found on the betting platform.", "tech": "fuzzy match on home, away and full title",
-      "branches": [
-        { "when": "no match and the game has not started", "then": "parked and retried later", "kind": "ok" },
-        { "when": "no match and kickoff has passed", "then": "recorded and dropped", "kind": "stop" }
-      ] },
-    { "text": "A betslip is created and the order is placed at a slightly safer price.", "tech": "odds x (1 - tolerance), up to 3 attempts per step",
-      "branches": [{ "when": "the platform rejects it as invalid", "then": "recorded as failed, no further retry", "kind": "stop" }] },
-    { "text": "The result is written down.", "tech": "bet_results.txt and the dedup stores are updated", "outcome": true }
+  "gallery": [
+    { "src": "/img/projects/blogabet/bot-startup.jpg", "alt": "Record of bet attempts with outcome and reason", "caption": "Bot startup loading playwright browsers" },
+    { "src": "/img/projects/blogabet/live-bot.jpg", "alt": "The pipeline running: listening, reading and placing bets", "caption": "The pipeline running: spotting, reading and placing." },
+    { "src": "/img/projects/blogabet/live-bet.jpg", "alt": "The same game recognised across the two sites", "caption": "The same game recognised across two differently spelled sites." }
   ],
-  "safeguards": [
-    { "name": "Duplicate bets", "risk": "The same pick can show up more than once, or again after a restart.", "fix": "Two persisted checks: pick id and URL (stops re-reading) and a bet fingerprint (stops re-betting). Both survive restarts." },
-    { "name": "CAPTCHA challenges", "risk": "The tip pages sometimes ask to prove the visitor is human.", "fix": "A reCAPTCHA v2 solver service handles it, with retry. Picks are marked seen only after successful extraction." },
-    { "name": "Unsupported bets", "risk": "Some picks use markets the platform does not offer.", "fix": "Detected before placement. They are skipped with a reason code such as `unsupported_market`, never guessed." },
-    { "name": "Moving prices", "risk": "The price can change between the tip and the order.", "fix": "A configurable tolerance lowers the requested odds before placement." },
-    { "name": "Different team names", "risk": "The two sites do not spell teams the same way.", "fix": "Fuzzy scoring on home, away and full title with three asymmetric threshold sets." },
-    { "name": "Game not listed yet", "risk": "Pre-match games may appear on the platform later than the tip.", "fix": "Parked in a file and retried every 30 minutes, then every 5 once live, up to ten attempts." },
-    { "name": "Session expiry", "risk": "Logins on both sites eventually expire.", "fix": "Persistent browser profiles restore sessions on restart. The listener re-authenticates if it finds itself logged out." },
-    { "name": "Temporary failures", "risk": "Networks and pages fail intermittently.", "fix": "Retry at each stage with its own limits. Permanent conditions are never retried." },
-    { "name": "One slow part", "risk": "A slow CAPTCHA must not make the system miss new picks.", "fix": "Listening, extracting and betting run as separate workers joined by queues." }
+  "problem": "A tipster's picks are only worth acting on while the price is still good. Doing it by hand means watching a screen all day, retyping every detail into a second website and hoping you have not already backed the same game.",
+  "solution": "A pipeline that does the whole loop on its own, quickly and without repeating itself. When it cannot place a pick, because the game is not listed yet or the market is not supported, it says why and carries on.",
+  "benefits": [
+    { "title": "Never miss a pick", "body": "New picks are spotted and acted on within seconds, around the clock, without anyone watching." },
+    { "title": "No repeat bets", "body": "The same pick is never bet twice, even after a restart, because both duplicate checks are saved." },
+    { "title": "Games listed late are still caught", "body": "If the game is not on the platform yet, the pick is set aside and retried until the match starts." },
+    { "title": "A safety margin on the price", "body": "Odds are lowered slightly before the bet goes in, so a small price move does not cause a failed order." },
+    { "title": "A clear record of every decision", "body": "Each pick is logged as placed, failed or skipped with the reason, so nothing disappears silently." },
+    { "title": "Safe to stop and restart", "body": "Logins and the list of seen picks are saved, so a restart picks up where it left off." }
   ],
-  "internalsIntro": "Four workers share one event loop and talk only through queues. Each browser has its own engine and profile, so the two logins never interfere.",
-  "components": [
-    { "path": "main.py", "role": "Starts both browsers, signs in, then runs the listener, slug worker, executor worker and retry worker together." },
-    { "path": "browsers/blogabet.py", "role": "Firefox context with two pages: the listener tab and the extraction tab." },
-    { "path": "browsers/madmarket.py", "role": "Isolated Chromium context for the betting platform." },
-    { "path": "queues/event_queue.py", "role": "`tip_queue` for new tips and `bet_queue` for bet data, with traceable logging." },
-    { "path": "services/tip_listener.py", "role": "Detects new picks in api, observer or refresh mode." },
-    { "path": "services/data_extractor.py", "role": "Reads pick pages, handles CAPTCHA, parses and fingerprints." },
-    { "path": "services/bet_executor.py", "role": "Searches, fuzzy-matches, builds the betslip and places the order." },
-    { "path": "services/pending_retry_worker.py", "role": "Retries parked picks until kickoff or the attempt limit." },
-    { "path": "utils/parser.py", "role": "Builds bet types for football, basketball and volleyball." },
-    { "path": "utils/dedup_store.py", "role": "Persists seen picks and fingerprints." },
-    { "path": "utils/captcha_solver.py", "role": "reCAPTCHA v2 solving through a solver API." },
-    { "path": "logs/", "role": "App log, seen picks, fingerprints, bet results and the retry list." }
-  ],
-  "samplesIntro": "Everything the system decides is written to plain files, so any outcome can be traced after the fact. Examples below are real output formats; no credentials or account details appear in them.",
-  "samples": [
-    {
-      "label": "Bet result", "file": "logs/bet_results.txt",
-      "code": "{\"timestamp\": \"2026-03-21T19:00:07\", \"event_name\": \"FC Zürich - FC Thun 1898\", \"sport\": \"football\", \"bet_type\": \"for,ahover,12\", \"odds\": 1.671, \"stake\": 1.0, \"status\": \"success\", \"reason\": \"\"}\n{\"timestamp\": \"2026-03-21T20:07:09\", \"event_name\": \"Athletico Paranaense - Coritiba\", \"sport\": \"football\", \"bet_type\": \"\", \"odds\": 1.815, \"stake\": 0, \"status\": \"skipped\", \"reason\": \"unsupported_market:Number Of Cards In Match\"}",
-      "caption": "One line per attempt. The second line is a deliberate skip, with the reason recorded."
-    },
-    {
-      "label": "Fingerprints", "file": "logs/seen_fingerprints.txt",
-      "code": "FC Zürich - FC Thun 1898|O/U|Over|3|21 Mar 2026\nAthletico Paranaense - Coritiba|Number Of Cards In Match|Over|5.5|22 Mar 2026",
-      "caption": "The level 2 duplicate check: event, market, selection, line and date."
-    },
-    {
-      "label": "Fuzzy match", "file": "example",
-      "code": "Tip site:     FC PORTO - VFB STUTTGART\nBetting site: FC Porto vs. VfB Stuttgart\n\nhome_score = token_sort_ratio(\"FC PORTO\",      \"FC Porto\")      -> 95\naway_score = token_sort_ratio(\"VFB STUTTGART\", \"VfB Stuttgart\") -> 90\nfull_score = token_sort_ratio(full_name, title)                 -> 85\n\naccepted if any set passes:\n  standard     home >= 50  away >= 50  full >= 65\n  strong home  home >= 80  away >= 45  full >= 65\n  strong away  home >= 45  away >= 80  full >= 65",
-      "caption": "How two spellings of the same game are recognised as one."
-    }
+  "risks": [
+    { "risk": "The same pick shows up more than once", "handled": "Two saved checks, one on the pick and one on the bet itself, stop it being read or placed twice." },
+    { "risk": "The tip site asks to prove you are human", "handled": "A solver service completes the check and retries if needed, so the pick is not lost." },
+    { "risk": "A pick uses a market the platform does not offer", "handled": "It is skipped and recorded with the reason. The system never guesses a bet." },
+    { "risk": "The price moves before the bet goes in", "handled": "A configurable tolerance lowers the requested odds slightly to absorb the move." },
+    { "risk": "The two sites spell team names differently", "handled": "Fuzzy matching on both teams and the full title recognises the same game." },
+    { "risk": "The game is not on the platform yet", "handled": "The pick is parked and retried every 30 minutes, then every 5 once the game is live." }
   ],
   "decisions": [
-    { "decision": "Queues between the stages", "why": "A slow step such as a CAPTCHA or a retry must never delay new picks being noticed. Queues let each worker run at its own speed." },
-    { "decision": "Two browsers, two engines", "why": "Firefox for the tip source and Chromium for the platform keep the sessions, cookies and profiles fully isolated." },
-    { "decision": "Place orders through the API, not the interface", "why": "Calling the betslip and order endpoints with the live session is faster and far less fragile than clicking through pages." },
-    { "decision": "Persist the duplicate checks", "why": "A restart should never mean a repeated bet, so both levels of protection are saved to disk." },
-    { "decision": "Park instead of dropping", "why": "A game that is not listed yet is not a failure. Storing it and retrying turns a missed opportunity into a delayed one." },
-    { "decision": "Skip loudly, never guess", "why": "An unsupported market is recorded with a reason code. A wrong guess would cost money; a skip costs nothing." }
+    { "decision": "Separate workers joined by queues", "why": "A slow step like a CAPTCHA never delays spotting new picks, because each part runs at its own pace." },
+    { "decision": "Two separate browsers", "why": "One for the tip site and one for the betting platform, so the two logins never interfere with each other." },
+    { "decision": "Place orders through the platform's API", "why": "Faster and far less fragile than clicking through its pages, using the live login." },
+    { "decision": "Park a pick instead of dropping it", "why": "A game that is not listed yet is not a failure. Retrying turns a missed bet into a delayed one." }
   ],
-  "notes": "This page documents the architecture and behaviour of the system. Credentials, account details and the full source are not published."
+  "techStack": [
+    { "name": "Python 3.11 and asyncio", "role": "Runs spotting, reading and betting side by side without blocking." },
+    { "name": "Playwright", "role": "Drives real browsers to stay logged in to both sites." },
+    { "name": "Fuzzy matching", "role": "Recognises the same game across different team spellings." },
+    { "name": "REST APIs", "role": "Places orders directly with the betting platform." },
+    { "name": "CAPTCHA solver API", "role": "Gets past human-checks so picks are not missed." },
+    { "name": "Worker queues", "role": "Keeps each stage independent so nothing blocks." }
+  ],
+  "ctaHeading": "Want automation like this for your workflow?",
+  "ctaText": "I build pipelines that watch a source, act quickly, avoid repeating themselves and recover when things break."
 }
