@@ -7,7 +7,7 @@
   "description": "Hom22Cleans: a full-stack Django website for a London cleaning company, with an out-of-the-box email service that auto-replies to enquiries, threads replies by email address and lets the team respond from the admin dashboard.",
   "plain": "a cleaning company's website where every enquiry gets an instant, branded reply, and the owner can answer customers by email or from the dashboard without losing track of who said what.",
   "role": "Backend and full-stack engineer",
-  "status": "Live in production",
+  "status": "Live",
   "facts": [
     {
       "k": "Client",

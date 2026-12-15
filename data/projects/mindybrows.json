@@ -7,7 +7,7 @@
   "description": "MindyBrows: a scalable booking and payment platform that automates onboarding, payment verification and real-time communication across WhatsApp and Telegram.",
   "plain": "a business website where students sign up and upload their payment receipt, and the rest of the process runs on its own.",
   "role": "Backend and full-stack engineer",
-  "status": "Live in production",
+  "status": "Live",
   "stack": [
     "Microservices",
     "Django",
