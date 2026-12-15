@@ -238,13 +238,13 @@
       }
     });
     // swipe left / right on touch screens
-    var sx = null;
-    lb.addEventListener('touchstart', function (e) { sx = e.changedTouches[0].clientX; }, { passive: true });
-    lb.addEventListener('touchend', function (e) {
-      if (sx === null) return;
-      var dx = e.changedTouches[0].clientX - sx; sx = null;
-      if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
-    }, { passive: true });
+    // var sx = null;
+    // lb.addEventListener('touchstart', function (e) { sx = e.changedTouches[0].clientX; }, { passive: true });
+    // lb.addEventListener('touchend', function (e) {
+    //   if (sx === null) return;
+    //   var dx = e.changedTouches[0].clientX - sx; sx = null;
+    //   if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+    // }, { passive: true });
   }
 
   /*  Copy buttons on code samples  */
