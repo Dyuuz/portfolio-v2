@@ -129,7 +129,7 @@
 
   /*  Social posts renderer  */
   var data = window.SOCIAL_CONTENT || {};
-  var icons = { linkedin: 'i-linkedin', x: 'i-x', instagram: 'i-instagram' };
+var icons = { linkedin: 'i-linkedin', x: 'i-x', medium: 'i-medium', instagram: 'i-instagram' };
 
   function svg(id) {
     var ns = 'http://www.w3.org/2000/svg';
@@ -147,6 +147,17 @@
     return n;
   }
   function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+  function profileLink(cfg) {
+    if (!safeUrl(cfg.profile)) return null;
+    var wrap = el('div', 'posts__profile');
+    var a = el('a', 'btn btn--ghost', 'Follow on ' + cfg.label + ' ');
+    a.href = cfg.profile; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('data-track', 'social_profile_click');
+    a.setAttribute('data-track-label', cfg.label);
+    a.appendChild(svg('i-ext'));
+    wrap.appendChild(a);
+    return wrap;
+  }
 
   $$('[data-social]').forEach(function (box) {
     var key = box.getAttribute('data-social');
@@ -171,6 +182,8 @@
         a.appendChild(l);
         box.appendChild(a);
       });
+      var pl = profileLink(cfg);
+      if (pl) box.appendChild(pl);
       return;
     }
 

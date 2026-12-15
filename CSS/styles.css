@@ -604,3 +604,5 @@ strong { font-weight: 600; }
 /* 4-column skill card */
 .skill--xwide { grid-column: span 4; }
 @media (max-width: 980px) { .skill--xwide { grid-column: span 1; } }
+
+.posts__profile { grid-column: 1 / -1; display: flex; justify-content: flex-start; padding-top: .4rem; }
