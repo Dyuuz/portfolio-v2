@@ -1,0 +1,141 @@
+{
+  "slug": "hom22cleans",
+  "category": "app",
+  "order": 4,
+  "title": "Hom22Cleans",
+  "tagline": "A full-stack website for a London cleaning company, with a built-in email service that answers every enquiry instantly, keeps each conversation in one thread, and lets the team reply from the admin dashboard.",
+  "description": "Hom22Cleans: a full-stack Django website for a London cleaning company, with an out-of-the-box email service that auto-replies to enquiries, threads replies by email address and lets the team respond from the admin dashboard.",
+  "plain": "a cleaning company's website where every enquiry gets an instant, branded reply, and the owner can answer customers by email or from the dashboard without losing track of who said what.",
+  "role": "Backend and full-stack engineer",
+  "status": "Live in production",
+  "facts": [
+    {
+      "k": "Client",
+      "v": "Hom22Cleans, London (UK)"
+    }
+  ],
+  "stack": [
+    "Django",
+    "PostgreSQL",
+    "Celery",
+    "Redis",
+    "Resend",
+    "REST API",
+    "Docker"
+  ],
+  "links": {
+    "live": "https://ourhom22cleans.co.uk/"
+  },
+  "cover": {
+    "src": "/img/projects/hom22cleans/hero.jpg",
+    "alt": "Hom22Cleans home page"
+  },
+  "overview": {
+    "paragraphs": [
+      "Hom22Cleans is a production website for a domestic and commercial cleaning company serving London. It presents the company's twelve services and the sectors it works in, shows completed work, answers common questions, and gives visitors a single quote form to get in touch.",
+      "The part that sets it apart is the email service built into the platform. Most small-business sites send a contact form into a shared inbox and hope someone sees it. Here, every enquiry is saved, acknowledged straight away with a branded confirmation, forwarded to the team, and tracked as a conversation. Customer replies, sent from their normal email app, land back on the right conversation, and the team can answer from the admin dashboard with a preview of exactly what the customer will receive.",
+      "For a service business, the first reply is often what wins the job. The email service means a customer is never left wondering whether their message arrived, every message the company sends looks like it came from the company, and nothing gets lost between the website and the inbox."
+    ],
+    "useCases": [
+      "Quote and enquiry requests from the website contact form",
+      "Instant, branded acknowledgement of every enquiry",
+      "Two-way email conversations tracked per customer",
+      "Team-initiated outreach to prospects and commercial clients",
+      "Secure admin access with sign-in alerts"
+    ],
+    "status": "The public website, the email service (auto-replies, team alerts, threaded replies, direct outreach), the admin dashboard and the background job system are complete and live in production.",
+    "positioning": "Hom22Cleans is best read as a small-business website with a real communication system behind it: the kind of backend a cleaning company would normally need a CRM and a helpdesk to get, delivered as part of the site itself."
+  },
+  "featuresTitle": "The out-of-the-box email service",
+  "featuresIntro": "No third-party helpdesk and no shared inbox to babysit. The website itself sends, receives and organises the company's email, from the first enquiry to the last reply.",
+  "features": [
+    {
+      "title": "Instant branded confirmation",
+      "body": "The moment a visitor submits the contact form, they receive a confirmation email from the company's own domain that includes their ticket reference and a copy of their message. It is sent by a background job once the enquiry is safely saved, so a slow mail provider never makes the form hang or fail.",
+      "plain": "Customers know straight away that their message arrived, and the reply looks like it came from the business."
+    },
+    {
+      "title": "Every enquiry becomes a ticket",
+      "body": "Each submission creates a ticket linked to a client record keyed by email address, so repeat customers are recognised instead of duplicated. The admin dashboard shows each client with all of their tickets and a reply status, so unanswered messages stand out.",
+      "plain": "Nothing is lost in an inbox. Every customer has a history the team can open."
+    },
+    {
+      "title": "Team alerts that reply to the customer",
+      "body": "Each new enquiry or customer reply is forwarded to the team as a formatted notification with a link straight to the ticket. The reply-to is set to the customer, so answering from a phone goes to the right person.",
+      "plain": "The owner finds out about new enquiries quickly and can respond from wherever they are."
+    },
+    {
+      "title": "Replies stay in one thread",
+      "body": "Every outgoing email carries a unique reply address for its conversation. When a customer replies from their normal email app, a signed inbound webhook receives it, strips the quoted history, and attaches the reply to the correct ticket. Duplicate deliveries are ignored, and mail from the company's own addresses is filtered out so the system can never loop on itself.",
+      "plain": "A customer just hits reply. The system works out which conversation it belongs to."
+    },
+    {
+      "title": "Reply from the dashboard, with a preview",
+      "body": "From any ticket in the admin, the team writes a reply and previews the finished email, on desktop and mobile widths, before it is sent. Replies are logged on the ticket, so the whole conversation reads in order.",
+      "plain": "The team sees exactly what the customer will see before they hit send."
+    },
+    {
+      "title": "Direct outreach with the same threading",
+      "body": "The team can also start a conversation themselves, such as writing to a commercial prospect, with a recipient, company name and subject. These messages get their own reply address, so the prospect's answer comes back into the dashboard as a tracked thread rather than disappearing into a personal inbox.",
+      "plain": "Outbound emails are tracked as carefully as inbound ones."
+    },
+    {
+      "title": "Direct emails become tickets too",
+      "body": "If a customer skips the form and emails the company's address directly, the system creates a new client and ticket automatically, sends the same confirmation and alerts the team. Known spam senders can be blocked.",
+      "plain": "Email and the website feed the same system, so there is only one place to look."
+    },
+    {
+      "title": "Reliable by design",
+      "body": "All sending runs through Celery task queues with automatic retries, and each email records whether it was delivered, so a provider hiccup is retried rather than dropped. The contact endpoint is rate limited to protect the sender's reputation from abuse.",
+      "plain": "If an email fails to send, it is tried again. It does not quietly vanish."
+    },
+    {
+      "title": "How it helps the brand",
+      "body": "Fast acknowledgement builds trust before a job is booked. Every message comes from the company's own domain with consistent, branded templates. Customers get a personal, human thread rather than a no-reply robot, and the team can follow up quickly because every conversation is in one place.",
+      "plain": "Faster replies, a more professional first impression, and no enquiry slipping through the cracks."
+    },
+      {
+    "title": "How it saves cost",
+    "body": "The email service is part of the website itself, so the company does not need a separate helpdesk, shared-inbox tool or CRM, and there are no per-seat monthly fees as the team grows. Automatic confirmations and ticket tracking replace the manual work of acknowledging, forwarding and chasing enquiries, so staff spend their time on quotes and jobs. Because each customer conversation stays in one thread, no one has to re-ask or search through personal inboxes, and fewer enquiries are lost to slow replies.",
+    "plain": "No extra software subscriptions, less admin time, and fewer lost jobs."
+  }
+  ],
+  "galleryIntro": "The public website, and the admin inbox the team uses to run the email service.",
+  "gallery": [
+    {
+      "src": "/img/projects/hom22cleans/hero.png",
+      "alt": "Hom22Cleans home page",
+      "caption": "Home page."
+    },
+    {
+      "src": "/img/projects/hom22cleans/services.jpg",
+      "alt": "Hom22Cleans services page",
+      "caption": "Services page."
+    },
+    {
+      "src": "/img/projects/hom22cleans/contact.jpg",
+      "alt": "Hom22Cleans contact and quote form",
+      "caption": "Contact and quote form."
+    },
+    {
+      "src": "/img/projects/hom22cleans/confirmation_email.jpg",
+      "alt": "Branded confirmation email sent to a customer",
+      "caption": "Branded confirmation email sent to the customer."
+    },
+    {
+      "src": "/img/projects/hom22cleans/admin_tickets.jpg",
+      "alt": "Admin ticket inbox with reply status",
+      "caption": "Admin ticket inbox with reply status."
+    },
+    {
+      "src": "/img/projects/hom22cleans/admin_reply_preview.jpg",
+      "alt": "Admin reply composer with email preview",
+      "caption": "Reply composer with desktop and mobile email preview."
+    }
+  ],
+  "testimonial": {
+    "quote": "Lekan delivered an excellent website for our cleaning business. The built-in email system makes managing customer enquiries and replies much easier. Everything works seamlessly, and the overall result exceeded my expectations. Highly recommended.",
+    "name": "Steve",
+    "role": "CEO, Hom22Cleans, UK"
+  }
+}

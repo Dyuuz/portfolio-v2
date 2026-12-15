@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/CSS/styles.css">
+  <link rel="stylesheet" href="/CSS/project-app.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/avatar.jpeg">
+  <title>Hom22Cleans | Olamilekan Oyesunle</title>
+  <meta name="description" content="Hom22Cleans: a full-stack Django website for a London cleaning company, with an out-of-the-box email service that auto-replies to enquiries, threads replies by email address and lets the team respond from the admin dashboard.">
+  <meta name="author" content="Olamilekan Oyesunle">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lekanoyesunle.com/project/hom22cleans">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Olamilekan Oyesunle Portfolio">
+  <meta property="og:title" content="Hom22Cleans">
+  <meta property="og:description" content="Hom22Cleans: a full-stack Django website for a London cleaning company, with an out-of-the-box email service that auto-replies to enquiries, threads replies by email address and lets the team respond from the admin dashboard.">
+  <meta property="og:image" content="https://lekanoyesunle.com/img/projects/hom22cleans/about.png">
+  <meta property="og:url" content="https://lekanoyesunle.com/project/hom22cleans">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hom22Cleans">
+  <meta name="twitter:description" content="Hom22Cleans: a full-stack Django website for a London cleaning company, with an out-of-the-box email service that auto-replies to enquiries, threads replies by email address and lets the team respond from the admin dashboard.">
+  <meta name="twitter:image" content="https://lekanoyesunle.com/img/projects/hom22cleans/about.png">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-55TB5JM8K6"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-55TB5JM8K6');</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Hom22Cleans","description":"Hom22Cleans: a full-stack Django website for a London cleaning company, with an out-of-the-box email service that auto-replies to enquiries, threads replies by email address and lets the team respond from the admin dashboard.","url":"https://lekanoyesunle.com/project/hom22cleans","image":"https://lekanoyesunle.com/img/projects/hom22cleans/about.png","author":{"@type":"Person","name":"Olamilekan Oyesunle","url":"https://lekanoyesunle.com"}}</script>
+</head><body class="pa" data-template="app">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V6a2 2 0 012-2h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.2-6.8L5.3 22H2.2l7.7-8.8L2 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="pj-progress" id="pj-progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="/" class="nav__logo" aria-label="Lekan.dev, home">Lekan<span>.dev</span></a>
+    <nav class="nav__menu" id="nav-menu" aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#projects" class="active" aria-current="page">Projects</a></li>
+        <li><a href="/#social">Social</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#testimonials">Testimonials</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--ghost nav__resume" href="/resume/LekanOyeCVJune26.pdf" download data-track="resume_download" data-track-label="Navbar Resume">Resume <svg class="ico " aria-hidden="true"><use href="#i-down"/></svg></a>
+    </nav>
+    <div class="nav__tools">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">
+        <svg class="ico ico--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="ico ico--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <button class="icon-btn nav__toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<article>
+  <header class="pa-hero">
+    <div class="container">
+      <nav class="pj-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/?cat=fullstack#projects">Full-Stack Applications</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Hom22Cleans</span>
+      </nav>
+      <div class="pa-hero__grid">
+        <div class="pa-hero__copy">
+          <h1 class="pa-title">Hom22Cleans</h1>
+          <p class="pa-lede">A full-stack website for a London cleaning company, with a built-in email service that answers every enquiry instantly, keeps each conversation in one thread, and lets the team reply from the admin dashboard.</p>
+          <p class="pa-plain"><strong>In short:</strong> a cleaning company's website where every enquiry gets an instant, branded reply, and the owner can answer customers by email or from the dashboard without losing track of who said what.</p>
+          <div class="pa-actions"><a class="btn btn--primary" href="https://ourhom22cleans.co.uk/" target="_blank" rel="noopener" data-track="project_link" data-track-label="hom22cleans:live">Visit live site <svg class="ico " aria-hidden="true"><use href="#i-ext"/></svg></a></div>
+        </div>
+        <dl class="pa-facts">
+          <div><dt>Type</dt><dd>Full-Stack Application</dd></div><div><dt>My role</dt><dd>Backend and full-stack engineer</dd></div><div><dt>Status</dt><dd>Live in production</dd></div><div><dt>Client</dt><dd>Hom22Cleans, London (UK)</dd></div>
+          <div class="pa-facts__stack"><dt>Built with</dt><dd><ul class="chips chips--accent"><li>Django</li><li>PostgreSQL</li><li>Celery</li><li>Redis</li><li>Resend</li><li>REST API</li><li>Docker</li></ul></dd></div>
+        </dl>
+      </div>
+      <figure class="pa-cover"><div class="pa-cover__bar" aria-hidden="true"><i></i><i></i><i></i><span>ourhom22cleans.co.uk</span></div><div class="pa-cover__img"><img class="" src="/img/projects/hom22cleans/about.png" alt="Hom22Cleans home page" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></div></figure>
+    </div>
+  </header>
+
+  <div class="container pa-layout">
+    <aside class="pa-rail" aria-label="On this page">
+      <p class="pa-rail__title">On this page</p>
+      <ul class="pa-toc"><li><a href="#overview">Overview</a></li><li><a href="#features">What it does</a></li><li><a href="#interface">User Interface</a></li><li><a href="#feedback">Client feedback</a></li></ul>
+      <a class="pa-rail__back" href="/?cat=fullstack#projects"><svg class="ico " aria-hidden="true"><use href="#i-back"/></svg> All full-stack applications</a>
+    </aside>
+    <div class="pa-body">
+      <section class="pa-sec" id="overview" aria-label="Overview"><h2>Project overview</h2>
+      <div class="pa-prose"><p>Hom22Cleans is a production website for a domestic and commercial cleaning company serving London. It presents the company's twelve services and the sectors it works in, shows completed work, answers common questions, and gives visitors a single quote form to get in touch.</p><p>The part that sets it apart is the email service built into the platform. Most small-business sites send a contact form into a shared inbox and hope someone sees it. Here, every enquiry is saved, acknowledged straight away with a branded confirmation, forwarded to the team, and tracked as a conversation. Customer replies, sent from their normal email app, land back on the right conversation, and the team can answer from the admin dashboard with a preview of exactly what the customer will receive.</p><p>For a service business, the first reply is often what wins the job. The email service means a customer is never left wondering whether their message arrived, every message the company sends looks like it came from the company, and nothing gets lost between the website and the inbox.</p></div>
+      <div class="pa-ov">
+        <div class="pa-ov__box">
+          <h3>Use cases</h3>
+          <ul class="pa-usecases"><li>Quote and enquiry requests from the website contact form</li><li>Instant, branded acknowledgement of every enquiry</li><li>Two-way email conversations tracked per customer</li><li>Team-initiated outreach to prospects and commercial clients</li><li>Secure admin access with sign-in alerts</li></ul>
+        </div>
+        <div class="pa-ov__box pa-ov__box--status">
+          <h3>Current status</h3>
+          <p>The public website, the email service (auto-replies, team alerts, threaded replies, direct outreach), the admin dashboard and the background job system are complete and live in production.</p>
+        </div>
+      </div>
+      <p class="pa-positioning">Hom22Cleans is best read as a small-business website with a real communication system behind it: the kind of backend a cleaning company would normally need a CRM and a helpdesk to get, delivered as part of the site itself.</p></section>
+<section class="pa-sec" id="features" aria-label="What it does"><h2>The out-of-the-box email service</h2>
+      <p class="pa-intro">No third-party helpdesk and no shared inbox to babysit. The website itself sends, receives and organises the company's email, from the first enquiry to the last reply.</p>
+      <ul class="pa-features">
+        <li class="pa-feature">
+          <h3>Instant branded confirmation</h3>
+          <p>The moment a visitor submits the contact form, they receive a confirmation email from the company's own domain that includes their ticket reference and a copy of their message. It is sent by a background job once the enquiry is safely saved, so a slow mail provider never makes the form hang or fail.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Customers know straight away that their message arrived, and the reply looks like it came from the business.</p>
+        </li><li class="pa-feature">
+          <h3>Every enquiry becomes a ticket</h3>
+          <p>Each submission creates a ticket linked to a client record keyed by email address, so repeat customers are recognised instead of duplicated. The admin dashboard shows each client with all of their tickets and a reply status, so unanswered messages stand out.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Nothing is lost in an inbox. Every customer has a history the team can open.</p>
+        </li><li class="pa-feature">
+          <h3>Team alerts that reply to the customer</h3>
+          <p>Each new enquiry or customer reply is forwarded to the team as a formatted notification with a link straight to the ticket. The reply-to is set to the customer, so answering from a phone goes to the right person.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> The owner finds out about new enquiries quickly and can respond from wherever they are.</p>
+        </li><li class="pa-feature">
+          <h3>Replies stay in one thread</h3>
+          <p>Every outgoing email carries a unique reply address for its conversation. When a customer replies from their normal email app, a signed inbound webhook receives it, strips the quoted history, and attaches the reply to the correct ticket. Duplicate deliveries are ignored, and mail from the company's own addresses is filtered out so the system can never loop on itself.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> A customer just hits reply. The system works out which conversation it belongs to.</p>
+        </li><li class="pa-feature">
+          <h3>Reply from the dashboard, with a preview</h3>
+          <p>From any ticket in the admin, the team writes a reply and previews the finished email, on desktop and mobile widths, before it is sent. Replies are logged on the ticket, so the whole conversation reads in order.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> The team sees exactly what the customer will see before they hit send.</p>
+        </li><li class="pa-feature">
+          <h3>Direct outreach with the same threading</h3>
+          <p>The team can also start a conversation themselves, such as writing to a commercial prospect, with a recipient, company name and subject. These messages get their own reply address, so the prospect's answer comes back into the dashboard as a tracked thread rather than disappearing into a personal inbox.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Outbound emails are tracked as carefully as inbound ones.</p>
+        </li><li class="pa-feature">
+          <h3>Direct emails become tickets too</h3>
+          <p>If a customer skips the form and emails the company's address directly, the system creates a new client and ticket automatically, sends the same confirmation and alerts the team. Known spam senders can be blocked.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Email and the website feed the same system, so there is only one place to look.</p>
+        </li><li class="pa-feature">
+          <h3>Reliable by design</h3>
+          <p>All sending runs through Celery task queues with automatic retries, and each email records whether it was delivered, so a provider hiccup is retried rather than dropped. The contact endpoint is rate limited to protect the sender's reputation from abuse.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> If an email fails to send, it is tried again. It does not quietly vanish.</p>
+        </li><li class="pa-feature">
+          <h3>How it helps the brand</h3>
+          <p>Fast acknowledgement builds trust before a job is booked. Every message comes from the company's own domain with consistent, branded templates. Customers get a personal, human thread rather than a no-reply robot, and the team can follow up quickly because every conversation is in one place.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> Faster replies, a more professional first impression, and no enquiry slipping through the cracks.</p>
+        </li>
+        <li class="pa-feature">
+          <h3>How it saves cost</h3>
+          <p>The email service is part of the website itself, so the company does not need a separate helpdesk, shared-inbox tool or CRM, and there are no per-seat monthly fees as the team grows. Automatic confirmations and ticket tracking replace the manual work of acknowledging, forwarding and chasing enquiries, so staff spend their time on quotes and jobs. Because each customer conversation stays in one thread, no one has to re-ask or search through personal inboxes, and fewer enquiries are lost to slow replies.</p>
+          <p class="pa-feature__plain"><strong>In short:</strong> No extra software subscriptions, less admin time, and fewer lost jobs.</p>
+        </li>
+      </ul></section>
+<section class="pa-sec" id="interface" aria-label="User Interface"><h2>User Interface</h2>
+      <p class="pa-intro">The public website, and the admin inbox the team uses to run the email service.</p>
+      <div class="pa-gallery pa-gallery--ui">
+        <figure class="pa-shot">
+          <a class="pa-shot__frame" href="/img/projects/hom22cleans/home.png" target="_blank" rel="noopener" aria-label="Open full size: Hom22Cleans home page">
+            <img class="" src="/img/projects/hom22cleans/home.png" alt="Hom22Cleans home page" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          </a>
+          <figcaption>Home page.</figcaption>
+        </figure>
+
+        <figure class="pa-shot">
+          <a class="pa-shot__frame" href="/img/projects/hom22cleans/sectors.png" target="_blank" rel="noopener" aria-label="Open full size: Hom22Cleans sectors page">
+            <img class="" src="/img/projects/hom22cleans/sectors.png" alt="Hom22Cleans sectors page" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          </a>
+          <figcaption>Sectors page.</figcaption>
+        </figure>
+
+        <figure class="pa-shot">
+          <a class="pa-shot__frame" href="/img/projects/hom22cleans/services.png" target="_blank" rel="noopener" aria-label="Open full size: Hom22Cleans services page">
+            <img class="" src="/img/projects/hom22cleans/services.png" alt="Hom22Cleans services page" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          </a>
+          <figcaption>Services page.</figcaption>
+        </figure>
+
+        <figure class="pa-shot">
+          <a class="pa-shot__frame" href="/img/projects/hom22cleans/contact.png" target="_blank" rel="noopener" aria-label="Open full size: Hom22Cleans contact and quote form">
+            <img class="" src="/img/projects/hom22cleans/contact.png" alt="Hom22Cleans contact and quote form" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          </a>
+          <figcaption>Contact and quote form.</figcaption>
+        </figure>
+
+        <figure class="pa-shot">
+          <a class="pa-shot__frame" href="/img/projects/hom22cleans/confirmation_email.png" target="_blank" rel="noopener" aria-label="Open full size: Branded confirmation email sent to a customer">
+            <img class="" src="/img/projects/hom22cleans/confirmation_email.png" alt="Branded confirmation email sent to a customer" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          </a>
+          <figcaption>Branded confirmation email sent to the customer.</figcaption>
+        </figure>
+
+        <figure class="pa-shot">
+          <a class="pa-shot__frame" href="/img/projects/hom22cleans/admin_reply_status.png" target="_blank" rel="noopener" aria-label="Open full size: Admin ticket inbox with reply status">
+            <img class="" src="/img/projects/hom22cleans/admin_reply_status.png" alt="Admin ticket inbox with reply status" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          </a>
+          <figcaption>Admin ticket inbox with reply history and new reply box.</figcaption>
+        </figure>
+
+        <figure class="pa-shot">
+          <a class="pa-shot__frame" href="/img/projects/hom22cleans/admin_reply_preview.png" target="_blank" rel="noopener" aria-label="Open full size: Admin reply composer with email preview">
+            <img class="" src="/img/projects/hom22cleans/admin_reply_preview.png" alt="Admin reply composer with email preview" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+          </a>
+          <figcaption>Reply composer with desktop and mobile email preview.</figcaption>
+        </figure>
+      </div></section>
+<section class="pa-sec" id="feedback" aria-label="Client feedback"><h2>Client feedback</h2>
+      <figure class="pa-quote">
+        <blockquote>Lekan delivered an excellent website for our cleaning business. The built-in email system makes managing customer enquiries and replies much easier. Everything works seamlessly, and the overall result exceeded my expectations. Highly recommended.</blockquote>
+        <figcaption><strong>Steve</strong><span>CEO, Hom22Cleans, UK</span></figcaption>
+      </figure></section>
+    </div>
+  </div>
+
+  <div class="container"><nav class="pj-pager" aria-label="More projects">
+    <a class="pj-pager__card pj-pager__card--prev" href="/project/techscape">
+      <span class="pj-pager__dir"><svg class="ico " aria-hidden="true"><use href="#i-back"/></svg> Previous project</span>
+      <span class="pj-pager__title">TechScape</span>
+      <span class="pj-pager__sub">A scalable tech blog platform with personalized content discovery, rich publishing tools, and a reader experience engineered for engagement.</span>
+    </a>
+    <a class="pj-pager__card pj-pager__card--next" href="/project/mindybrows">
+      <span class="pj-pager__dir">Next project <svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <span class="pj-pager__title">MindyBrows</span>
+      <span class="pj-pager__sub">Scalable booking and payment platform that automates onboarding, payment verification, and real-time communication across WhatsApp and Telegram.</span>
+    </a></nav></div>
+</article>
+<section class="pj-cta" aria-labelledby="cta-title">
+  <div class="container pj-cta__inner">
+    <div>
+      <h2 id="cta-title">Need something like this built?</h2>
+      <p>I take backend systems and full-stack products from first sketch to production. Tell me what you are working on.</p>
+    </div>
+    <div class="pj-cta__actions">
+      <a class="btn btn--primary" href="mailto:lekanoyesunle@gmail.com?subject=Project%20enquiry">Email me <svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></a>
+      <a class="btn btn--ghost" href="/#projects">All projects</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="/" class="nav__logo">Lekan<span>.dev</span></a>
+      <p>Scalable Architectures · Clean APIs · Reliable Systems</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="/#skills">Skills</a><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#services">Services</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="footer__social">
+      <a href="https://github.com/Dyuuz" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico " aria-hidden="true"><use href="#i-github"/></svg></a>
+      <a href="https://www.linkedin.com/in/dyuuz" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico " aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+      <a href="https://x.com/PearlAviz" target="_blank" rel="noopener" aria-label="X"><svg class="ico " aria-hidden="true"><use href="#i-x"/></svg></a>
+      <a href="mailto:lekanoyesunle@gmail.com" aria-label="Email"><svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></a>
+    </div>
+  </div>
+  <div class="container footer__legal">© 2026 Oyesunle Olamilekan</div>
+</footer>
+<script src="/JS/project.js"></script>
+</body>
+</html>
