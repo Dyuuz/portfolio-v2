@@ -182,6 +182,22 @@ function renderDataV2(p, siblings) {
   const cat = CATEGORIES.data;
   const S = [];
 
+  // Overview: tells a first-time visitor what kind of project this is, which platforms it
+  // works with and what it does, before anything else.
+  // JSON shape:  intro: { type: "...", platforms: [{ name, role }], text: "..." | ["...", "..."] }
+  if (p.intro) {
+    const paras = [].concat(p.intro.text || []);
+    S.push({ id: 'overview', label: 'Overview', html: `
+    <h2>Overview</h2>
+    <div class="dx-intro">
+      <dl class="dx-intro__meta">
+        ${p.intro.type ? `<div class="dx-intro__row"><dt>Project type</dt><dd>${md(p.intro.type)}</dd></div>` : ''}
+        ${p.intro.platforms?.length ? `<div class="dx-intro__row"><dt>Platforms used</dt><dd><ul class="dx-intro__platforms">${p.intro.platforms.map(pl => `<li><strong>${esc(pl.name)}</strong>${pl.role ? `<span>${md(pl.role)}</span>` : ''}</li>`).join('')}</ul></dd></div>` : ''}
+      </dl>
+      <div class="dx-intro__text">${paras.map(t => `<p>${md(t)}</p>`).join('')}</div>
+    </div>` });
+  }
+
   // What it does: one plain sentence, then the flow in four steps
   if (p.summary || p.flow?.length) S.push({ id: 'what', label: 'What it does', html: `
     <h2>What it does</h2>
