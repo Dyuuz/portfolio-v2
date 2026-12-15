@@ -600,3 +600,7 @@ strong { font-weight: 600; }
   transform: translateY(-1px);
   box-shadow: none;
 }
+
+/* 4-column skill card */
+.skill--xwide { grid-column: span 4; }
+@media (max-width: 980px) { .skill--xwide { grid-column: span 1; } }

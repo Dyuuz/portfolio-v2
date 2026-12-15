@@ -201,60 +201,67 @@
     </header>
 
     <div class="skills">
-      <article class="skill skill--wide reveal">
-        <p class="skill__tag">Backend</p>
-        <h3>Frameworks &amp; APIs</h3>
-        <p class="skill__plain">The core that powers an app: handling requests, logins and business rules.</p>
-        <ul class="chips"><li>Django</li><li>FastAPI</li><li>REST APIs</li><li>Async APIs</li></ul>
-      </article>
-
       <article class="skill reveal">
         <p class="skill__tag">Core</p>
         <h3>Languages</h3>
-        <p class="skill__plain">What everything is written in.</p>
+        <p class="skill__plain">What every project runs on.</p>
         <ul class="chips"><li>Python</li><li>JavaScript</li><li>SQL</li></ul>
+      </article>
+
+      <article class="skill skill--xwide reveal">
+        <p class="skill__tag">Backend</p>
+        <h3>Frameworks &amp; APIs</h3>
+        <p class="skill__plain">The core that powers an app: handling requests, logic and business rules.</p>
+        <ul class="chips"><li>Django</li><li>FastAPI</li><li>REST APIs</li><li>Async APIs</li><li>Websocket</li></ul>
       </article>
 
       <article class="skill reveal">
         <p class="skill__tag">Frontend</p>
         <h3>Web Interfaces</h3>
-        <p class="skill__plain">The pages people actually see and click.</p>
+        <p class="skill__plain">Where people meet the product.</p>
         <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
       </article>
 
-      <article class="skill skill--wide reveal">
+      <article class="skill skill--xwide reveal">
         <p class="skill__tag">Storage</p>
         <h3>Databases</h3>
         <p class="skill__plain">Where information lives, kept fast, consistent and safe.</p>
-        <ul class="chips"><li>PostgreSQL</li><li>SQLite</li><li>Redis</li><li>ORM Optimization</li><li>Performance Tuning</li><li>Relational Modeling</li><li>Database Reliability</li></ul>
+        <ul class="chips"><li>PostgreSQL</li><li>SQLite</li><li>Redis</li><li>SQLAlchemy &amp; Alembic</li></ul>
       </article>
 
       <article class="skill skill--wide reveal">
         <p class="skill__tag">Data</p>
         <h3>Data Engineering</h3>
         <p class="skill__plain">Moving live data from many sources into something usable.</p>
-        <ul class="chips"><li>Real-Time Data Pipelines</li><li>API Aggregation</li><li>ML Workflow Integration</li><li>LLM/RAG Integration</li><li>Data Ingestion</li></ul>
+        <ul class="chips"><li>Real-Time Data Pipelines</li><li>API Aggregation</li><li>Data Ingestion</li></ul>
+      </article>
+
+      <article class="skill skill--wide reveal">
+        <p class="skill__tag">AI</p>
+        <h3>AI Integration</h3>
+        <p class="skill__plain">Putting language models to work on your data and delivering the results automatically.</p>
+        <ul class="chips"><li>LLM/ML Integration</li><li>Prompt Engineering</li></ul>
       </article>
 
       <article class="skill reveal">
         <p class="skill__tag">Automation</p>
         <h3>Workflows</h3>
         <p class="skill__plain">Repetitive tasks that run on their own.</p>
-        <ul class="chips"><li>Event-Driven Automation</li><li>Scheduled Jobs</li><li>Selenium</li><li>Playwright</li></ul>
+        <ul class="chips"><li>Scripting</li><li>Event-Driven Automation</li><li>Scheduled Jobs</li><li>Selenium</li><li>Playwright</li></ul>
       </article>
 
       <article class="skill reveal">
         <p class="skill__tag">Infrastructure</p>
         <h3>DevOps</h3>
         <p class="skill__plain">Shipping code safely and repeatably.</p>
-        <ul class="chips"><li>Docker</li><li>GitHub Actions</li><li>CI/CD</li><li>Linux</li><li>AWS EC2</li></ul>
+        <ul class="chips"><li>Docker</li><li>GitHub Actions</li><li>CI/CD</li><li>Linux</li></ul>
       </article>
 
-      <article class="skill skill--wide reveal">
+      <article class="skill reveal">
         <p class="skill__tag">Design</p>
         <h3>Architecture</h3>
         <p class="skill__plain">How the pieces fit together so a system can grow without breaking.</p>
-        <ul class="chips"><li>Microservices</li><li>Monolith</li><li>Event-Driven</li><li>Caching strategies</li><li>Concurrency Control</li><li>Layered Architecture</li><li>System Design</li></ul>
+        <ul class="chips"><li>Microservices</li><li>Monolith</li><li>System Design</li></ul>
       </article>
     </div>
   </div>
@@ -584,14 +591,14 @@
       <article class="service reveal">
         <span class="service__n">01</span>
         <h3>Backend System Design</h3>
-        <p>Architecture design for scalable, maintainable systems — layered backends, microservices, event-driven workflows, and clean separation of concerns from day one.</p>
-        <p class="service__value"><span>What you get</span> A solid foundation that is easier to extend as your product grows.</p>
+        <p>Backend architecture shaped around your requirements: layered services, microservices or event-driven workflows, whichever fits how your business actually operates.</p>
+        <p class="service__value"><span>What you get</span> A foundation built for your needs that is easy to extend as your product grows.</p>
       </article>
       <article class="service reveal">
         <span class="service__n">02</span>
         <h3>REST API Development</h3>
-        <p>Production-grade APIs with authentication, RBAC, rate limiting, versioning, and thorough test coverage. Built with Django or FastAPI to your spec.</p>
-        <p class="service__value"><span>What you get</span> A secure, well-tested connection between your app, your data and other services.</p>
+        <p>Secure, well-tested APIs built to your spec in Django or FastAPI, with the authentication, access roles and integrations your product needs.</p>
+        <p class="service__value"><span>What you get</span> A reliable connection between your app, your data and the services you depend on.</p>
       </article>
       <article class="service reveal">
         <span class="service__n">03</span>
@@ -601,33 +608,33 @@
       </article>
       <article class="service reveal">
         <span class="service__n">04</span>
-        <h3>Automation &amp; Scripting</h3>
-        <p>Event-driven and scheduled automation, background job pipelines, Python scripting, Selenium/Playwright workflows — reducing manual workload significantly.</p>
-        <p class="service__value"><span>What you get</span> Repetitive tasks handled automatically, freeing your time.</p>
+        <h3>AI Integration &amp; Automated Insights</h3>
+        <p>Connect a language model to your data and turn it into summaries, analysis or alerts, delivered to you or your clients automatically.</p>
+        <p class="service__value"><span>What you get</span> AI results delivered straight into your workflow, with no manual handling.</p>
       </article>
       <article class="service reveal">
         <span class="service__n">05</span>
-        <h3>Real-Time Data Pipelines</h3>
-        <p>High-frequency data ingestion, WebSocket streams, API aggregation, and ML workflow integration — built for low-latency, high-throughput environments.</p>
-        <p class="service__value"><span>What you get</span> Fresh data arriving fast and reliably, ready to act on.</p>
+        <h3>Automation &amp; Scripting</h3>
+        <p>Custom automation built around your workflow: scheduled jobs, event-driven triggers and browser automation that take repetitive tasks off your team's hands.</p>
+        <p class="service__value"><span>What you get</span> Repetitive work handled automatically, with a clear record of what ran.</p>
       </article>
       <article class="service reveal">
         <span class="service__n">06</span>
+        <h3>Real-Time Data Pipelines</h3>
+        <p>High-frequency data ingestion, WebSocket streams, API aggregation, and ML workflow integration built for low-latency, high-throughput environments.</p>
+        <p class="service__value"><span>What you get</span> Fresh data arriving fast and reliably, ready to act on.</p>
+      </article>
+      <article class="service reveal">
+        <span class="service__n">07</span>
         <h3>Database Optimization</h3>
         <p>PostgreSQL schema design, ORM query optimization, index tuning, and performance profiling to eliminate bottlenecks before they hit production.</p>
         <p class="service__value"><span>What you get</span> An app that stays fast as your data grows.</p>
       </article>
       <article class="service reveal">
-        <span class="service__n">07</span>
-        <h3>Observability &amp; System Monitoring</h3>
-        <p>Structured logging, metrics tracking, performance monitoring, and production debugging workflows to maintain system health at scale using sentry, grafana etc</p>
-        <p class="service__value"><span>What you get</span> Clear visibility into problems, so they are found and fixed quickly.</p>
-      </article>
-      <article class="service reveal">
         <span class="service__n">08</span>
-        <h3>System Testing &amp; Quality Engineering</h3>
-        <p>Unit testing, Integration testing, API contract testing, test automation pipelines, and reliability-driven development.</p>
-        <p class="service__value"><span>What you get</span> Confidence that new changes won't break what already works.</p>
+        <h3>Testing, Monitoring &amp; Reliability</h3>
+        <p>Automated testing before release and structured logging and monitoring in production, so problems are caught early and fixed fast.</p>
+        <p class="service__value"><span>What you get</span> Confidence that changes won't break what works, and clear visibility when something does.</p>
       </article>
       <article class="service reveal">
         <span class="service__n">09</span>
