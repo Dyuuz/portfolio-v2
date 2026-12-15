@@ -326,21 +326,39 @@
 
     <div class="tabs reveal" data-tabs="projects">
       <div class="tabs__list" role="tablist" aria-label="Project categories">
-        <button class="tab" role="tab" id="tab-fullstack" aria-controls="panel-fullstack" aria-selected="true" type="button">Full-Stack Applications <span class="tab__n">3</span></button>
+        <button class="tab" role="tab" id="tab-fullstack" aria-controls="panel-fullstack" aria-selected="true" type="button">Full-Stack Applications <span class="tab__n">4</span></button>
         <button class="tab" role="tab" id="tab-backend" aria-controls="panel-backend" aria-selected="false" tabindex="-1" type="button">Backend Services <span class="tab__n">1</span></button>
         <button class="tab" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1" type="button">Data Engineering <span class="tab__n">7</span></button>
       </div>
 
       <!-- FULL-STACK -->
       <div class="tabs__panel" role="tabpanel" id="panel-fullstack" aria-labelledby="tab-fullstack">
-        <div class="cards cards--feature">
+        <div class="cards cards--feature">''
+
+          <article class="card card--feature card--flip">
+            <a class="card__media" href="/project/hom22cleans" tabindex="-1" aria-hidden="true" data-track="project_click" data-track-label="Hom22Cleans">
+              <img src="/img/projects/hom22cleans/home.png" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+            </a>
+            <div class="card__body">
+              <p class="card__kicker">01 · Full-Stack · Email Automation</p>
+              <h3 class="card__title">Hom22Cleans</h3>
+              <p class="card__desc">Full-stack website for a London cleaning company with a built-in email service: instant branded replies, threaded two-way conversations and a team inbox with reply previews, all inside the admin dashboard.</p>
+              <p class="card__plain"><strong>In short:</strong> a cleaning company's website where every enquiry gets an instant reply and no customer message gets lost.</p>
+              <ul class="chips chips--accent"><li>Django</li><li>Email Service</li><li>Celery</li><li>Resend</li><li>PostgreSQL</li></ul>
+              <p class="card__result"><svg class="ico"><use href="#i-star"/></svg> Instant branded replies, threaded conversations, reply from the dashboard.</p>
+              <div class="card__links">
+                <a class="link link--main" href="/project/hom22cleans" data-track="project_click" data-track-label="Hom22Cleans">Case study <svg class="ico"><use href="#i-arrow"/></svg></a>
+                <a class="link" href="https://ourhom22cleans.co.uk/" target="_blank" rel="noopener">Live site <svg class="ico"><use href="#i-ext"/></svg></a>
+              </div>
+            </div>
+          </article>
 
           <article class="card card--feature">
             <a class="card__media" href="/project/mindybrows" tabindex="-1" aria-hidden="true" data-track="project_click" data-track-label="MindyBrows">
               <img src="/img/projects/mindy_brows/hero.jpg" alt="" loading="lazy" decoding="async">
             </a>
             <div class="card__body">
-              <p class="card__kicker">01 · Full-Stack · Microservices</p>
+              <p class="card__kicker">02 · Full-Stack · Microservices</p>
               <h3 class="card__title">MindyBrows</h3>
               <p class="card__desc">Scalable booking and payment platform that automates onboarding, payment verification, and real-time communication across WhatsApp and Telegram.</p>
               <p class="card__plain"><strong>In short:</strong> a business website that handles class sign-ups, payment checks and student messages on its own.</p>
@@ -358,7 +376,7 @@
               <img src="/img/projects/blocksigma/Blocksigma1.jpg" alt="" loading="lazy" decoding="async">
             </a>
             <div class="card__body">
-              <p class="card__kicker">02 · Full-Stack · ML Pipelines</p>
+              <p class="card__kicker">03 · Full-Stack · ML Pipelines</p>
               <h3 class="card__title">BlockSigma</h3>
               <p class="card__desc">Real-time ML crypto forecasting system with integrated data engineering and automated prediction pipelines. Processes high-frequency market signals with minimal latency.</p>
               <p class="card__plain"><strong>In short:</strong> predicts crypto price direction over 4 and 12 hours, then publicly tracks how accurate those predictions turned out.</p>
@@ -377,7 +395,7 @@
               <img src="/img/projects/techscape/TecscapeTopics.jpg" alt="" loading="lazy" decoding="async">
             </a>
             <div class="card__body">
-              <p class="card__kicker">03 · Full-Stack · Content Platform</p>
+              <p class="card__kicker">04 · Full-Stack · Content Platform</p>
               <h3 class="card__title">TechScape</h3>
               <p class="card__desc">A scalable tech blog platform with personalized content discovery, rich publishing tools, and a reader experience engineered for engagement.</p>
               <p class="card__plain"><strong>In short:</strong> a tech blog where readers get recommendations based on what they like, and staff manage posts and subscribers.</p>
@@ -635,6 +653,11 @@
      <div class="deck__stage">
       <figure class="testi">
         <div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div>
+        <blockquote>Lekan delivered an excellent website for our cleaning business. The built-in email system makes managing customer enquiries and replies much easier. Everything works seamlessly, and the overall result exceeded my expectations. Highly recommended.</blockquote>
+        <figcaption><strong>Stev</strong><span>CEO Hom22Cleans, UK</span></figcaption>
+      </figure>
+      <figure class="testi">
+        <div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div>
         <blockquote>Lekan was contracted to build the backend for our logistics platform and delivered ahead of schedule. The APIs were cleanly structured, properly documented, and performed reliably at scale. Highly recommended.</blockquote>
         <figcaption><strong>Al Rahman</strong><span>Founder, INSBRID · Saudi Arabia</span></figcaption>
       </figure>
@@ -642,11 +665,6 @@
         <div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div>
         <blockquote>Lekan delivered multiple automation and live data pipeline projects with precision and speed. Each implementation was thoughtfully designed, well-documented, and capable of handling real-time workloads without instability.</blockquote>
         <figcaption><strong>Samuel E.</strong><span>CEO, NG Startup</span></figcaption>
-      </figure>
-      <figure class="testi">
-        <div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div>
-        <blockquote>Lekan delivered a clean and highly functional platform for my brand. The website is easy to navigate, and the automated booking and payment system significantly reduced my administrative workload. Managing student registrations is now seamless and efficient.</blockquote>
-        <figcaption><strong>Olamide Ojo</strong><span>CEO MindyBrows, NG</span></figcaption>
       </figure>
       <figure class="testi">
         <div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div>
