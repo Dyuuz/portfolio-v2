@@ -537,7 +537,7 @@ strong { font-weight: 600; }
   .card__body { padding: 1rem .5rem .8rem; }
 }
 
-/* Stack label + wrapping tags */
+/* Stack label + wrapping tags  */
 .card .chips, .card .chips--accent { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .45rem; }
 .card .chips::before {
   content: "Stack:"; margin-right: .3rem; padding: .08rem .5rem; border-radius: 6px;
