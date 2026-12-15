@@ -5,7 +5,7 @@
   "title": "Blogabet to MadMarket bet automation",
   "tagline": "Follows a tipster's picks and places the matching bets for you, within seconds, with no one at the keyboard.",
   "description": "A Python and Playwright pipeline that watches new tips on Blogabet, reads each pick, finds the same game on MadMarket and places the bet through its API, with duplicate protection, automatic retries and a record of every decision.",
-  "status": "Runs continuously",
+  "status": "Sport Betting",
   "facts": [
     { "k": "Type", "v": "Automation pipeline, built in Python" },
     { "k": "Reads from", "v": "The tipster's Blogabet feed" },

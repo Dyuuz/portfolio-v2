@@ -127,7 +127,7 @@ function renderDataLegacy(p, siblings) {
       </nav>
       <div class="pd-hero__grid">
         <div>
-          <p class="pd-status"><span class="pd-pulse" aria-hidden="true"></span>${esc(p.status || 'Runs continuously')}</p>
+          <p class="pd-status"><span class="pd-pulse" aria-hidden="true"></span>${esc(p.status || 'Sport Betting')}</p>
           <h1 class="pd-title">${esc(p.title)}</h1>
           <p class="pd-lede">${md(p.tagline)}</p>
           ${chips(p.stack, '')}
