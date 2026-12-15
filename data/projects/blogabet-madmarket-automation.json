@@ -3,67 +3,204 @@
   "category": "data",
   "order": 1,
   "title": "Blogabet to MadMarket bet automation",
-  "tagline": "Follows a tipster's picks and places the matching bets for you, within seconds, with no one at the keyboard.",
-  "description": "A Python and Playwright pipeline that watches new tips on Blogabet, reads each pick, finds the same game on MadMarket and places the bet through its API, with duplicate protection, automatic retries and a record of every decision.",
-  "status": "Sport Betting",
+  "tagline": "Watches Blogabet for new picks and places the matching bets on MadMarket within seconds, with no one at the keyboard.",
+  "description": "A Python and Playwright automation pipeline that monitors new picks on Blogabet, finds the same game on MadMarket and places the bet through its API, with duplicate protection, automatic retries and a record of every decision.",
+  "status": "Sports betting automation",
+  "intro": {
+    "type": "Real-time betting automation pipeline, built in Python",
+    "platforms": [
+      {
+        "name": "Blogabet",
+        "role": "Where new picks are published. The pipeline watches this feed."
+      },
+      {
+        "name": "MadMarket",
+        "role": "Where the bets are placed, through its API."
+      }
+    ],
+    "text": [
+      "This project connects two platforms that do not talk to each other. It monitors **Blogabet** for newly published picks, reads the details of each one, finds the same game on **MadMarket** and places the matching bet there.",
+      "It runs unattended around the clock and keeps a record of every pick, whether it was placed, failed or skipped, and why."
+    ]
+  },
   "facts": [
-    { "k": "Type", "v": "Automation pipeline, built in Python" },
-    { "k": "Reads from", "v": "The tipster's Blogabet feed" },
-    { "k": "Places on", "v": "MadMarket betting platform" },
-    { "k": "Covers", "v": "Football, basketball and volleyball" },
-    { "k": "You control", "v": "Stake and price tolerance, from a plain settings file" },
-    { "k": "You see", "v": "Every pick recorded with its outcome and reason" }
+    {
+      "k": "Type",
+      "v": "Automation pipeline, built in Python"
+    },
+    {
+      "k": "Reads from",
+      "v": "Blogabet, the picks feed"
+    },
+    {
+      "k": "Places on",
+      "v": "MadMarket"
+    },
+    {
+      "k": "Covers",
+      "v": "Football, basketball and volleyball"
+    },
+    {
+      "k": "You control",
+      "v": "Stake and price tolerance, from a plain settings file"
+    },
+    {
+      "k": "You see",
+      "v": "Every Blogabet pick recorded with its outcome and reason"
+    }
   ],
   "results": [
-    { "value": "24/7", "label": "Runs continuously until stopped, with no one at the keyboard" },
-    { "value": "2", "label": "Levels of duplicate protection, both saved so restarts never repeat a bet" },
-    { "value": "3", "label": "Sports covered: football, basketball and volleyball" },
-    { "value": "100%", "label": "Of picks recorded, placed or skipped, with the reason" }
+    {
+      "value": "24/7",
+      "label": "Runs continuously until stopped, with no one at the keyboard"
+    },
+    {
+      "value": "2",
+      "label": "Levels of duplicate protection, both saved so restarts never repeat a bet"
+    },
+    {
+      "value": "3",
+      "label": "Sports covered: football, basketball and volleyball"
+    },
+    {
+      "value": "100%",
+      "label": "Of picks recorded, placed or skipped, with the reason"
+    }
   ],
-  "summary": "It watches a tipster's feed for new picks, reads each one, finds the same game on the betting platform and places the matching bet, then writes down what happened.",
+  "summary": "It watches Blogabet for new picks, reads each one, finds the same game on MadMarket and places the matching bet, then writes down what happened.",
   "flow": [
-    { "name": "Spot", "text": "Notices a new pick on the tipster's dashboard the moment it appears." },
-    { "name": "Read", "text": "Opens the pick and reads the game, market, side, line and odds." },
-    { "name": "Match", "text": "Finds the same game on the betting platform, even when team names are spelled differently." },
-    { "name": "Place", "text": "Places the bet with a small safety margin on the price, then records the result." }
+    {
+      "name": "Spot",
+      "text": "Notices a new pick on your Blogabet dashboard the moment it appears."
+    },
+    {
+      "name": "Read",
+      "text": "Opens the pick and reads the game, market, side, line and odds."
+    },
+    {
+      "name": "Match",
+      "text": "Finds the same game on MadMarket, even when team names are spelled differently on the two sites."
+    },
+    {
+      "name": "Place",
+      "text": "Places the bet on MadMarket with a small safety margin on the price, then records the result."
+    }
   ],
   "gallery": [
-    { "src": "/img/projects/blogabet/bot-startup.jpg", "alt": "Record of bet attempts with outcome and reason", "caption": "Bot startup loading playwright browsers" },
-    { "src": "/img/projects/blogabet/live-bot.jpg", "alt": "The pipeline running: listening, reading and placing bets", "caption": "The pipeline running: spotting, reading and placing." },
-    { "src": "/img/projects/blogabet/live-bet.jpg", "alt": "The same game recognised across the two sites", "caption": "The same game recognised across two differently spelled sites." }
+    {
+      "src": "/img/projects/blogabet/bot-startup.jpg",
+      "alt": "Bot startup loading Playwright browsers",
+      "caption": "Bot startup loading playwright browsers"
+    },
+    {
+      "src": "/img/projects/blogabet/live-bot.jpg",
+      "alt": "The pipeline running: reading Blogabet picks and placing bets on MadMarket",
+      "caption": "The pipeline running: spotting Blogabet picks, reading them and placing bets on MadMarket."
+    },
+    {
+      "src": "/img/projects/blogabet/live-bet.jpg",
+      "alt": "The same game recognised across Blogabet and MadMarket",
+      "caption": "The same game recognised across Blogabet and MadMarket, despite different spellings."
+    }
   ],
-  "problem": "A tipster's picks are only worth acting on while the price is still good. Doing it by hand means watching a screen all day, retyping every detail into a second website and hoping you have not already backed the same game.",
-  "solution": "A pipeline that does the whole loop on its own, quickly and without repeating itself. When it cannot place a pick, because the game is not listed yet or the market is not supported, it says why and carries on.",
+  "problem": "A Blogabet pick is only worth acting on while the price is still good. Doing it by hand means watching Blogabet all day, retyping every detail into MadMarket and hoping you have not already backed the same game.",
+  "solution": "A pipeline that does the whole Blogabet-to-MadMarket loop on its own, quickly and without repeating itself. When it cannot place a pick, because the game is not on MadMarket yet or the market is not supported, it says why and carries on.",
   "benefits": [
-    { "title": "Never miss a pick", "body": "New picks are spotted and acted on within seconds, around the clock, without anyone watching." },
-    { "title": "No repeat bets", "body": "The same pick is never bet twice, even after a restart, because both duplicate checks are saved." },
-    { "title": "Games listed late are still caught", "body": "If the game is not on the platform yet, the pick is set aside and retried until the match starts." },
-    { "title": "A safety margin on the price", "body": "Odds are lowered slightly before the bet goes in, so a small price move does not cause a failed order." },
-    { "title": "A clear record of every decision", "body": "Each pick is logged as placed, failed or skipped with the reason, so nothing disappears silently." },
-    { "title": "Safe to stop and restart", "body": "Logins and the list of seen picks are saved, so a restart picks up where it left off." }
+    {
+      "title": "Never miss a pick",
+      "body": "New Blogabet picks are spotted and acted on within seconds, around the clock, without anyone watching."
+    },
+    {
+      "title": "No repeat bets",
+      "body": "The same pick is never bet twice, even after a restart, because both duplicate checks are saved."
+    },
+    {
+      "title": "Games listed late are still caught",
+      "body": "If the game is not on MadMarket yet, the pick is set aside and retried until the match starts."
+    },
+    {
+      "title": "A safety margin on the price",
+      "body": "Odds are lowered slightly before the bet goes in, so a small price move does not cause a failed order."
+    },
+    {
+      "title": "A clear record of every decision",
+      "body": "Each pick is logged as placed, failed or skipped with the reason, so nothing disappears silently."
+    },
+    {
+      "title": "Safe to stop and restart",
+      "body": "Logins and the list of seen picks are saved, so a restart picks up where it left off."
+    }
   ],
   "risks": [
-    { "risk": "The same pick shows up more than once", "handled": "Two saved checks, one on the pick and one on the bet itself, stop it being read or placed twice." },
-    { "risk": "The tip site asks to prove you are human", "handled": "A solver service completes the check and retries if needed, so the pick is not lost." },
-    { "risk": "A pick uses a market the platform does not offer", "handled": "It is skipped and recorded with the reason. The system never guesses a bet." },
-    { "risk": "The price moves before the bet goes in", "handled": "A configurable tolerance lowers the requested odds slightly to absorb the move." },
-    { "risk": "The two sites spell team names differently", "handled": "Fuzzy matching on both teams and the full title recognises the same game." },
-    { "risk": "The game is not on the platform yet", "handled": "The pick is parked and retried every 30 minutes, then every 5 once the game is live." }
+    {
+      "risk": "The same pick shows up more than once",
+      "handled": "Two saved checks, one on the pick and one on the bet itself, stop it being read or placed twice."
+    },
+    {
+      "risk": "Blogabet asks to prove you are human",
+      "handled": "A solver service completes the check and retries if needed, so the pick is not lost."
+    },
+    {
+      "risk": "A pick uses a market MadMarket does not offer",
+      "handled": "It is skipped and recorded with the reason. The system never guesses a bet."
+    },
+    {
+      "risk": "The price moves before the bet reaches MadMarket",
+      "handled": "A configurable tolerance lowers the requested odds slightly to absorb the move."
+    },
+    {
+      "risk": "Blogabet and MadMarket spell team names differently",
+      "handled": "Fuzzy matching on both teams and the full title recognises the same game."
+    },
+    {
+      "risk": "The game is not on MadMarket yet",
+      "handled": "The pick is parked and retried every 30 minutes, then every 5 once the game is live."
+    }
   ],
   "decisions": [
-    { "decision": "Separate workers joined by queues", "why": "A slow step like a CAPTCHA never delays spotting new picks, because each part runs at its own pace." },
-    { "decision": "Two separate browsers", "why": "One for the tip site and one for the betting platform, so the two logins never interfere with each other." },
-    { "decision": "Place orders through the platform's API", "why": "Faster and far less fragile than clicking through its pages, using the live login." },
-    { "decision": "Park a pick instead of dropping it", "why": "A game that is not listed yet is not a failure. Retrying turns a missed bet into a delayed one." }
+    {
+      "decision": "Separate workers joined by queues",
+      "why": "A slow step like a CAPTCHA never delays spotting new picks, because each part runs at its own pace."
+    },
+    {
+      "decision": "Two separate browsers",
+      "why": "One logged in to Blogabet and one to MadMarket, so the two logins never interfere with each other."
+    },
+    {
+      "decision": "Place orders through MadMarket's API",
+      "why": "Faster and far less fragile than clicking through its pages, using the live login."
+    },
+    {
+      "decision": "Park a pick instead of dropping it",
+      "why": "A game that is not on MadMarket yet is not a failure. Retrying turns a missed bet into a delayed one."
+    }
   ],
   "techStack": [
-    { "name": "Python 3.11 and asyncio", "role": "Runs spotting, reading and betting side by side without blocking." },
-    { "name": "Playwright", "role": "Drives real browsers to stay logged in to both sites." },
-    { "name": "Fuzzy matching", "role": "Recognises the same game across different team spellings." },
-    { "name": "REST APIs", "role": "Places orders directly with the betting platform." },
-    { "name": "CAPTCHA solver API", "role": "Gets past human-checks so picks are not missed." },
-    { "name": "Worker queues", "role": "Keeps each stage independent so nothing blocks." }
+    {
+      "name": "Python 3.11 and asyncio",
+      "role": "Runs spotting, reading and betting side by side without blocking."
+    },
+    {
+      "name": "Playwright",
+      "role": "Drives real browsers to stay logged in to both Blogabet and MadMarket."
+    },
+    {
+      "name": "Fuzzy matching",
+      "role": "Recognises the same game across Blogabet and MadMarket team spellings."
+    },
+    {
+      "name": "REST APIs",
+      "role": "Places orders directly with MadMarket."
+    },
+    {
+      "name": "CAPTCHA solver API",
+      "role": "Gets past Blogabet's human-checks so picks are not missed."
+    },
+    {
+      "name": "Worker queues",
+      "role": "Keeps each stage independent so nothing blocks."
+    }
   ],
-  "ctaHeading": "Want automation like this for your workflow?",
-  "ctaText": "I build pipelines that watch a source, act quickly, avoid repeating themselves and recover when things break."
+  "ctaHeading": "Need to connect two platforms that do not talk to each other?",
+  "ctaText": "I build pipelines that watch one platform, act on another, avoid repeating themselves and recover when things break."
 }
