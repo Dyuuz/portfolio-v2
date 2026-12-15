@@ -194,7 +194,7 @@ body.lb-open { overflow: hidden; }
 .dx-intro__text p { font-size: 1.05rem; line-height: 1.7; color: var(--ink); max-width: 60ch; }
 @media (max-width: 860px) { .dx-intro { grid-template-columns: 1fr; } }
 
-.dx-lead { font-family: var(--serif); font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.55; color: var(--ink); max-width: 46ch; }
+.dx-lead { font-size: 1.05rem; line-height: 1.7; color: var(--ink); max-width: 60ch; }
 
 /* what it does: four numbered steps joined by a line */
 .dx-flow { counter-reset: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; position: relative; }
