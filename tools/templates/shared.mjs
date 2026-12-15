@@ -72,7 +72,7 @@ export function head({ title, description, slug, cssFiles = [], fonts, ogImage }
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="${fonts}" rel="stylesheet">
-  <link rel="stylesheet" href="/CSS/styles.css">
+  <link rel="stylesheet" href="/CSS/styles.css?v=xmas">
 ${cssFiles.map(f => `  <link rel="stylesheet" href="${f}">`).join('\n')}
   <link rel="icon" type="image/png" sizes="32x32" href="/avatar.jpeg">
   <title>${esc(title)} | Olamilekan Oyesunle</title>

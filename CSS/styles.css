@@ -549,3 +549,22 @@ strong { font-weight: 600; }
   color: var(--ink-2); font-family: var(--mono); font-size: .7rem; line-height: 1.5; position: static;
 }
 .card .chips li + li::before { content: none; }
+
+/* Christmas cap on the header logo */
+.nav .nav__logo { position: relative; }
+.nav .nav__logo::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: -13px;
+  width: 34px;
+  height: 26px;
+  pointer-events: none;
+  transform: rotate(-14deg);
+  transform-origin: 70% 90%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath d='M9 38C11 16 27 6 43 10c8 2 14 8 17 16 2 4 2 8 2 12z' fill='%23d62828'/%3E%3Cpath d='M9 38C11 24 18 14 28 10c-6 6-9 16-9 28z' fill='%23b01e1e'/%3E%3Crect x='4' y='33' width='58' height='11' rx='5.5' fill='%23fff'/%3E%3Ccircle cx='60' cy='25' r='6.5' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav .nav__logo:hover::before { transform: rotate(-4deg) translateY(-1px); transition: transform .3s var(--ease); }
+}
