@@ -5,7 +5,7 @@
     { "source": "/project/alx-project-nexus", "destination": "/project/alx-project-nexus.html" },
     { "source": "/project/blocksigma", "destination": "/project/blocksigma.html" },
     { "source": "/project/mindybrows", "destination": "/project/mindybrows.html" },
-    { "source": "/project/techscape", "destination": "/project/techscape.html" }
+    { "source": "/project/techscape", "destination": "/project/techscape.html" },
     { "source": "/project/hom22cleans", "destination": "/project/hom22cleans.html" }
   ]
 }
