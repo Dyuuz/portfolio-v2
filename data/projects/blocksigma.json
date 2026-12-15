@@ -7,7 +7,7 @@
   "description": "BlockSigma: a real-time ML crypto forecasting system with integrated data engineering and automated prediction pipelines, processing high-frequency market signals with minimal latency.",
   "plain": "predicts crypto price direction over 4 and 12 hours, then publicly tracks how accurate those predictions turned out.",
   "role": "Full-stack and data engineer",
-  "status": "Core complete; signals and email alerts ready to integrate",
+  "status": "Live",
   "stack": ["FastAPI", "LSTM", "XGBoost", "ML Pipelines", "Real-Time Data", "API Integrations", "Cloud Services"],
   "links": { "live": "https://blocksigma-vyk5.onrender.com/", "github": "https://github.com/Dyuuz/BlockSIgma" },
   "cover": { "src": "/img/projects/blocksigma/main.jpg", "alt": "BlockSigma key features and how it works" },
