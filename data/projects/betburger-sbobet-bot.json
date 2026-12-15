@@ -3,21 +3,42 @@
   "category": "data",
   "order": 2,
   "title": "BetBurger to Sbobet value-bet bot",
-  "tagline": "Turns a value-bet scanner into bets placed in seconds, inside your rules, with no one watching the screen.",
-  "description": "A Python bot that watches the BetBurger scanner, checks every value bet against your rules and places it on an Sbobet-powered sportsbook in seconds, with no hedged or repeated bets, automatic login recovery and a full Google Sheets audit trail.",
-  "status": "Live",
+  "tagline": "Turns BetBurger value-bet alerts into bets placed on Sbobet in seconds, inside your rules, with no one watching the screen.",
+  "description": "A Python bot that watches BetBurger for value bets, checks each one against your rules and places it on Sbobet in seconds, with no hedged or repeated bets, automatic login recovery and a full Google Sheets audit trail.",
+  "status": "Sports betting automation",
+  "intro": {
+    "type": "Automated value-bet betting bot, built in Python",
+    "platforms": [
+      {
+        "name": "BetBurger",
+        "role": "The value-bet scanner. The bot reads its live and prematch opportunities."
+      },
+      {
+        "name": "Sbobet",
+        "role": "Where the bets are placed."
+      },
+      {
+        "name": "Google Sheets",
+        "role": "Where every attempt is recorded."
+      }
+    ],
+    "text": [
+      "This bot connects **BetBurger** to **Sbobet**. BetBurger finds value bets, and the bot checks each one against your rules and places the good ones on Sbobet within seconds.",
+      "It will not bet both sides of a match, repeat a bet or go past your limits, and it writes every attempt to a Google Sheet so you can see exactly what it did."
+    ]
+  },
   "facts": [
     {
       "k": "Type",
-      "v": "Automation bot, built in Python"
+      "v": "Automated betting bot, built in Python"
     },
     {
       "k": "Reads from",
-      "v": "BetBurger value-bet scanner, live and prematch"
+      "v": "BetBurger, live and prematch value bets"
     },
     {
       "k": "Places on",
-      "v": "Sbobet-powered sportsbook"
+      "v": "Sbobet"
     },
     {
       "k": "You control",
@@ -31,7 +52,7 @@
   "results": [
     {
       "value": "2s",
-      "label": "Scanner checked every two seconds, live and prematch"
+      "label": "BetBurger checked every two seconds, live and prematch"
     },
     {
       "value": "0",
@@ -46,11 +67,11 @@
       "label": "Safety rules checked before any bet is placed"
     }
   ],
-  "summary": "It watches the BetBurger scanner for value bets, checks each one against your rules, places the good ones on the sportsbook for you and writes down everything it does.",
+  "summary": "It watches BetBurger for value bets, checks each one against your rules, places the good ones on Sbobet for you and writes down everything it does.",
   "flow": [
     {
       "name": "Find",
-      "text": "Checks the scanner every 2 seconds for new live and prematch opportunities."
+      "text": "Checks BetBurger every 2 seconds for new live and prematch opportunities."
     },
     {
       "name": "Check",
@@ -58,7 +79,7 @@
     },
     {
       "name": "Place",
-      "text": "Gets a live quote, confirms price and balance, then places the bet."
+      "text": "Gets a live quote from Sbobet, confirms price and balance, then places the bet."
     },
     {
       "name": "Record",
@@ -78,16 +99,16 @@
     },
     {
       "src": "/img/projects/betburger/live-run.jpg",
-      "alt": "The bot running: scanning, checking and placing bets",
-      "caption": "The bot running: scanning, checking and placing."
+      "alt": "The bot running: scanning BetBurger, checking rules and placing bets on Sbobet",
+      "caption": "The bot running: scanning BetBurger, checking and placing on Sbobet."
     }
   ],
-  "problem": "Value-bet opportunities are short-lived. Acting on them by hand is slow, and speed without discipline leads to costly mistakes like backing both sides of a match or repeating a bet.",
-  "solution": "A bot that acts in seconds but only inside your rules. It will not bet both sides, repeat a bet or go past your limits, and it signs itself back in when the sportsbook logs it out.",
+  "problem": "BetBurger value bets are short-lived. Acting on them by hand in Sbobet is slow, and speed without discipline leads to costly mistakes like backing both sides of a match or repeating a bet.",
+  "solution": "A bot that acts in seconds but only inside your rules. It will not bet both sides, repeat a bet or go past your limits, and it signs itself back in to Sbobet when it gets logged out.",
   "benefits": [
     {
       "title": "Speed without the stress",
-      "body": "Opportunities are acted on within seconds. Nobody has to sit and watch the scanner."
+      "body": "Opportunities are acted on within seconds. Nobody has to sit and watch BetBurger."
     },
     {
       "title": "Protected from costly mistakes",
@@ -99,11 +120,11 @@
     },
     {
       "title": "Keeps running on its own",
-      "body": "Expired logins are recovered automatically, so a lapsed session does not stop the bot."
+      "body": "Expired Sbobet logins are recovered automatically, so a lapsed session does not stop the bot."
     },
     {
       "title": "A full audit trail",
-      "body": "Every attempt, placed or rejected, is logged in a Google Sheet with the sportsbook's reply."
+      "body": "Every attempt, placed or rejected, is logged in a Google Sheet with Sbobet's reply."
     },
     {
       "title": "Safe to stop and restart",
@@ -112,11 +133,11 @@
   ],
   "risks": [
     {
-      "risk": "The sportsbook login expires mid-run",
+      "risk": "The Sbobet login expires mid-run",
       "handled": "Caught before the request goes out. The bot signs in again and moves on to fresh opportunities instead of acting on a stale one."
     },
     {
-      "risk": "The same opportunity appears again and again",
+      "risk": "The same BetBurger opportunity appears again and again",
       "handled": "The exact same bet can never be placed twice on a match."
     },
     {
@@ -124,8 +145,8 @@
       "handled": "Blocked outright. Once one side is backed, no other side is ever placed."
     },
     {
-      "risk": "The sportsbook's line differs from the scanner's",
-      "handled": "The bet is re-checked against your rules on the real line, and rejected if it is no longer allowed."
+      "risk": "Sbobet's line differs from BetBurger's",
+      "handled": "The bet is re-checked against your rules on the real Sbobet line, and rejected if it is no longer allowed."
     },
     {
       "risk": "Two attempts happen at the same moment",
@@ -138,12 +159,12 @@
   ],
   "decisions": [
     {
-      "decision": "Check the rules before contacting the sportsbook",
+      "decision": "Check the rules before contacting Sbobet",
       "why": "Rejected opportunities cost nothing, and simultaneous attempts cannot get in each other's way."
     },
     {
-      "decision": "Talk to the sportsbook directly, not through its web pages",
-      "why": "Faster and sturdier than clicking through a site. The browser is only used to sign in."
+      "decision": "Talk to Sbobet directly, not through its web pages",
+      "why": "Faster and sturdier than clicking through the site. The browser is only used to sign in."
     },
     {
       "decision": "Never replay a bet after a login recovery",
@@ -161,11 +182,11 @@
     },
     {
       "name": "asyncio, aiohttp and httpx",
-      "role": "Fast, concurrent scanner polling and sportsbook calls."
+      "role": "Fast, concurrent BetBurger polling and Sbobet calls."
     },
     {
       "name": "Playwright",
-      "role": "Keeps the sportsbook login alive in a real browser session."
+      "role": "Keeps the Sbobet login alive in a real browser session."
     },
     {
       "name": "RapidFuzz",
@@ -180,6 +201,6 @@
       "role": "The desktop editor for changing your rules."
     }
   ],
-  "ctaHeading": "Want a bot like this for your workflow?",
+  "ctaHeading": "Want a bot like this for your own workflow?",
   "ctaText": "I build automation that acts quickly, stays inside your rules and recovers when things break."
 }
