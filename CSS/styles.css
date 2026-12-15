@@ -606,3 +606,22 @@ strong { font-weight: 600; }
 @media (max-width: 980px) { .skill--xwide { grid-column: span 1; } }
 
 .posts__profile { grid-column: 1 / -1; display: flex; justify-content: flex-start; padding-top: .4rem; }
+
+/* Milestones: mobile layout */
+.track__inner > * { min-width: 0; }
+
+@media (max-width: 720px) {
+  .milestones { flex-direction: column; gap: .6rem; padding-top: 1.4rem; }
+  .milestones li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: .9rem;
+    row-gap: .1rem;
+    align-items: baseline;
+    border-radius: var(--radius);
+    padding: .8rem 1rem;
+    line-height: 1.4;
+  }
+  .milestones strong { grid-row: 1 / span 2; align-self: center; min-width: 3.2ch; font-size: 1.5rem; }
+  .milestones small { grid-column: 2; }
+}
