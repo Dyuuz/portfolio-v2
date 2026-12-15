@@ -185,7 +185,7 @@ export function cta(heading, text) {
       <p>${esc(text)}</p>
     </div>
     <div class="pj-cta__actions">
-      <a class="btn btn--primary" href="mailto:lekanoyesunle@gmail.com?subject=Project%20enquiry">Email me ${icon('mail')}</a>
+      <a class="btn btn--primary" href="mailto:lekanoyesunle@gmail.com?subject=Project%20enquiry">Start a project ${icon('mail')}</a>
       <a class="btn btn--ghost" href="/#projects">All projects</a>
     </div>
   </div>
