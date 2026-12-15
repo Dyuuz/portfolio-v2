@@ -8,12 +8,6 @@
   "plain": "a cleaning company's website where every enquiry gets an instant, branded reply, and the owner can answer customers by email or from the dashboard without losing track of who said what.",
   "role": "Backend and full-stack engineer",
   "status": "Live",
-  "facts": [
-    {
-      "k": "Client",
-      "v": "Hom22Cleans, London (UK)"
-    }
-  ],
   "stack": [
     "Django",
     "PostgreSQL",
