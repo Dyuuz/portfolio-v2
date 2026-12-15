@@ -568,3 +568,35 @@ strong { font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) {
   .nav .nav__logo:hover::before { transform: rotate(-4deg) translateY(-1px); transition: transform .3s var(--ease); }
 }
+
+/* Hover: solid colour + small lift, no shadows */
+:root { --hover-bg: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+
+.btn--primary:hover {
+  background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.skill, .service, .post, .card, .card--tile {
+  transition: border-color .25s, background-color .25s, transform .3s var(--ease);
+}
+.skill:hover, .service:hover, .post:hover, .card:hover {
+  background: var(--hover-bg);
+  border-color: var(--accent-line);
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+.card--tile:hover { transform: translateY(-2px); }
+
+.testi:hover { border-color: var(--accent-line); box-shadow: none; }
+
+.card__links .link--main {
+  transition: background-color .25s, transform .25s var(--ease);
+}
+.card__links .link--main:hover {
+  background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+  color: var(--accent-ink);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
