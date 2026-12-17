@@ -1,0 +1,189 @@
+{
+  "slug": "odds-api-arbitrage-detector",
+  "category": "data",
+  "order": 5,
+  "title": "Odds-API real-time arbitrage detector",
+  "tagline": "Streams live odds for BetRivers, Bovada and BetParx, finds two-way arbitrage and logs only the gaps that survive a fresh price check.",
+  "description": "A Python pipeline that streams live odds from Odds-API.io for BetRivers, Bovada and BetParx, detects two-way arbitrage between them, re-prices each candidate through the REST API and logs confirmed opportunities to Google Sheets.",
+  "status": "Sports betting automation",
+  "intro": {
+    "type": "Real-time arbitrage detection pipeline, built in Python",
+    "platforms": [
+      {
+        "name": "Odds-API.io",
+        "role": "Streams the live odds, and answers the REST price re-check."
+      },
+      {
+        "name": "BetRivers, Bovada and BetParx",
+        "role": "The three bookmakers compared. They are read only through Odds-API.io."
+      },
+      {
+        "name": "Google Sheets",
+        "role": "Where confirmed opportunities are recorded."
+      }
+    ],
+    "text": [
+      "This pipeline watches the live odds that **Odds-API.io** streams for **BetRivers**, **Bovada** and **BetParx**, and looks for the same market priced so differently across two of them that backing both sides locks in a profit.",
+      "It detects and records opportunities only; it does not place bets. Each candidate is re-priced through the Odds-API.io REST endpoint before it reaches Google Sheets, so stale stream data is never logged as an edge."
+    ]
+  },
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Arbitrage detection pipeline, built in Python"
+    },
+    {
+      "k": "Reads from",
+      "v": "Odds-API.io live odds stream"
+    },
+    {
+      "k": "Compares",
+      "v": "BetRivers, Bovada and BetParx"
+    },
+    {
+      "k": "Covers",
+      "v": "Football, basketball, tennis, handball, American football and ice hockey"
+    },
+    {
+      "k": "Markets",
+      "v": "Two-way only: spreads, totals, both teams to score, moneyline and half-time versions"
+    },
+    {
+      "k": "You see",
+      "v": "Confirmed opportunities in Google Sheets, with both bookmaker links"
+    }
+  ],
+  "results": [
+    {
+      "value": "1.5%",
+      "label": "Minimum verified margin before an opportunity is recorded"
+    },
+    {
+      "value": "6",
+      "label": "Sports covered"
+    },
+    {
+      "value": "24h",
+      "label": "Duplicate lock on an opportunity once it is recorded"
+    },
+    {
+      "value": "4",
+      "label": "Parallel workers re-checking prices without slowing the stream"
+    }
+  ],
+  "summary": "It watches live odds on three bookmakers, finds two-way price gaps between them, re-checks each gap with a fresh price and records the ones that are still real.",
+  "flow": [
+    {
+      "name": "Stream",
+      "text": "Receives live odds and keeps the latest price for every market, line and bookmaker in memory."
+    },
+    {
+      "name": "Compare",
+      "text": "Takes the best opposing prices from two different bookmakers and checks that the two sides add up to less than 100% implied probability."
+    },
+    {
+      "name": "Verify",
+      "text": "Re-prices the exact market and line through the Odds-API.io REST endpoint and recomputes the margin."
+    },
+    {
+      "name": "Record",
+      "text": "Appends opportunities of at least 1.5% to Google Sheets, with both bookmaker links, and locks them for 24 hours."
+    }
+  ],
+  "problem": "Arbitrage windows are brief, and a streamed price can be out of date by the time it is read. Nobody can scan three bookmakers by eye, and acting on an unverified gap means chasing something that has already gone.",
+  "solution": "A detector that evaluates every update as it streams, flags cross-bookmaker gaps immediately and records an opportunity only after a fresh price check confirms the margin is still there.",
+  "benefits": [
+    {
+      "title": "Catches gaps as they open",
+      "body": "Every update on the stream is evaluated, so a price gap is noticed within the same message."
+    },
+    {
+      "title": "No stale edges",
+      "body": "Each candidate is re-priced through the REST API before it is recorded, and dropped if the prices are missing or the gap has closed."
+    },
+    {
+      "title": "Two-way markets only",
+      "body": "Three-way football moneylines with a draw price are skipped, so there is no draw ambiguity in the maths."
+    },
+    {
+      "title": "No repeated alerts",
+      "body": "A recorded opportunity is locked for 24 hours. Candidates that fail the check are not locked, so they are re-evaluated on the next update."
+    },
+    {
+      "title": "A sheet that is ready to use",
+      "body": "Rows are split into Prematch and Live tabs, with event details, both bookmaker links, both prices and the margin."
+    },
+    {
+      "title": "Stays up on its own",
+      "body": "If the connection drops, it reconnects after five seconds and carries on, indefinitely."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "The streamed price is out of date",
+      "handled": "The same event, bookmakers, market and exact line are re-priced through the REST API, and the candidate is dropped if the prices are missing or the sum is no longer below 100%."
+    },
+    {
+      "risk": "Both sides are on the same bookmaker",
+      "handled": "The two sides must come from different bookmakers, otherwise there is no candidate."
+    },
+    {
+      "risk": "A three-way football moneyline with a draw price",
+      "handled": "It is skipped, both when the stream is read and again at the REST re-check."
+    },
+    {
+      "risk": "The same opportunity keeps appearing",
+      "handled": "Once recorded, it is locked on event, market and line for 24 hours."
+    },
+    {
+      "risk": "Re-checks pile up faster than they finish",
+      "handled": "No more than 400 are queued or running. Anything beyond that is dropped and logged instead of growing without limit."
+    },
+    {
+      "risk": "Google Sheets cannot be reached at start-up",
+      "handled": "The error is logged and detection keeps running without writing rows."
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Detect first, verify second",
+      "why": "The stream gives fast detection but can be stale, so the REST re-check is the gate before anything is recorded."
+    },
+    {
+      "decision": "Do the slow part on worker threads",
+      "why": "REST calls and sheet writes run on four workers, so the stream is never held up waiting for them."
+    },
+    {
+      "decision": "Lock only verified opportunities",
+      "why": "A candidate that fails the check can come back on a later update and be checked again, instead of being suppressed for a day."
+    },
+    {
+      "decision": "Three separate logs",
+      "why": "Raw stream traffic, arbitrage events and the implied-sum checks stay apart, so any one can be inspected without noise from the others."
+    }
+  ],
+  "techStack": [
+    {
+      "name": "Python",
+      "role": "The core language, with a thread pool for the re-checks."
+    },
+    {
+      "name": "websocket-client",
+      "role": "Holds the live odds stream open."
+    },
+    {
+      "name": "requests",
+      "role": "Re-prices candidates through the Odds-API.io REST endpoint."
+    },
+    {
+      "name": "gspread and google-auth",
+      "role": "Writes confirmed opportunities to Google Sheets."
+    },
+    {
+      "name": "python-dotenv",
+      "role": "Loads keys and tuning options from the environment."
+    }
+  ],
+  "ctaHeading": "Need to spot price gaps between data sources?",
+  "ctaText": "I build pipelines that stream data, find the gap, verify it with a fresh read and record only what is real."
+}
