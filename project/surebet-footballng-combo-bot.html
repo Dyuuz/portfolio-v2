@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/CSS/styles.css?v=xmas">
+  <link rel="stylesheet" href="/CSS/project-app.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/avatar.jpeg">
+  <title>Surebet to football.com/ng combo bet bot | Olamilekan Oyesunle</title>
+  <meta name="description" content="A Python and Playwright bot that reads opportunities from the Surebet API, builds a multi-leg combo from the football.com/ng side, creates a booking code, verifies the odds on the betslip and places the bet, with every leg logged to Google Sheets.">
+  <meta name="author" content="Olamilekan Oyesunle">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lekanoyesunle.com/project/surebet-footballng-combo-bot">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Olamilekan Oyesunle Portfolio">
+  <meta property="og:title" content="Surebet to football.com/ng combo bet bot">
+  <meta property="og:description" content="A Python and Playwright bot that reads opportunities from the Surebet API, builds a multi-leg combo from the football.com/ng side, creates a booking code, verifies the odds on the betslip and places the bet, with every leg logged to Google Sheets.">
+  <meta property="og:image" content="https://lekanoyesunle.com/avatar.jpeg">
+  <meta property="og:url" content="https://lekanoyesunle.com/project/surebet-footballng-combo-bot">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Surebet to football.com/ng combo bet bot">
+  <meta name="twitter:description" content="A Python and Playwright bot that reads opportunities from the Surebet API, builds a multi-leg combo from the football.com/ng side, creates a booking code, verifies the odds on the betslip and places the bet, with every leg logged to Google Sheets.">
+  <meta name="twitter:image" content="https://lekanoyesunle.com/avatar.jpeg">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-55TB5JM8K6"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-55TB5JM8K6');</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Surebet to football.com/ng combo bet bot","description":"A Python and Playwright bot that reads opportunities from the Surebet API, builds a multi-leg combo from the football.com/ng side, creates a booking code, verifies the odds on the betslip and places the bet, with every leg logged to Google Sheets.","url":"https://lekanoyesunle.com/project/surebet-footballng-combo-bot","image":"https://lekanoyesunle.com/avatar.jpeg","author":{"@type":"Person","name":"Olamilekan Oyesunle","url":"https://lekanoyesunle.com"}}</script>
+</head><body class="pa" data-template="data-v2">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V6a2 2 0 012-2h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.2-6.8L5.3 22H2.2l7.7-8.8L2 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="pj-progress" id="pj-progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="/" class="nav__logo" aria-label="Lekan.dev, home">Lekan<span>.dev</span></a>
+    <nav class="nav__menu" id="nav-menu" aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#projects" class="active" aria-current="page">Projects</a></li>
+        <li><a href="/#social">Social</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#testimonials">Testimonials</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--ghost nav__resume" href="/resume/LekanOyeCVJune26.pdf" download data-track="resume_download" data-track-label="Navbar Resume">Resume <svg class="ico " aria-hidden="true"><use href="#i-down"/></svg></a>
+    </nav>
+    <div class="nav__tools">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">
+        <svg class="ico ico--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="ico ico--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <button class="icon-btn nav__toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<article>
+  <header class="pa-hero dx-hero">
+    <div class="container">
+      <nav class="pj-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/?cat=data#projects">Data Engineering</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Surebet to football.com/ng combo bet bot</span>
+      </nav>
+      <div class="pa-hero__grid">
+        <div class="pa-hero__copy">
+          <p class="dx-status"><span class="dx-status__dot" aria-hidden="true"></span>Sports betting automation</p>
+          <h1 class="pa-title">Surebet to football.com/ng combo bet bot</h1>
+          <p class="pa-lede">Turns Surebet opportunities into verified combo bets on football.com/ng, with every placed leg logged to Google Sheets.</p>
+          <div class="pa-actions">
+            <a class="btn btn--primary" href="mailto:lekanoyesunle@gmail.com?subject=Project%20enquiry%3A%20Surebet%20to%20football.com%2Fng%20combo%20bet%20bot" data-track="project_enquiry" data-track-label="surebet-footballng-combo-bot">Discuss a similar build <svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#what">See how it works <svg class="ico " aria-hidden="true"><use href="#i-down"/></svg></a>
+          </div>
+        </div>
+        <dl class="pa-facts" aria-label="At a glance">
+          <div><dt>Type</dt><dd>Automated combo-bet bot, built in Python</dd></div><div><dt>Reads from</dt><dd>Surebet API, football.com/ng against Pinnacle</dd></div><div><dt>Places on</dt><dd>football.com/ng</dd></div><div><dt>Bet shape</dt><dd>A combo of 3 selections, or 4 when needed to reach the minimum total odds</dd></div><div><dt>You control</dt><dd>Stake, odds range, minimum total odds, tolerance and days ahead, from a Google Sheet</dd></div><div><dt>You see</dt><dd>A row per leg in Google Sheets, plus daily logs</dd></div>
+        </dl>
+      </div>
+      <ul class="dx-results" aria-label="Results"><li>
+        <span class="dx-results__v">3–4</span>
+        <span class="dx-results__l">Selections in each combo bet</span>
+      </li><li>
+        <span class="dx-results__v">10s</span>
+        <span class="dx-results__l">Default opportunity polling interval, configurable</span>
+      </li><li>
+        <span class="dx-results__v">10 min</span>
+        <span class="dx-results__l">How often settings refresh from the sheet, without a restart</span>
+      </li><li>
+        <span class="dx-results__v">1</span>
+        <span class="dx-results__l">Bet in flight at a time, so combos never overlap</span>
+      </li></ul>
+    </div>
+  </header>
+
+  <div class="container pa-layout">
+    <aside class="pa-rail" aria-label="On this page">
+      <p class="pa-rail__title">On this page</p>
+      <ul class="pa-toc"><li><a href="#overview">Overview</a></li><li><a href="#what">What it does</a></li><li><a href="#solution">Problem and solution</a></li><li><a href="#benefits">Benefits</a></li><li><a href="#risks">What can go wrong</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#stack">Tech stack</a></li></ul>
+      <a class="pa-rail__back" href="/?cat=data#projects"><svg class="ico " aria-hidden="true"><use href="#i-back"/></svg> All data engineering</a>
+    </aside>
+    <div class="pa-body">
+      <section class="pa-sec" id="overview" aria-label="Overview">
+    <h2>Overview</h2>
+    <div class="dx-intro">
+      <dl class="dx-intro__meta">
+        <div class="dx-intro__row"><dt>Project type</dt><dd>Automated combo-bet bot, built in Python</dd></div>
+        <div class="dx-intro__row"><dt>Platforms used</dt><dd><ul class="dx-intro__platforms"><li><strong>Surebet API</strong><span>Source of opportunities between football.com/ng and Pinnacle. Only the football.com/ng side is used.</span></li><li><strong>football.com/ng</strong><span>Where the booking code is created and the bet is placed, in a signed-in browser.</span></li><li><strong>Google Sheets</strong><span>Holds the settings and the record of every placed leg.</span></li></ul></dd></div>
+      </dl>
+      <div class="dx-intro__text"><p>This bot reads opportunities from the <strong>Surebet</strong> API, keeps the <strong>football.com/ng</strong> side of each and builds them into a multi-leg bet. It creates a booking code on football.com/ng, loads it in a signed-in browser, re-checks the odds on the betslip and places the bet.</p><p>Settings such as stake, odds limits and tolerance live in a Google Sheet, and every leg of every placed bet is logged back to it.</p></div>
+    </div></section>
+<section class="pa-sec" id="what" aria-label="What it does">
+    <h2>What it does</h2>
+    <p class="dx-lead">It reads Surebet opportunities, builds a combo from the football.com/ng selections, verifies the odds on the real betslip, places the bet and logs each leg.</p>
+    <ol class="dx-flow"><li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">1</span>
+      <h3>Poll</h3>
+      <p>Asks the Surebet API for new opportunities and keeps only the football.com/ng selections.</p>
+    </li><li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">2</span>
+      <h3>Build</h3>
+      <p>Filters by your odds range, skips anything already used and combines the highest-odds selections from at least two different games.</p>
+    </li><li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">3</span>
+      <h3>Book</h3>
+      <p>Creates a football.com/ng booking code and loads it into the betslip of a signed-in browser.</p>
+    </li><li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">4</span>
+      <h3>Place</h3>
+      <p>Checks every leg's live odds against your tolerance, places the bet and logs each leg to Google Sheets.</p>
+    </li></ol></section>
+<section class="pa-sec" id="solution" aria-label="Problem and solution">
+    <h2>The problem, and the solution</h2>
+    <div class="dx-ps">
+      <div class="dx-ps__card">
+        <p class="dx-ps__tag">The problem</p>
+        <p>Finding opportunities is only half the job. Each selection has to be combined sensibly, loaded into the betslip, checked against the live odds and entered by hand before the price moves.</p>
+      </div>
+      <span class="dx-ps__arrow" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <div class="dx-ps__card dx-ps__card--win">
+        <p class="dx-ps__tag">The solution</p>
+        <p>A bot that runs the whole loop: build the combo, create the booking code, verify the odds on the real betslip and place it, without ever reusing a selection, and with every leg recorded.</p>
+      </div>
+    </div></section>
+<section class="pa-sec" id="benefits" aria-label="Benefits">
+    <h2>What you get</h2>
+    <ul class="dx-benefits"><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Odds checked at the last moment</h3>
+      <p>Odds scraped from the betslip are compared with the expected odds, and the combo is refused if any leg has fallen past your tolerance.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Settings without touching code</h3>
+      <p>Stake, odds limits, minimum total odds and tolerance come from a Google Sheet that refreshes every 10 minutes.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Selections are never reused</h3>
+      <p>Placed selections are remembered and skipped, and legs that failed the odds check are blacklisted for the rest of the run.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>One bet at a time</h3>
+      <p>A queue of one means a bet is fully placed, or fails, before the next combo is searched for.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Survives a logout</h3>
+      <p>A persistent browser profile keeps the login, and the session is re-checked before every attempt and signed in again if needed.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>A complete record</h3>
+      <p>Every placed leg is logged with its match, market, odds, stake, booking code and the combo's total odds.</p>
+    </li></ul></section>
+<section class="pa-sec" id="risks" aria-label="What can go wrong">
+    <h2>What can go wrong, and how it is handled</h2>
+    <div class="dx-risks" role="table" aria-label="Risks and how they are handled">
+      <div class="dx-risks__head" role="row"><span role="columnheader">If this happens</span><span role="columnheader">This is what happens</span></div>
+      <div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">Odds drop between the feed and the betslip</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>Each leg is compared with its expected odds. If any leg has fallen past your tolerance the whole combo is refused and those legs are blacklisted. A rise always passes.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">A selection is suspended or missing</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>It is counted as missing odds and the combo is aborted.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">The games have already finished</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>The site's message is detected and the attempt is aborted without retrying.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">The booking code is rejected</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>The error shown on the page is read and the attempt is aborted without retrying.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">The login has expired</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>Login is re-checked on each attempt and the bot signs in again.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">A technical hiccup during placement</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>Up to three retries, ten seconds apart. The betslip is cleared and the page reset after every attempt.</p>
+      </div>
+    </div></section>
+<section class="pa-sec" id="decisions" aria-label="Design decisions">
+    <h2>Design decisions</h2>
+    <ol class="dx-decisions"><li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">01</span>
+      <h3>Place through a real browser session</h3>
+      <p>The final steps happen in a signed-in browser on football.com/ng, so the bet goes through the same path as a manual one.</p>
+    </li><li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">02</span>
+      <h3>Check odds on the betslip itself</h3>
+      <p>The price that matters is the one football.com/ng shows at the moment of placing, not the price from the feed.</p>
+    </li><li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">03</span>
+      <h3>Process one combo at a time</h3>
+      <p>Polling pauses while a bet is being placed, which keeps selections and the browser from colliding.</p>
+    </li><li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">04</span>
+      <h3>Keep settings in a spreadsheet</h3>
+      <p>Stake and limits change often, and a sheet lets them change without editing code or restarting.</p>
+    </li></ol></section>
+<section class="pa-sec" id="stack" aria-label="Tech stack">
+    <h2>Tech stack</h2>
+    <ul class="dx-stack"><li class="dx-stack__item">
+      <strong>Python</strong>
+      <span>The core language, with a finder thread and a browser thread.</span>
+    </li><li class="dx-stack__item">
+      <strong>Playwright</strong>
+      <span>Drives football.com/ng in a signed-in browser.</span>
+    </li><li class="dx-stack__item">
+      <strong>curl_cffi</strong>
+      <span>Creates the booking code with a browser-like request.</span>
+    </li><li class="dx-stack__item">
+      <strong>RapidFuzz</strong>
+      <span>Matches betslip rows to the expected selections.</span>
+    </li><li class="dx-stack__item">
+      <strong>gspread</strong>
+      <span>Reads settings from, and logs bets to, Google Sheets.</span>
+    </li><li class="dx-stack__item">
+      <strong>requests</strong>
+      <span>Calls the Surebet API.</span>
+    </li></ul></section>
+    </div>
+  </div>
+
+  <div class="container"><nav class="pj-pager" aria-label="More projects">
+    <a class="pj-pager__card pj-pager__card--prev" href="/project/odds-api-arbitrage-detector">
+      <span class="pj-pager__dir"><svg class="ico " aria-hidden="true"><use href="#i-back"/></svg> Previous project</span>
+      <span class="pj-pager__title">Odds-API real-time arbitrage detector</span>
+      <span class="pj-pager__sub">Streams live odds for BetRivers, Bovada and BetParx, finds two-way arbitrage and logs only the gaps that survive a fresh price check.</span>
+    </a>
+    <a class="pj-pager__card pj-pager__card--next" href="/project/surebet-betpawa-combo-bot">
+      <span class="pj-pager__dir">Next project <svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <span class="pj-pager__title">Surebet to BetPawa combo bet bot</span>
+      <span class="pj-pager__sub">Turns Surebet opportunities into combo bets on BetPawa Nigeria, with a price tolerance on every leg and every bet logged to Google Sheets.</span>
+    </a></nav></div>
+</article>
+<section class="pj-cta" aria-labelledby="cta-title">
+  <div class="container pj-cta__inner">
+    <div>
+      <h2 id="cta-title">Want a bot that places bets from a data feed?</h2>
+      <p>I build automation that reads an opportunity feed, verifies the price at the last moment and records everything it does.</p>
+    </div>
+    <div class="pj-cta__actions">
+      <a class="btn btn--primary" href="mailto:lekanoyesunle@gmail.com?subject=Project%20enquiry">Start a project <svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></a>
+      <a class="btn btn--ghost" href="/#projects">All projects</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="/" class="nav__logo">Lekan<span>.dev</span></a>
+      <p>Scalable Architectures · Clean APIs · Reliable Systems</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="/#skills">Skills</a><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#services">Services</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="footer__social">
+      <a href="https://github.com/Dyuuz" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico " aria-hidden="true"><use href="#i-github"/></svg></a>
+      <a href="https://www.linkedin.com/in/dyuuz" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico " aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+      <a href="https://x.com/PearlAviz" target="_blank" rel="noopener" aria-label="X"><svg class="ico " aria-hidden="true"><use href="#i-x"/></svg></a>
+      <a href="mailto:lekanoyesunle@gmail.com" aria-label="Email"><svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></a>
+    </div>
+  </div>
+  <div class="container footer__legal">© 2026 Oyesunle Olamilekan</div>
+</footer>
+<script src="/JS/project.js"></script>
+</body>
+</html>
