@@ -1,0 +1,189 @@
+{
+  "slug": "surebet-betpawa-combo-bot",
+  "category": "data",
+  "order": 7,
+  "title": "Surebet to BetPawa combo bet bot",
+  "tagline": "Turns Surebet opportunities into combo bets on BetPawa Nigeria, with a price tolerance on every leg and every bet logged to Google Sheets.",
+  "description": "A Python and Playwright bot that reads opportunities from the Surebet API, builds a multi-leg combo from the BetPawa side and places it on BetPawa Nigeria through its betting API from a signed-in browser, with a price tolerance on every leg and a Google Sheets record.",
+  "status": "Sports betting automation",
+  "intro": {
+    "type": "Automated combo-bet bot, built in Python",
+    "platforms": [
+      {
+        "name": "Surebet API",
+        "role": "Source of opportunities between BetPawa and Pinnacle. Only the BetPawa side is used."
+      },
+      {
+        "name": "BetPawa Nigeria",
+        "role": "Where bets are placed, through its betting API from a signed-in browser session."
+      },
+      {
+        "name": "Google Sheets",
+        "role": "Holds the settings and the record of every placed leg."
+      }
+    ],
+    "text": [
+      "This bot reads opportunities from the **Surebet** API, keeps the **BetPawa** side of each, builds them into a multi-leg bet and places it on **BetPawa Nigeria**. A persistent signed-in browser supplies the login, and the bet itself is sent through BetPawa's betting API.",
+      "Settings come from a Google Sheet, and every placed leg is logged back to it."
+    ]
+  },
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Automated combo-bet bot, built in Python"
+    },
+    {
+      "k": "Reads from",
+      "v": "Surebet API, BetPawa against Pinnacle"
+    },
+    {
+      "k": "Places on",
+      "v": "BetPawa Nigeria"
+    },
+    {
+      "k": "Bet shape",
+      "v": "A combo of 3 selections, or 4 when needed to reach the minimum total odds"
+    },
+    {
+      "k": "You control",
+      "v": "Stake, odds range, minimum total odds, price tolerance and days ahead, from a Google Sheet"
+    },
+    {
+      "k": "You see",
+      "v": "A row per leg in Google Sheets, plus daily logs"
+    }
+  ],
+  "results": [
+    {
+      "value": "3–4",
+      "label": "Selections in each combo bet"
+    },
+    {
+      "value": "5%",
+      "label": "Default price tolerance applied to every leg, editable in the sheet"
+    },
+    {
+      "value": "4",
+      "label": "Attempts per bet before giving up"
+    },
+    {
+      "value": "30 min",
+      "label": "How long a leg whose odds changed is set aside"
+    }
+  ],
+  "summary": "It reads Surebet opportunities, builds a combo from the BetPawa selections and places it on BetPawa Nigeria with a price tolerance, then logs every leg.",
+  "flow": [
+    {
+      "name": "Poll",
+      "text": "Asks the Surebet API for new opportunities and keeps only the BetPawa selections."
+    },
+    {
+      "name": "Build",
+      "text": "Filters by your odds range, skips selections that failed before and combines the highest-odds ones from at least two different games."
+    },
+    {
+      "name": "Place",
+      "text": "Confirms the login, lowers each leg's price by your tolerance and sends the bet through BetPawa's betting API from the signed-in browser."
+    },
+    {
+      "name": "Record",
+      "text": "Logs every placed leg to Google Sheets and checks delayed bets once the placement delay has passed."
+    }
+  ],
+  "problem": "Spotting opportunities is easy to describe and hard to keep up. Selections need combining, the price tolerance applied and the bet placed before the odds move, over and over, without a login lapsing.",
+  "solution": "A bot that runs the loop for you. It builds the combo, sends it with a price cushion on every leg, remembers selections that are offline or invalid, and signs itself back in when the session expires.",
+  "benefits": [
+    {
+      "title": "A price cushion on every leg",
+      "body": "Each leg is sent at your tolerance below the quoted price, and BetPawa is told not to accept any price, so small moves do not cause surprises."
+    },
+    {
+      "title": "Fast placement",
+      "body": "The bet is sent through BetPawa's betting API from inside the signed-in browser, rather than by clicking through pages."
+    },
+    {
+      "title": "Login that lasts",
+      "body": "A persistent browser profile keeps the session across restarts, and the login is re-checked before every attempt."
+    },
+    {
+      "title": "Settings in a spreadsheet",
+      "body": "Stake, odds limits, minimum total odds and tolerance come from a Google Sheet that refreshes every 10 minutes."
+    },
+    {
+      "title": "Bad selections set aside",
+      "body": "Offline and invalid selections are skipped for the rest of the run, and ones whose odds changed are set aside for 30 minutes."
+    },
+    {
+      "title": "A clear record",
+      "body": "Every placed leg is logged with its match, market, odds, stake, outcome ID and the combo's total odds."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "The odds change between the feed and the bet",
+      "handled": "The price sent is lowered by your tolerance. If BetPawa still reports the odds as changed, those legs are set aside for 30 minutes."
+    },
+    {
+      "risk": "A selection is offline",
+      "handled": "The legs are set aside for the run and the bet is abandoned without retrying."
+    },
+    {
+      "risk": "BetPawa rejects the combination",
+      "handled": "The selections are marked invalid and skipped from then on."
+    },
+    {
+      "risk": "The session expires",
+      "handled": "Login is re-checked before every attempt and the bot signs in again."
+    },
+    {
+      "risk": "BetPawa delays accepting the bet",
+      "handled": "The bot waits out the placement delay and then checks the pending-bets list."
+    },
+    {
+      "risk": "A network or API error",
+      "handled": "Polling carries on. Technical failures during placement are retried up to three more times, ten seconds apart."
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Send the bet through BetPawa's betting API",
+      "why": "It is faster and sturdier than clicking through pages. The signed-in browser supplies the cookies and headers the API expects."
+    },
+    {
+      "decision": "Tell retryable errors from final ones",
+      "why": "An offline selection will not come back in ten seconds, so it aborts. A network blip is retried."
+    },
+    {
+      "decision": "Set bad selections aside instead of retrying",
+      "why": "A selection that just failed is the worst candidate for the next combo, so it is skipped until it is worth another look."
+    },
+    {
+      "decision": "Place one bet at a time",
+      "why": "Polling pauses while a bet is in flight, so combos and the browser never collide."
+    }
+  ],
+  "techStack": [
+    {
+      "name": "Python",
+      "role": "The core language, with a finder thread and a browser thread."
+    },
+    {
+      "name": "Playwright",
+      "role": "Keeps a persistent signed-in BetPawa session and sends the betting API request from inside it."
+    },
+    {
+      "name": "requests",
+      "role": "Calls the Surebet API."
+    },
+    {
+      "name": "gspread",
+      "role": "Reads settings from, and logs bets to, Google Sheets."
+    },
+    {
+      "name": "threading and queue",
+      "role": "Hand each combo from the finder to the browser, one at a time."
+    }
+  ],
+  "ctaHeading": "Want a bot that places bets from a data feed?",
+  "ctaText": "I build automation that reads an opportunity feed, protects the price and records everything it does."
+}
