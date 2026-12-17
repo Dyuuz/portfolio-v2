@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/CSS/styles.css?v=xmas">
+  <link rel="stylesheet" href="/CSS/project-app.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/avatar.jpeg">
+  <title>Sportmarket Pro session and order automation | Olamilekan Oyesunle</title>
+  <meta name="description" content="A Python and Playwright script that signs in to Sportmarket Pro, reuses the saved session for 24 hours, finds a football event through the site's search and places an order through Sportmarket's API.">
+  <meta name="author" content="Olamilekan Oyesunle">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lekanoyesunle.com/project/sportmarket-order-automation">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Olamilekan Oyesunle Portfolio">
+  <meta property="og:title" content="Sportmarket Pro session and order automation">
+  <meta property="og:description" content="A Python and Playwright script that signs in to Sportmarket Pro, reuses the saved session for 24 hours, finds a football event through the site's search and places an order through Sportmarket's API.">
+  <meta property="og:image" content="https://lekanoyesunle.com/avatar.jpeg">
+  <meta property="og:url" content="https://lekanoyesunle.com/project/sportmarket-order-automation">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sportmarket Pro session and order automation">
+  <meta name="twitter:description" content="A Python and Playwright script that signs in to Sportmarket Pro, reuses the saved session for 24 hours, finds a football event through the site's search and places an order through Sportmarket's API.">
+  <meta name="twitter:image" content="https://lekanoyesunle.com/avatar.jpeg">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-55TB5JM8K6"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-55TB5JM8K6');</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Sportmarket Pro session and order automation","description":"A Python and Playwright script that signs in to Sportmarket Pro, reuses the saved session for 24 hours, finds a football event through the site's search and places an order through Sportmarket's API.","url":"https://lekanoyesunle.com/project/sportmarket-order-automation","image":"https://lekanoyesunle.com/avatar.jpeg","author":{"@type":"Person","name":"Olamilekan Oyesunle","url":"https://lekanoyesunle.com"}}</script>
+</head><body class="pa" data-template="data-v2">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V6a2 2 0 012-2h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.2-6.8L5.3 22H2.2l7.7-8.8L2 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="pj-progress" id="pj-progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="/" class="nav__logo" aria-label="Lekan.dev, home">Lekan<span>.dev</span></a>
+    <nav class="nav__menu" id="nav-menu" aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#projects" class="active" aria-current="page">Projects</a></li>
+        <li><a href="/#social">Social</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#testimonials">Testimonials</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--ghost nav__resume" href="/resume/LekanOyeCVJune26.pdf" download data-track="resume_download" data-track-label="Navbar Resume">Resume <svg class="ico " aria-hidden="true"><use href="#i-down"/></svg></a>
+    </nav>
+    <div class="nav__tools">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">
+        <svg class="ico ico--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="ico ico--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <button class="icon-btn nav__toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<article>
+  <header class="pa-hero dx-hero">
+    <div class="container">
+      <nav class="pj-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/?cat=data#projects">Data Engineering</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Sportmarket Pro session and order automation</span>
+      </nav>
+      <div class="pa-hero__grid">
+        <div class="pa-hero__copy">
+          <p class="dx-status"><span class="dx-status__dot" aria-hidden="true"></span>Sports betting automation</p>
+          <h1 class="pa-title">Sportmarket Pro session and order automation</h1>
+          <p class="pa-lede">Signs in to Sportmarket Pro once, remembers the session and places orders through its API instead of clicking through the site.</p>
+          <div class="pa-actions">
+            <a class="btn btn--primary" href="mailto:lekanoyesunle@gmail.com?subject=Project%20enquiry%3A%20Sportmarket%20Pro%20session%20and%20order%20automation" data-track="project_enquiry" data-track-label="sportmarket-order-automation">Discuss a similar build <svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#what">See how it works <svg class="ico " aria-hidden="true"><use href="#i-down"/></svg></a>
+          </div>
+        </div>
+        <dl class="pa-facts" aria-label="At a glance">
+          <div><dt>Type</dt><dd>Order automation script, built in Python</dd></div><div><dt>Works with</dt><dd>Sportmarket Pro</dd></div><div><dt>Session</dt><dd>Saved for 24 hours: cookies, local storage and session storage</dd></div><div><dt>Order</dt><dd>A betslip, then an order, each with its own API call</dd></div><div><dt>Settings</dt><dd>Credentials in an environment file. Event, price and stake are set in the script</dd></div><div><dt>You see</dt><dd>Progress and Sportmarket's replies in the console</dd></div>
+        </dl>
+      </div>
+      <ul class="dx-results" aria-label="Results"><li>
+        <span class="dx-results__v">24h</span>
+        <span class="dx-results__l">How long a saved session is reused before signing in again</span>
+      </li><li>
+        <span class="dx-results__v">2</span>
+        <span class="dx-results__l">API calls to place an order: betslip, then order</span>
+      </li><li>
+        <span class="dx-results__v">72h</span>
+        <span class="dx-results__l">Default life of an open order</span>
+      </li><li>
+        <span class="dx-results__v">Auto</span>
+        <span class="dx-results__l">Event ID read from the site's own search results</span>
+      </li></ul>
+    </div>
+  </header>
+
+  <div class="container pa-layout">
+    <aside class="pa-rail" aria-label="On this page">
+      <p class="pa-rail__title">On this page</p>
+      <ul class="pa-toc"><li><a href="#overview">Overview</a></li><li><a href="#what">What it does</a></li><li><a href="#solution">Problem and solution</a></li><li><a href="#benefits">Benefits</a></li><li><a href="#risks">What can go wrong</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#stack">Tech stack</a></li></ul>
+      <a class="pa-rail__back" href="/?cat=data#projects"><svg class="ico " aria-hidden="true"><use href="#i-back"/></svg> All data engineering</a>
+    </aside>
+    <div class="pa-body">
+      <section class="pa-sec" id="overview" aria-label="Overview">
+    <h2>Overview</h2>
+    <div class="dx-intro">
+      <dl class="dx-intro__meta">
+        <div class="dx-intro__row"><dt>Project type</dt><dd>Session-persistent order automation, built in Python</dd></div>
+        <div class="dx-intro__row"><dt>Platforms used</dt><dd><ul class="dx-intro__platforms"><li><strong>Sportmarket Pro</strong><span>Signed in and searched through its website. Betslips and orders go through its API.</span></li></ul></dd></div>
+      </dl>
+      <div class="dx-intro__text"><p>This script automates <strong>Sportmarket Pro</strong>. It signs in through a real browser, saves the session so later runs skip the login, finds the football event in the site's search and then creates a betslip and places an order directly through Sportmarket's API.</p><p>It is a focused proof of concept: the event, price and stake are set in the script. It demonstrates the session and order handling that a full pipeline would build on.</p></div>
+    </div></section>
+<section class="pa-sec" id="what" aria-label="What it does">
+    <h2>What it does</h2>
+    <p class="dx-lead">It signs in to Sportmarket Pro once, finds the event in the site's search and places the order through the API, reusing the saved session on later runs.</p>
+    <ol class="dx-flow"><li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">1</span>
+      <h3>Sign in</h3>
+      <p>Restores the saved session if it is under 24 hours old, otherwise signs in through the website and saves a new one.</p>
+    </li><li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">2</span>
+      <h3>Find</h3>
+      <p>Searches for the match on the football page and reads the event ID from the result's link.</p>
+    </li><li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">3</span>
+      <h3>Betslip</h3>
+      <p>Creates a betslip for that event through the Sportmarket API.</p>
+    </li><li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">4</span>
+      <h3>Order</h3>
+      <p>Places the order through the API, with a fresh unique request ID, and prints the reply.</p>
+    </li></ol></section>
+<section class="pa-sec" id="solution" aria-label="Problem and solution">
+    <h2>The problem, and the solution</h2>
+    <div class="dx-ps">
+      <div class="dx-ps__card">
+        <p class="dx-ps__tag">The problem</p>
+        <p>Placing a bet by hand on Sportmarket Pro means signing in, searching for the game and entering the order every time. Signing in afresh for every automated run is slow, and clicking through the site is the slowest part of the order.</p>
+      </div>
+      <span class="dx-ps__arrow" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <div class="dx-ps__card dx-ps__card--win">
+        <p class="dx-ps__tag">The solution</p>
+        <p>A script that signs in once and saves the session. From then on it goes straight to finding the event and sends the order through the API, which is the part that has to be fast.</p>
+      </div>
+    </div></section>
+<section class="pa-sec" id="benefits" aria-label="Benefits">
+    <h2>What you get</h2>
+    <ul class="dx-benefits"><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Sign in once a day</h3>
+      <p>The full browser state, cookies plus local and session storage, is saved and restored for up to 24 hours.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Orders through the API</h3>
+      <p>The betslip and the order are sent as direct requests, using the session cookie from the browser.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>No manual event lookup</h3>
+      <p>The event ID is read from the site's own search results, so it does not have to be looked up by hand.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>A unique ID on every order</h3>
+      <p>Each order carries a freshly generated request ID.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Two ways to run</h3>
+      <p>Run the full flow, or run a test mode that checks the saved session.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Credentials kept out of the code</h3>
+      <p>The username and password are read from an environment file.</p>
+    </li></ul></section>
+<section class="pa-sec" id="risks" aria-label="What can go wrong">
+    <h2>What can go wrong, and how it is handled</h2>
+    <div class="dx-risks" role="table" aria-label="Risks and how they are handled">
+      <div class="dx-risks__head" role="row"><span role="columnheader">If this happens</span><span role="columnheader">This is what happens</span></div>
+      <div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">The saved session is too old</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>Sessions of 24 hours or more are discarded and a fresh sign-in is done.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">The session file cannot be read</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>It is ignored and the script signs in again.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">Credentials are missing</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>The script stops with a clear message before doing anything.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">The sign-in form changes</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>The form fields are found automatically, and a clear error is raised if they cannot be.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">No matching event is found</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>A clear error is raised. The script never guesses an event.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">The API rejects the order</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>The raw reply is printed and the HTTP error is raised, so the reason is visible.</p>
+      </div>
+    </div></section>
+<section class="pa-sec" id="decisions" aria-label="Design decisions">
+    <h2>Design decisions</h2>
+    <ol class="dx-decisions"><li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">01</span>
+      <h3>Browser for discovery, API for the order</h3>
+      <p>The event ID only exists on the rendered page, but the order is far faster and sturdier as a direct request.</p>
+    </li><li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">02</span>
+      <h3>Save the whole browser state</h3>
+      <p>Cookies alone are not always enough, so local and session storage are saved and restored too.</p>
+    </li><li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">03</span>
+      <h3>Copy the session cookie into the API calls</h3>
+      <p>The API requests ride on the same signed-in session as the browser, with no separate login.</p>
+    </li><li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">04</span>
+      <h3>Generate a unique ID per order</h3>
+      <p>Every order request is distinct, which makes each one traceable.</p>
+    </li></ol></section>
+<section class="pa-sec" id="stack" aria-label="Tech stack">
+    <h2>Tech stack</h2>
+    <ul class="dx-stack"><li class="dx-stack__item">
+      <strong>Python</strong>
+      <span>The core language.</span>
+    </li><li class="dx-stack__item">
+      <strong>Playwright</strong>
+      <span>Signs in, restores the session and searches for the event.</span>
+    </li><li class="dx-stack__item">
+      <strong>requests</strong>
+      <span>Sends the betslip and order requests to the Sportmarket API.</span>
+    </li><li class="dx-stack__item">
+      <strong>python-dotenv</strong>
+      <span>Loads the credentials from the environment.</span>
+    </li></ul></section>
+    </div>
+  </div>
+
+  <div class="container"><nav class="pj-pager" aria-label="More projects">
+    <a class="pj-pager__card pj-pager__card--prev" href="/project/telegram-ps3838-pick-validator">
+      <span class="pj-pager__dir"><svg class="ico " aria-hidden="true"><use href="#i-back"/></svg> Previous project</span>
+      <span class="pj-pager__title">Telegram to PS3838 pick validator</span>
+      <span class="pj-pager__sub">Reads sports picks posted in a Telegram channel, finds the same game on PS3838 and checks the live price before any stake.</span>
+    </a>
+    <a class="pj-pager__card pj-pager__card--next" href="/project/blogabet-madmarket-automation">
+      <span class="pj-pager__dir">Next project <svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <span class="pj-pager__title">Blogabet to MadMarket bet automation</span>
+      <span class="pj-pager__sub">Watches Blogabet for new picks and places the matching bets on MadMarket within seconds, with no one at the keyboard.</span>
+    </a></nav></div>
+</article>
+<section class="pj-cta" aria-labelledby="cta-title">
+  <div class="container pj-cta__inner">
+    <div>
+      <h2 id="cta-title">Need to automate a platform that has no public API?</h2>
+      <p>I build automation that signs in once, remembers the session and then talks to the platform directly where it counts.</p>
+    </div>
+    <div class="pj-cta__actions">
+      <a class="btn btn--primary" href="mailto:lekanoyesunle@gmail.com?subject=Project%20enquiry">Start a project <svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></a>
+      <a class="btn btn--ghost" href="/#projects">All projects</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="/" class="nav__logo">Lekan<span>.dev</span></a>
+      <p>Scalable Architectures · Clean APIs · Reliable Systems</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="/#skills">Skills</a><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#services">Services</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="footer__social">
+      <a href="https://github.com/Dyuuz" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico " aria-hidden="true"><use href="#i-github"/></svg></a>
+      <a href="https://www.linkedin.com/in/dyuuz" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico " aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+      <a href="https://x.com/PearlAviz" target="_blank" rel="noopener" aria-label="X"><svg class="ico " aria-hidden="true"><use href="#i-x"/></svg></a>
+      <a href="mailto:lekanoyesunle@gmail.com" aria-label="Email"><svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></a>
+    </div>
+  </div>
+  <div class="container footer__legal">© 2026 Oyesunle Olamilekan</div>
+</footer>
+<script src="/JS/project.js"></script>
+</body>
+</html>
