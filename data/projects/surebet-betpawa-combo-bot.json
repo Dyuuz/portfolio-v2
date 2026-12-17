@@ -92,19 +92,14 @@
   ],
   "gallery": [
     {
-      "src": "/img/projects/surebet-betpawa/live-run.jpg",
-      "alt": "The bot building a combo and placing it on BetPawa",
-      "caption": "The bot building a combo and placing it on BetPawa."
+      "src": "/img/projects/surebet-betpawa/bot_browser.jpg",
+      "alt": "Playwright opens the signed-in BetPawa dashboard to capture the live session.",
+      "caption": "Playwright opens the signed-in BetPawa dashboard to capture the live session."
     },
     {
-      "src": "/img/projects/surebet-betpawa/bet-placed.jpg",
-      "alt": "A placed bet and the BetPawa reply",
-      "caption": "A placed bet and BetPawa's reply."
-    },
-    {
-      "src": "/img/projects/surebet-betpawa/bets-sheet.jpg",
-      "alt": "Google Sheet log of placed legs",
-      "caption": "Every placed leg logged to Google Sheets."
+      "src": "/img/projects/surebet-betpawa/log.jpg",
+      "alt": "Betslips are verified so only bets that meet all conditions are placed.",
+      "caption": "Betslips are verified so only bets that meet all conditions are placed."
     }
   ],
   "problem": "Spotting opportunities is easy to describe and hard to keep up. Selections need combining, the price tolerance applied and the bet placed before the odds move, over and over, without a login lapsing.",
