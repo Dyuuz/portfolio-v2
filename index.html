@@ -332,7 +332,7 @@
       <div class="tabs__list" role="tablist" aria-label="Project categories">
         <button class="tab" role="tab" id="tab-fullstack" aria-controls="panel-fullstack" aria-selected="true" type="button">Full-Stack Applications <span class="tab__n">4</span></button>
         <button class="tab" role="tab" id="tab-backend" aria-controls="panel-backend" aria-selected="false" tabindex="-1" type="button">Backend Services <span class="tab__n">1</span></button>
-        <button class="tab" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1" type="button">Data Engineering <span class="tab__n">7</span></button>
+        <button class="tab" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1" type="button">Data Engineering <span class="tab__n">10</span></button>
       </div>
 
       <!-- FULL-STACK -->
@@ -514,21 +514,81 @@
             <article class="card card--tile">
               <p class="card__kicker">03 · Data Engineering · Real-Time</p>
               <h3 class="card__title">BetBurger to Sbobet Value-Bet Bot</h3>
-              <p class="card__desc">An automated betting bot that connects BetBurger to Sbobet. It watches BetBurger for value bets, checks each one against your rules and places the good ones on Sbobet in seconds — with no hedged or repeated bets, automatic login recovery and a full Google Sheets audit trail.</p>
+              <p class="card__desc">An automated betting bot that connects BetBurger to Sbobet. It watches BetBurger for value bets, checks each one against your rules and places the good ones on Sbobet in seconds with no hedged or repeated bets, automatic login recovery and a full Google Sheets audit trail.</p>
               <p class="card__plain"><strong>In short:</strong> turns BetBurger value bets into bets placed on Sbobet in seconds, inside your rules, with no one watching the screen.</p>
               <ul class="chips chips--accent"><li>Python</li><li>asyncio</li><li>Playwright</li><li>RapidFuzz</li><li>Google Sheets API</li></ul>
               <p class="card__result">2s BetBurger polling, zero hedged or repeated bets, 100% of attempts logged</p>
               <div class="card__links"><a class="link link--main" href="/project/betburger-sbobet-bot">Full breakdown<svg class="ico"><use href="#i-arrow"/></svg></a></div>
             </article>
 
-            <article class="card card--tile card--wide">
-              <p class="card__kicker">04 · Data Engineering · Automation</p>
-              <h3 class="card__title">Playwright Betting Platform Automation</h3>
-              <p class="card__desc">Unattended browser automation targeting MadMarket and Blogabet. Implements persistent session management via storage_state serialisation, automatic expiry detection and re-login, WebSocket price validation before execution, and Google Sheets flushing for audit trails.</p>
-              <p class="card__plain"><strong>In short:</strong> completes tasks on betting sites by itself, signs back in when a session expires, and keeps a record of everything in Google Sheets.</p>
-              <ul class="chips chips--accent"><li>Python</li><li>Playwright</li><li>Session Management</li><li>Auto Re-login</li></ul>
-              <p class="card__result">Unattended, session-persistent, audit-logged</p>
-              <div class="card__links"><a class="link link--main" href="/project/data-systems">See in Data Systems <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+            <article class="card card--tile">
+              <p class="card__kicker">04 · Data Engineering · Real-Time</p>
+              <h3 class="card__title">BetBurger to Nova88 value-bet bot</h3>
+              <p class="card__desc">An automated betting bot that connects BetBurger to Nova88. It polls BetBurger's live and prematch value bets every 2 seconds, filters each against your rules, asks Nova88 for a live quote and places the bet with per-match limits, duplicate blocking, session recovery and a Google Sheets log of every attempt.</p>
+              <p class="card__plain"><strong>In short:</strong> turns BetBurger value bets into bets placed on Nova88 within seconds, inside rules you set from a desktop editor.</p>
+              <ul class="chips chips--accent"><li>Python</li><li>asyncio</li><li>Playwright</li><li>PySide6</li><li>Google Sheets API</li></ul>
+              <p class="card__result">2s BetBurger polling, 15 bet types, per-match limits, every attempt logged</p>
+              <div class="card__links"><a class="link link--main" href="/project/betburger-nova88-bot">Full breakdown<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+            </article>
+
+            <article class="card card--tile">
+              <p class="card__kicker">05 · Data Engineering · Real-Time</p>
+              <h3 class="card__title">PinnOdds to BC.Game value-bet engine</h3>
+              <p class="card__desc">A Python pipeline that connects PinnOdds to BC.Game. It listens for odds drops on PinnOdds, finds the same match on BC.Game through Odds-API.io and keeps only the bets priced at or above the fair price with a simulation mode and a Google Sheets record of every decision.</p>
+              <p class="card__plain"><strong>In short:</strong> spots a sharp price drop on PinnOdds, finds the same game on BC.Game and checks whether BC.Game's price is actually worth taking.</p>
+              <ul class="chips chips--accent"><li>Python</li><li>WebSocket</li><li>SSE</li><li>RapidFuzz</li><li>Google Sheets API</li></ul>
+              <p class="card__result">6 sports, ±1h match check, simulation mode, every decision logged</p>
+              <div class="card__links"><a class="link link--main" href="/project/pinnodds-bcgame-value-bets">Full breakdown<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+            </article>
+
+            <article class="card card--tile">
+              <p class="card__kicker">06 · Data Engineering · Real-Time</p>
+              <h3 class="card__title">Odds-API real-time arbitrage detector</h3>
+              <p class="card__desc">A Python pipeline that streams live odds from Odds-API.io for BetRivers, Bovada and BetParx and looks for two-way arbitrage between them. Every candidate is re-priced through the REST API before it is logged to Google Sheets, with duplicate suppression and automatic reconnects.</p>
+              <p class="card__plain"><strong>In short:</strong> watches live odds on three bookmakers, finds price gaps that guarantee a profit and only records the ones that survive a fresh price check.</p>
+              <ul class="chips chips--accent"><li>Python</li><li>WebSocket</li><li>REST APIs</li><li>Thread Pool</li><li>Google Sheets API</li></ul>
+              <p class="card__result">1.5% minimum verified margin, 6 sports, 24h duplicate lock, 4 parallel re-checkers</p>
+              <div class="card__links"><a class="link link--main" href="/project/odds-api-arbitrage-detector">Full breakdown<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+            </article>
+
+            <article class="card card--tile">
+              <p class="card__kicker">07 · Data Engineering · Automation</p>
+              <h3 class="card__title">Surebet to football.com/ng combo bet bot</h3>
+              <p class="card__desc">A Python and Playwright bot that connects the Surebet API to football.com/ng. It builds a 3 or 4 selection combo from the football.com/ng side of each opportunity, creates a booking code, verifies the odds on the real betslip and places the bet with every leg logged to Google Sheets.</p>
+              <p class="card__plain"><strong>In short:</strong> turns Surebet opportunities into verified combo bets on football.com/ng, one at a time, with settings you change in a spreadsheet.</p>
+              <ul class="chips chips--accent"><li>Python</li><li>Playwright</li><li>curl_cffi</li><li>RapidFuzz</li><li>Google Sheets API</li></ul>
+              <p class="card__result">3–4 leg combos, odds re-checked on the betslip, settings refresh every 10 minutes</p>
+              <div class="card__links"><a class="link link--main" href="/project/surebet-footballng-combo-bot">Full breakdown<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+            </article>
+
+            <article class="card card--tile">
+              <p class="card__kicker">08 · Data Engineering · Automation</p>
+              <h3 class="card__title">Surebet to BetPawa combo bet bot</h3>
+              <p class="card__desc">A Python and Playwright bot that connects the Surebet API to BetPawa Nigeria. It builds a 3 or 4 selection combo from the BetPawa side of each opportunity and places it through BetPawa's betting API from a signed-in browser, lowering every price by your tolerance and logging each leg to Google Sheets.</p>
+              <p class="card__plain"><strong>In short:</strong> turns Surebet opportunities into combo bets on BetPawa, with a built-in price tolerance and no one at the keyboard.</p>
+              <ul class="chips chips--accent"><li>Python</li><li>Playwright</li><li>REST APIs</li><li>Threading</li><li>Google Sheets API</li></ul>
+              <p class="card__result">3–4 leg combos, price tolerance on every leg, 4 attempts per bet</p>
+              <div class="card__links"><a class="link link--main" href="/project/surebet-betpawa-combo-bot">Full breakdown<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+            </article>
+
+            <article class="card card--tile">
+              <p class="card__kicker">09 · Data Engineering · Real-Time</p>
+              <h3 class="card__title">Telegram to PS3838 pick validator</h3>
+              <p class="card__desc">A Python pipeline that watches a Telegram channel for sports picks, parses each message, finds the same game on PS3838 and checks PS3838's live line. It only goes ahead when the price is at least as good as the pick and logs every parse, match and price decision.</p>
+              <p class="card__plain"><strong>In short:</strong> reads a pick posted on Telegram, finds the game on PS3838 and confirms the price is still good before any stake.</p>
+              <ul class="chips chips--accent"><li>Python</li><li>asyncio</li><li>Telethon</li><li>Fuzzy Matching</li><li>REST APIs</li></ul>
+              <p class="card__result">4 bet types parsed, ±10 min fixture matching, price checked on every pick</p>
+              <div class="card__links"><a class="link link--main" href="/project/telegram-ps3838-pick-validator">Full breakdown<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+            </article>
+
+            <article class="card card--tile">
+              <p class="card__kicker">10 · Data Engineering · Automation</p>
+              <h3 class="card__title">Sportmarket Pro session and order automation</h3>
+              <p class="card__desc">A Python and Playwright script that automates Sportmarket Pro. It signs in through a real browser, saves the session for 24 hours, finds a football event through the site's search and then creates the betslip and places the order directly through Sportmarket's API.</p>
+              <p class="card__plain"><strong>In short:</strong> signs in to Sportmarket Pro once, remembers the session and places orders through its API instead of clicking through the site.</p>
+              <ul class="chips chips--accent"><li>Python</li><li>Playwright</li><li>Session Persistence</li><li>REST APIs</li></ul>
+              <p class="card__result">24h session reuse, 2 API calls per order, event ID read from the site</p>
+              <div class="card__links"><a class="link link--main" href="/project/sportmarket-order-automation">Full breakdown<svg class="ico"><use href="#i-arrow"/></svg></a></div>
             </article>
           </div>
 
