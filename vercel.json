@@ -2,6 +2,13 @@
   "rewrites": [
     { "source": "/project/blogabet-madmarket-automation", "destination": "/project/blogabet-madmarket-automation.html" },
     { "source": "/project/betburger-sbobet-bot", "destination": "/project/betburger-sbobet-bot.html" },
+    { "source": "/project/betburger-nova88-bot", "destination": "/project/betburger-nova88-bot.html" },
+    { "source": "/project/pinnodds-bcgame-value-bets", "destination": "/project/pinnodds-bcgame-value-bets.html" },
+    { "source": "/project/odds-api-arbitrage-detector", "destination": "/project/odds-api-arbitrage-detector.html" },
+    { "source": "/project/surebet-footballng-combo-bot", "destination": "/project/surebet-footballng-combo-bot.html" },
+    { "source": "/project/surebet-betpawa-combo-bot", "destination": "/project/surebet-betpawa-combo-bot.html" },
+    { "source": "/project/telegram-ps3838-pick-validator", "destination": "/project/telegram-ps3838-pick-validator.html" },
+    { "source": "/project/sportmarket-order-automation", "destination": "/project/sportmarket-order-automation.html" },
     { "source": "/project/alx-project-nexus", "destination": "/project/alx-project-nexus.html" },
     { "source": "/project/blocksigma", "destination": "/project/blocksigma.html" },
     { "source": "/project/mindybrows", "destination": "/project/mindybrows.html" },
