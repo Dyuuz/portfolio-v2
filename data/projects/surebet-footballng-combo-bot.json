@@ -92,19 +92,14 @@
   ],
   "gallery": [
     {
-      "src": "/img/projects/surebet-footballng/live-run.jpg",
-      "alt": "The bot building a combo and creating a booking code",
-      "caption": "The bot building a combo and creating a football.com/ng booking code."
+      "src": "/img/projects/surebet-footballng/inputs.png",
+      "alt": "Settings are read from a Google Sheet, so you control the bot by editing cells.",
+      "caption": "Settings are read from a Google Sheet, so you control the bot by editing cells."
     },
     {
-      "src": "/img/projects/surebet-footballng/betslip.jpg",
-      "alt": "Booking code loaded in the football.com/ng betslip",
-      "caption": "The booking code loaded in the betslip, with the odds checked against your tolerance."
-    },
-    {
-      "src": "/img/projects/surebet-footballng/bets-sheet.jpg",
-      "alt": "Google Sheet log of placed legs",
-      "caption": "Every placed leg logged to Google Sheets."
+      "src": "/img/projects/surebet-footballng/log.jpg",
+      "alt": "Odds are verified on the betslip, so only bets that meet all conditions are placed.",
+      "caption": "Odds are verified on the betslip, so only bets that meet all conditions are placed."
     }
   ],
   "problem": "Finding opportunities is only half the job. Each selection has to be combined sensibly, loaded into the betslip, checked against the live odds and entered by hand before the price moves.",
