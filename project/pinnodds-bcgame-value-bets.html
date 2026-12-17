@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/CSS/styles.css?v=xmas">
+  <link rel="stylesheet" href="/CSS/project-app.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/avatar.jpeg">
+  <title>PinnOdds to BC.Game value-bet engine | Olamilekan Oyesunle</title>
+  <meta name="description" content="A Python pipeline that listens to PinnOdds odds-drop signals, matches each one to the same pre-match event on BC.Game through Odds-API.io, checks BC.Game's price against the fair price and records every decision in Google Sheets.">
+  <meta name="author" content="Olamilekan Oyesunle">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lekanoyesunle.com/project/pinnodds-bcgame-value-bets">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Olamilekan Oyesunle Portfolio">
+  <meta property="og:title" content="PinnOdds to BC.Game value-bet engine">
+  <meta property="og:description" content="A Python pipeline that listens to PinnOdds odds-drop signals, matches each one to the same pre-match event on BC.Game through Odds-API.io, checks BC.Game's price against the fair price and records every decision in Google Sheets.">
+  <meta property="og:image" content="https://lekanoyesunle.com/avatar.jpeg">
+  <meta property="og:url" content="https://lekanoyesunle.com/project/pinnodds-bcgame-value-bets">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PinnOdds to BC.Game value-bet engine">
+  <meta name="twitter:description" content="A Python pipeline that listens to PinnOdds odds-drop signals, matches each one to the same pre-match event on BC.Game through Odds-API.io, checks BC.Game's price against the fair price and records every decision in Google Sheets.">
+  <meta name="twitter:image" content="https://lekanoyesunle.com/avatar.jpeg">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-55TB5JM8K6"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-55TB5JM8K6');</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"PinnOdds to BC.Game value-bet engine","description":"A Python pipeline that listens to PinnOdds odds-drop signals, matches each one to the same pre-match event on BC.Game through Odds-API.io, checks BC.Game's price against the fair price and records every decision in Google Sheets.","url":"https://lekanoyesunle.com/project/pinnodds-bcgame-value-bets","image":"https://lekanoyesunle.com/avatar.jpeg","author":{"@type":"Person","name":"Olamilekan Oyesunle","url":"https://lekanoyesunle.com"}}</script>
+</head><body class="pa" data-template="data-v2">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V6a2 2 0 012-2h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.2-6.8L5.3 22H2.2l7.7-8.8L2 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="pj-progress" id="pj-progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="/" class="nav__logo" aria-label="Lekan.dev, home">Lekan<span>.dev</span></a>
+    <nav class="nav__menu" id="nav-menu" aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#projects" class="active" aria-current="page">Projects</a></li>
+        <li><a href="/#social">Social</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#testimonials">Testimonials</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--ghost nav__resume" href="/resume/LekanOyeCVJune26.pdf" download data-track="resume_download" data-track-label="Navbar Resume">Resume <svg class="ico " aria-hidden="true"><use href="#i-down"/></svg></a>
+    </nav>
+    <div class="nav__tools">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">
+        <svg class="ico ico--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="ico ico--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <button class="icon-btn nav__toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<article>
+  <header class="pa-hero dx-hero">
+    <div class="container">
+      <nav class="pj-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/?cat=data#projects">Data Engineering</a><span aria-hidden="true">/</span>
+        <span aria-current="page">PinnOdds to BC.Game value-bet engine</span>
+      </nav>
+      <div class="pa-hero__grid">
+        <div class="pa-hero__copy">
+          <p class="dx-status"><span class="dx-status__dot" aria-hidden="true"></span>Sports betting automation</p>
+          <h1 class="pa-title">PinnOdds to BC.Game value-bet engine</h1>
+          <p class="pa-lede">Spots sharp odds drops on PinnOdds, finds the same match on BC.Game and flags the bets worth taking.</p>
+          <div class="pa-actions">
+            <a class="btn btn--primary" href="mailto:lekanoyesunle@gmail.com?subject=Project%20enquiry%3A%20PinnOdds%20to%20BC.Game%20value-bet%20engine" data-track="project_enquiry" data-track-label="pinnodds-bcgame-value-bets">Discuss a similar build <svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#what">See how it works <svg class="ico " aria-hidden="true"><use href="#i-down"/></svg></a>
+          </div>
+        </div>
+        <dl class="pa-facts" aria-label="At a glance">
+          <div><dt>Type</dt><dd>Value-bet pipeline, built in Python</dd></div><div><dt>Reads from</dt><dd>PinnOdds odds-drop feed</dd></div><div><dt>Compares against</dt><dd>BC.Game pre-match prices, via Odds-API.io</dd></div><div><dt>Covers</dt><dd>Soccer, basketball, tennis, ice hockey, baseball and American football</dd></div><div><dt>Markets</dt><dd>Moneyline, spread and totals, with first-half versions for soccer and basketball</dd></div><div><dt>You see</dt><dd>Every decision logged to Google Sheets, with the reason</dd></div>
+        </dl>
+      </div>
+      <ul class="dx-results" aria-label="Results"><li>
+        <span class="dx-results__v">10%</span>
+        <span class="dx-results__l">Minimum odds drop before a PinnOdds signal is considered</span>
+      </li><li>
+        <span class="dx-results__v">6</span>
+        <span class="dx-results__l">Sports covered</span>
+      </li><li>
+        <span class="dx-results__v">±1h</span>
+        <span class="dx-results__l">Start-time window for confirming it is the same match</span>
+      </li><li>
+        <span class="dx-results__v">1–60s</span>
+        <span class="dx-results__l">Reconnect waits on both feeds, growing automatically</span>
+      </li></ul>
+    </div>
+  </header>
+
+  <div class="container pa-layout">
+    <aside class="pa-rail" aria-label="On this page">
+      <p class="pa-rail__title">On this page</p>
+      <ul class="pa-toc"><li><a href="#overview">Overview</a></li><li><a href="#what">What it does</a></li><li><a href="#solution">Problem and solution</a></li><li><a href="#benefits">Benefits</a></li><li><a href="#risks">What can go wrong</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#stack">Tech stack</a></li></ul>
+      <a class="pa-rail__back" href="/?cat=data#projects"><svg class="ico " aria-hidden="true"><use href="#i-back"/></svg> All data engineering</a>
+    </aside>
+    <div class="pa-body">
+      <section class="pa-sec" id="overview" aria-label="Overview">
+    <h2>Overview</h2>
+    <div class="dx-intro">
+      <dl class="dx-intro__meta">
+        <div class="dx-intro__row"><dt>Project type</dt><dd>Value-bet detection pipeline, built in Python</dd></div>
+        <div class="dx-intro__row"><dt>Platforms used</dt><dd><ul class="dx-intro__platforms"><li><strong>PinnOdds</strong><span>Reports sharp pre-match odds drops. The engine listens to this feed.</span></li><li><strong>Odds-API.io</strong><span>Supplies BC.Game's pre-match events and prices.</span></li><li><strong>BC.Game</strong><span>Where the price is compared and the bet client places orders.</span></li><li><strong>Google Sheets</strong><span>Holds the settings and the record of every decision.</span></li></ul></dd></div>
+      </dl>
+      <div class="dx-intro__text"><p>This project links three services. <strong>PinnOdds</strong> reports when a price drops sharply on a pre-match market, <strong>Odds-API.io</strong> supplies BC.Game's matching events and prices, and the engine decides whether <strong>BC.Game</strong> is offering a better price than the fair one.</p><p>Every decision, whether a bet worth taking, a near miss or a rejection, is written to a Google Sheet with the reason. A simulation mode logs the value bets without placing anything, so a strategy can be reviewed before any money is involved.</p></div>
+    </div></section>
+<section class="pa-sec" id="what" aria-label="What it does">
+    <h2>What it does</h2>
+    <p class="dx-lead">It listens for odds drops on PinnOdds, finds the same match on BC.Game and keeps a bet only when BC.Game's price is at or above the fair price, then records the decision.</p>
+    <ol class="dx-flow"><li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">1</span>
+      <h3>Listen</h3>
+      <p>Receives each pre-match odds drop from PinnOdds and discards anything below 10%, over the odds cap or in an unsupported sport or market.</p>
+    </li><li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">2</span>
+      <h3>Match</h3>
+      <p>Finds the same game among BC.Game's events using team-name similarity and a one-hour start-time check.</p>
+    </li><li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">3</span>
+      <h3>Compare</h3>
+      <p>Reads BC.Game's price for the same market and line and keeps it only if it is at or above the fair no-vig price.</p>
+    </li><li class="dx-flow__step">
+      <span class="dx-flow__n" aria-hidden="true">4</span>
+      <h3>Record</h3>
+      <p>Logs the outcome and the reason to Google Sheets. In simulation mode the run stops here.</p>
+    </li></ol></section>
+<section class="pa-sec" id="solution" aria-label="Problem and solution">
+    <h2>The problem, and the solution</h2>
+    <div class="dx-ps">
+      <div class="dx-ps__card">
+        <p class="dx-ps__tag">The problem</p>
+        <p>A sharp bookmaker's price moves first. By the time anyone notices a drop and finds the same game on another site, the better price has usually gone, or was never really better.</p>
+      </div>
+      <span class="dx-ps__arrow" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <div class="dx-ps__card dx-ps__card--win">
+        <p class="dx-ps__tag">The solution</p>
+        <p>A pipeline that reacts to each drop as PinnOdds reports it, finds the same match on BC.Game despite spelling differences and keeps it only when BC.Game's price is genuinely at or above the fair price. Everything else is recorded with a reason.</p>
+      </div>
+    </div></section>
+<section class="pa-sec" id="benefits" aria-label="Benefits">
+    <h2>What you get</h2>
+    <ul class="dx-benefits"><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Only genuine value</h3>
+      <p>A bet is kept only when BC.Game's odds are at or above the fair price implied by the PinnOdds signal.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Reacts as prices move</h3>
+      <p>Each signal is handled the moment PinnOdds reports it, around the clock.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Same game, different spelling</h3>
+      <p>Team names are scored with fuzzy matching and the start time must agree within one hour.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Review before you risk anything</h3>
+      <p>Simulation mode logs every value bet to a sheet without placing anything.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Settings in a spreadsheet</h3>
+      <p>Minimum drop and maximum odds are read from a Google Sheet, with a fallback to the environment file.</p>
+    </li><li class="dx-benefit">
+      <span class="dx-benefit__ico" aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h3>Keeps itself connected</h3>
+      <p>Both live feeds reconnect automatically, and the event list is saved to disk so a restart does not begin empty.</p>
+    </li></ul></section>
+<section class="pa-sec" id="risks" aria-label="What can go wrong">
+    <h2>What can go wrong, and how it is handled</h2>
+    <div class="dx-risks" role="table" aria-label="Risks and how they are handled">
+      <div class="dx-risks__head" role="row"><span role="columnheader">If this happens</span><span role="columnheader">This is what happens</span></div>
+      <div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">A PinnOdds record is incomplete or not a real drop</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>It is checked for required fields, a genuine price fall, the odds cap and a supported sport and market, then skipped with the reason logged.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">BC.Game spells the teams differently</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>Three name-similarity rules are tried, and candidates are ranked by score, then by how close the start times are.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">A different game with a similar name</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>The start time must be within one hour of the signal, otherwise the match is rejected.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">The price has moved by the time of the bet</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>The bet client fetches the live price first and refuses if the odds have fallen more than 10% since the signal.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">A feed disconnects</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>Both reconnect with waits that double from 1 second up to 60. If PinnOdds rejects the credentials, that service stops instead of retrying forever.</p>
+      </div><div class="dx-risk" role="row">
+        <p class="dx-risk__if" role="cell">Google Sheets is unreachable</p>
+        <p class="dx-risk__then" role="cell"><span aria-hidden="true"><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg></span>Settings fall back to the environment file and defaults, and logging runs on a background worker so matching is never held up.</p>
+      </div>
+    </div></section>
+<section class="pa-sec" id="decisions" aria-label="Design decisions">
+    <h2>Design decisions</h2>
+    <ol class="dx-decisions"><li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">01</span>
+      <h3>Use the fair price as the bar</h3>
+      <p>BC.Game's odds must be at or above the no-vig price from the PinnOdds signal, so the edge is measured against a sharp benchmark rather than a guess.</p>
+    </li><li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">02</span>
+      <h3>Check the live price before any bet</h3>
+      <p>The bet client never places an order without first confirming the current market price.</p>
+    </li><li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">03</span>
+      <h3>Send orders directly, not by clicking</h3>
+      <p>The browser is used only to sign in and capture the session token. Bets go out as direct requests, which is faster and less fragile.</p>
+    </li><li class="dx-decision">
+      <span class="dx-decision__n" aria-hidden="true">04</span>
+      <h3>Log on a background worker</h3>
+      <p>Sheet writes are queued, so a slow Google API never delays the next signal.</p>
+    </li></ol></section>
+<section class="pa-sec" id="stack" aria-label="Tech stack">
+    <h2>Tech stack</h2>
+    <ul class="dx-stack"><li class="dx-stack__item">
+      <strong>Python</strong>
+      <span>The core language, with threads for the two live feeds.</span>
+    </li><li class="dx-stack__item">
+      <strong>sseclient</strong>
+      <span>Reads the PinnOdds odds-drop stream.</span>
+    </li><li class="dx-stack__item">
+      <strong>websocket-client</strong>
+      <span>Reads BC.Game events from the Odds-API.io stream.</span>
+    </li><li class="dx-stack__item">
+      <strong>RapidFuzz</strong>
+      <span>Matches team names across the two services.</span>
+    </li><li class="dx-stack__item">
+      <strong>Playwright</strong>
+      <span>Signs in to BC.Game and captures the session token.</span>
+    </li><li class="dx-stack__item">
+      <strong>gspread</strong>
+      <span>Reads settings from, and logs decisions to, Google Sheets.</span>
+    </li></ul></section>
+    </div>
+  </div>
+
+  <div class="container"><nav class="pj-pager" aria-label="More projects">
+    <a class="pj-pager__card pj-pager__card--prev" href="/project/betburger-nova88-bot">
+      <span class="pj-pager__dir"><svg class="ico " aria-hidden="true"><use href="#i-back"/></svg> Previous project</span>
+      <span class="pj-pager__title">BetBurger to Nova88 value-bet bot</span>
+      <span class="pj-pager__sub">Turns BetBurger value bets into bets placed on Nova88 within seconds, inside rules you set from a desktop editor.</span>
+    </a>
+    <a class="pj-pager__card pj-pager__card--next" href="/project/odds-api-arbitrage-detector">
+      <span class="pj-pager__dir">Next project <svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <span class="pj-pager__title">Odds-API real-time arbitrage detector</span>
+      <span class="pj-pager__sub">Streams live odds for BetRivers, Bovada and BetParx, finds two-way arbitrage and logs only the gaps that survive a fresh price check.</span>
+    </a></nav></div>
+</article>
+<section class="pj-cta" aria-labelledby="cta-title">
+  <div class="container pj-cta__inner">
+    <div>
+      <h2 id="cta-title">Need a bot that acts on a sharp-odds signal?</h2>
+      <p>I build pipelines that listen to one data feed, compare it with another market and record every decision.</p>
+    </div>
+    <div class="pj-cta__actions">
+      <a class="btn btn--primary" href="mailto:lekanoyesunle@gmail.com?subject=Project%20enquiry">Start a project <svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></a>
+      <a class="btn btn--ghost" href="/#projects">All projects</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="/" class="nav__logo">Lekan<span>.dev</span></a>
+      <p>Scalable Architectures · Clean APIs · Reliable Systems</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="/#skills">Skills</a><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/#services">Services</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="footer__social">
+      <a href="https://github.com/Dyuuz" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico " aria-hidden="true"><use href="#i-github"/></svg></a>
+      <a href="https://www.linkedin.com/in/dyuuz" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico " aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+      <a href="https://x.com/PearlAviz" target="_blank" rel="noopener" aria-label="X"><svg class="ico " aria-hidden="true"><use href="#i-x"/></svg></a>
+      <a href="mailto:lekanoyesunle@gmail.com" aria-label="Email"><svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></a>
+    </div>
+  </div>
+  <div class="container footer__legal">© 2026 Oyesunle Olamilekan</div>
+</footer>
+<script src="/JS/project.js"></script>
+</body>
+</html>
