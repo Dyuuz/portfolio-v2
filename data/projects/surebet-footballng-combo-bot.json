@@ -1,0 +1,193 @@
+{
+  "slug": "surebet-footballng-combo-bot",
+  "category": "data",
+  "order": 6,
+  "title": "Surebet to football.com/ng combo bet bot",
+  "tagline": "Turns Surebet opportunities into verified combo bets on football.com/ng, with every placed leg logged to Google Sheets.",
+  "description": "A Python and Playwright bot that reads opportunities from the Surebet API, builds a multi-leg combo from the football.com/ng side, creates a booking code, verifies the odds on the betslip and places the bet, with every leg logged to Google Sheets.",
+  "status": "Sports betting automation",
+  "intro": {
+    "type": "Automated combo-bet bot, built in Python",
+    "platforms": [
+      {
+        "name": "Surebet API",
+        "role": "Source of opportunities between football.com/ng and Pinnacle. Only the football.com/ng side is used."
+      },
+      {
+        "name": "football.com/ng",
+        "role": "Where the booking code is created and the bet is placed, in a signed-in browser."
+      },
+      {
+        "name": "Google Sheets",
+        "role": "Holds the settings and the record of every placed leg."
+      }
+    ],
+    "text": [
+      "This bot reads opportunities from the **Surebet** API, keeps the **football.com/ng** side of each and builds them into a multi-leg bet. It creates a booking code on football.com/ng, loads it in a signed-in browser, re-checks the odds on the betslip and places the bet.",
+      "Settings such as stake, odds limits and tolerance live in a Google Sheet, and every leg of every placed bet is logged back to it."
+    ]
+  },
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Automated combo-bet bot, built in Python"
+    },
+    {
+      "k": "Reads from",
+      "v": "Surebet API, football.com/ng against Pinnacle"
+    },
+    {
+      "k": "Places on",
+      "v": "football.com/ng"
+    },
+    {
+      "k": "Bet shape",
+      "v": "A combo of 3 selections, or 4 when needed to reach the minimum total odds"
+    },
+    {
+      "k": "You control",
+      "v": "Stake, odds range, minimum total odds, tolerance and days ahead, from a Google Sheet"
+    },
+    {
+      "k": "You see",
+      "v": "A row per leg in Google Sheets, plus daily logs"
+    }
+  ],
+  "results": [
+    {
+      "value": "3–4",
+      "label": "Selections in each combo bet"
+    },
+    {
+      "value": "10s",
+      "label": "Default opportunity polling interval, configurable"
+    },
+    {
+      "value": "10 min",
+      "label": "How often settings refresh from the sheet, without a restart"
+    },
+    {
+      "value": "1",
+      "label": "Bet in flight at a time, so combos never overlap"
+    }
+  ],
+  "summary": "It reads Surebet opportunities, builds a combo from the football.com/ng selections, verifies the odds on the real betslip, places the bet and logs each leg.",
+  "flow": [
+    {
+      "name": "Poll",
+      "text": "Asks the Surebet API for new opportunities and keeps only the football.com/ng selections."
+    },
+    {
+      "name": "Build",
+      "text": "Filters by your odds range, skips anything already used and combines the highest-odds selections from at least two different games."
+    },
+    {
+      "name": "Book",
+      "text": "Creates a football.com/ng booking code and loads it into the betslip of a signed-in browser."
+    },
+    {
+      "name": "Place",
+      "text": "Checks every leg's live odds against your tolerance, places the bet and logs each leg to Google Sheets."
+    }
+  ],
+  "problem": "Finding opportunities is only half the job. Each selection has to be combined sensibly, loaded into the betslip, checked against the live odds and entered by hand before the price moves.",
+  "solution": "A bot that runs the whole loop: build the combo, create the booking code, verify the odds on the real betslip and place it, without ever reusing a selection, and with every leg recorded.",
+  "benefits": [
+    {
+      "title": "Odds checked at the last moment",
+      "body": "Odds scraped from the betslip are compared with the expected odds, and the combo is refused if any leg has fallen past your tolerance."
+    },
+    {
+      "title": "Settings without touching code",
+      "body": "Stake, odds limits, minimum total odds and tolerance come from a Google Sheet that refreshes every 10 minutes."
+    },
+    {
+      "title": "Selections are never reused",
+      "body": "Placed selections are remembered and skipped, and legs that failed the odds check are blacklisted for the rest of the run."
+    },
+    {
+      "title": "One bet at a time",
+      "body": "A queue of one means a bet is fully placed, or fails, before the next combo is searched for."
+    },
+    {
+      "title": "Survives a logout",
+      "body": "A persistent browser profile keeps the login, and the session is re-checked before every attempt and signed in again if needed."
+    },
+    {
+      "title": "A complete record",
+      "body": "Every placed leg is logged with its match, market, odds, stake, booking code and the combo's total odds."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Odds drop between the feed and the betslip",
+      "handled": "Each leg is compared with its expected odds. If any leg has fallen past your tolerance the whole combo is refused and those legs are blacklisted. A rise always passes."
+    },
+    {
+      "risk": "A selection is suspended or missing",
+      "handled": "It is counted as missing odds and the combo is aborted."
+    },
+    {
+      "risk": "The games have already finished",
+      "handled": "The site's message is detected and the attempt is aborted without retrying."
+    },
+    {
+      "risk": "The booking code is rejected",
+      "handled": "The error shown on the page is read and the attempt is aborted without retrying."
+    },
+    {
+      "risk": "The login has expired",
+      "handled": "Login is re-checked on each attempt and the bot signs in again."
+    },
+    {
+      "risk": "A technical hiccup during placement",
+      "handled": "Up to three retries, ten seconds apart. The betslip is cleared and the page reset after every attempt."
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Place through a real browser session",
+      "why": "The final steps happen in a signed-in browser on football.com/ng, so the bet goes through the same path as a manual one."
+    },
+    {
+      "decision": "Check odds on the betslip itself",
+      "why": "The price that matters is the one football.com/ng shows at the moment of placing, not the price from the feed."
+    },
+    {
+      "decision": "Process one combo at a time",
+      "why": "Polling pauses while a bet is being placed, which keeps selections and the browser from colliding."
+    },
+    {
+      "decision": "Keep settings in a spreadsheet",
+      "why": "Stake and limits change often, and a sheet lets them change without editing code or restarting."
+    }
+  ],
+  "techStack": [
+    {
+      "name": "Python",
+      "role": "The core language, with a finder thread and a browser thread."
+    },
+    {
+      "name": "Playwright",
+      "role": "Drives football.com/ng in a signed-in browser."
+    },
+    {
+      "name": "curl_cffi",
+      "role": "Creates the booking code with a browser-like request."
+    },
+    {
+      "name": "RapidFuzz",
+      "role": "Matches betslip rows to the expected selections."
+    },
+    {
+      "name": "gspread",
+      "role": "Reads settings from, and logs bets to, Google Sheets."
+    },
+    {
+      "name": "requests",
+      "role": "Calls the Surebet API."
+    }
+  ],
+  "ctaHeading": "Want a bot that places bets from a data feed?",
+  "ctaText": "I build automation that reads an opportunity feed, verifies the price at the last moment and records everything it does."
+}
