@@ -1,0 +1,197 @@
+{
+  "slug": "pinnodds-bcgame-value-bets",
+  "category": "data",
+  "order": 4,
+  "title": "PinnOdds to BC.Game value-bet engine",
+  "tagline": "Spots sharp odds drops on PinnOdds, finds the same match on BC.Game and flags the bets worth taking.",
+  "description": "A Python pipeline that listens to PinnOdds odds-drop signals, matches each one to the same pre-match event on BC.Game through Odds-API.io, checks BC.Game's price against the fair price and records every decision in Google Sheets.",
+  "status": "Sports betting automation",
+  "intro": {
+    "type": "Value-bet detection pipeline, built in Python",
+    "platforms": [
+      {
+        "name": "PinnOdds",
+        "role": "Reports sharp pre-match odds drops. The engine listens to this feed."
+      },
+      {
+        "name": "Odds-API.io",
+        "role": "Supplies BC.Game's pre-match events and prices."
+      },
+      {
+        "name": "BC.Game",
+        "role": "Where the price is compared and the bet client places orders."
+      },
+      {
+        "name": "Google Sheets",
+        "role": "Holds the settings and the record of every decision."
+      }
+    ],
+    "text": [
+      "This project links three services. **PinnOdds** reports when a price drops sharply on a pre-match market, **Odds-API.io** supplies BC.Game's matching events and prices, and the engine decides whether **BC.Game** is offering a better price than the fair one.",
+      "Every decision, whether a bet worth taking, a near miss or a rejection, is written to a Google Sheet with the reason. A simulation mode logs the value bets without placing anything, so a strategy can be reviewed before any money is involved."
+    ]
+  },
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Value-bet pipeline, built in Python"
+    },
+    {
+      "k": "Reads from",
+      "v": "PinnOdds odds-drop feed"
+    },
+    {
+      "k": "Compares against",
+      "v": "BC.Game pre-match prices, via Odds-API.io"
+    },
+    {
+      "k": "Covers",
+      "v": "Soccer, basketball, tennis, ice hockey, baseball and American football"
+    },
+    {
+      "k": "Markets",
+      "v": "Moneyline, spread and totals, with first-half versions for soccer and basketball"
+    },
+    {
+      "k": "You see",
+      "v": "Every decision logged to Google Sheets, with the reason"
+    }
+  ],
+  "results": [
+    {
+      "value": "10%",
+      "label": "Minimum odds drop before a PinnOdds signal is considered"
+    },
+    {
+      "value": "6",
+      "label": "Sports covered"
+    },
+    {
+      "value": "±1h",
+      "label": "Start-time window for confirming it is the same match"
+    },
+    {
+      "value": "1–60s",
+      "label": "Reconnect waits on both feeds, growing automatically"
+    }
+  ],
+  "summary": "It listens for odds drops on PinnOdds, finds the same match on BC.Game and keeps a bet only when BC.Game's price is at or above the fair price, then records the decision.",
+  "flow": [
+    {
+      "name": "Listen",
+      "text": "Receives each pre-match odds drop from PinnOdds and discards anything below 10%, over the odds cap or in an unsupported sport or market."
+    },
+    {
+      "name": "Match",
+      "text": "Finds the same game among BC.Game's events using team-name similarity and a one-hour start-time check."
+    },
+    {
+      "name": "Compare",
+      "text": "Reads BC.Game's price for the same market and line and keeps it only if it is at or above the fair no-vig price."
+    },
+    {
+      "name": "Record",
+      "text": "Logs the outcome and the reason to Google Sheets. In simulation mode the run stops here."
+    }
+  ],
+  "problem": "A sharp bookmaker's price moves first. By the time anyone notices a drop and finds the same game on another site, the better price has usually gone, or was never really better.",
+  "solution": "A pipeline that reacts to each drop as PinnOdds reports it, finds the same match on BC.Game despite spelling differences and keeps it only when BC.Game's price is genuinely at or above the fair price. Everything else is recorded with a reason.",
+  "benefits": [
+    {
+      "title": "Only genuine value",
+      "body": "A bet is kept only when BC.Game's odds are at or above the fair price implied by the PinnOdds signal."
+    },
+    {
+      "title": "Reacts as prices move",
+      "body": "Each signal is handled the moment PinnOdds reports it, around the clock."
+    },
+    {
+      "title": "Same game, different spelling",
+      "body": "Team names are scored with fuzzy matching and the start time must agree within one hour."
+    },
+    {
+      "title": "Review before you risk anything",
+      "body": "Simulation mode logs every value bet to a sheet without placing anything."
+    },
+    {
+      "title": "Settings in a spreadsheet",
+      "body": "Minimum drop and maximum odds are read from a Google Sheet, with a fallback to the environment file."
+    },
+    {
+      "title": "Keeps itself connected",
+      "body": "Both live feeds reconnect automatically, and the event list is saved to disk so a restart does not begin empty."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "A PinnOdds record is incomplete or not a real drop",
+      "handled": "It is checked for required fields, a genuine price fall, the odds cap and a supported sport and market, then skipped with the reason logged."
+    },
+    {
+      "risk": "BC.Game spells the teams differently",
+      "handled": "Three name-similarity rules are tried, and candidates are ranked by score, then by how close the start times are."
+    },
+    {
+      "risk": "A different game with a similar name",
+      "handled": "The start time must be within one hour of the signal, otherwise the match is rejected."
+    },
+    {
+      "risk": "The price has moved by the time of the bet",
+      "handled": "The bet client fetches the live price first and refuses if the odds have fallen more than 10% since the signal."
+    },
+    {
+      "risk": "A feed disconnects",
+      "handled": "Both reconnect with waits that double from 1 second up to 60. If PinnOdds rejects the credentials, that service stops instead of retrying forever."
+    },
+    {
+      "risk": "Google Sheets is unreachable",
+      "handled": "Settings fall back to the environment file and defaults, and logging runs on a background worker so matching is never held up."
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Use the fair price as the bar",
+      "why": "BC.Game's odds must be at or above the no-vig price from the PinnOdds signal, so the edge is measured against a sharp benchmark rather than a guess."
+    },
+    {
+      "decision": "Check the live price before any bet",
+      "why": "The bet client never places an order without first confirming the current market price."
+    },
+    {
+      "decision": "Send orders directly, not by clicking",
+      "why": "The browser is used only to sign in and capture the session token. Bets go out as direct requests, which is faster and less fragile."
+    },
+    {
+      "decision": "Log on a background worker",
+      "why": "Sheet writes are queued, so a slow Google API never delays the next signal."
+    }
+  ],
+  "techStack": [
+    {
+      "name": "Python",
+      "role": "The core language, with threads for the two live feeds."
+    },
+    {
+      "name": "sseclient",
+      "role": "Reads the PinnOdds odds-drop stream."
+    },
+    {
+      "name": "websocket-client",
+      "role": "Reads BC.Game events from the Odds-API.io stream."
+    },
+    {
+      "name": "RapidFuzz",
+      "role": "Matches team names across the two services."
+    },
+    {
+      "name": "Playwright",
+      "role": "Signs in to BC.Game and captures the session token."
+    },
+    {
+      "name": "gspread",
+      "role": "Reads settings from, and logs decisions to, Google Sheets."
+    }
+  ],
+  "ctaHeading": "Need a bot that acts on a sharp-odds signal?",
+  "ctaText": "I build pipelines that listen to one data feed, compare it with another market and record every decision."
+}
