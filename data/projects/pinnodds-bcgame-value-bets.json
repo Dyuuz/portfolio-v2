@@ -94,23 +94,6 @@
       "text": "Logs the outcome and the reason to Google Sheets. In simulation mode the run stops here."
     }
   ],
-  "gallery": [
-    {
-      "src": "/img/projects/pinnodds/live-run.jpg",
-      "alt": "Odds-drop signals being matched to BC.Game events",
-      "caption": "PinnOdds odds drops arriving and being matched to BC.Game events."
-    },
-    {
-      "src": "/img/projects/pinnodds/bets-sheet.jpg",
-      "alt": "BETS tab of the Google Sheet with the reason for each decision",
-      "caption": "Every decision, bet or near miss, logged to the BETS tab with its reason."
-    },
-    {
-      "src": "/img/projects/pinnodds/inputs-sheet.jpg",
-      "alt": "INPUTS tab of the Google Sheet",
-      "caption": "Settings read from the INPUTS tab of the Google Sheet."
-    }
-  ],
   "problem": "A sharp bookmaker's price moves first. By the time anyone notices a drop and finds the same game on another site, the better price has usually gone, or was never really better.",
   "solution": "A pipeline that reacts to each drop as PinnOdds reports it, finds the same match on BC.Game despite spelling differences and keeps it only when BC.Game's price is genuinely at or above the fair price. Everything else is recorded with a reason.",
   "benefits": [
