@@ -90,6 +90,23 @@
       "text": "Checks every leg's live odds against your tolerance, places the bet and logs each leg to Google Sheets."
     }
   ],
+  "gallery": [
+    {
+      "src": "/img/projects/surebet-footballng/live-run.jpg",
+      "alt": "The bot building a combo and creating a booking code",
+      "caption": "The bot building a combo and creating a football.com/ng booking code."
+    },
+    {
+      "src": "/img/projects/surebet-footballng/betslip.jpg",
+      "alt": "Booking code loaded in the football.com/ng betslip",
+      "caption": "The booking code loaded in the betslip, with the odds checked against your tolerance."
+    },
+    {
+      "src": "/img/projects/surebet-footballng/bets-sheet.jpg",
+      "alt": "Google Sheet log of placed legs",
+      "caption": "Every placed leg logged to Google Sheets."
+    }
+  ],
   "problem": "Finding opportunities is only half the job. Each selection has to be combined sensibly, loaded into the betslip, checked against the live odds and entered by hand before the price moves.",
   "solution": "A bot that runs the whole loop: build the combo, create the booking code, verify the odds on the real betslip and place it, without ever reusing a selection, and with every leg recorded.",
   "benefits": [

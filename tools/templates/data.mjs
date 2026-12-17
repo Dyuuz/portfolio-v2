@@ -3,7 +3,12 @@
 // -> one record's journey -> what can go wrong -> internals -> real output -> decisions.
 // Each block carries a plain-English voice (.pd-plain) and an engineering voice (.pd-tech);
 // the reader can switch between them with the depth control.
+import { existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { esc, md, icon, chips, linkButtons, head, chromeTop, chromeBottom, pager, cta, CATEGORIES } from './shared.mjs';
+
+const SITE_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap';
 
@@ -209,10 +214,17 @@ function renderDataV2(p, siblings) {
     </li>`).join('')}</ol>` : ''}` });
 
   // Proof: pictures of the project (opens in the same pop-up viewer as the other pages)
-  if (p.gallery?.length) S.push({ id: 'pictures', label: 'Pictures', html: `
+  // Only images that exist in the repo are shown. Add the files, rebuild, and the section appears.
+  const shots = (p.gallery || []).filter(g => {
+    if (/^https?:\/\//.test(g.src)) return true;
+    const found = existsSync(join(SITE_ROOT, g.src.replace(/^\//, '')));
+    if (!found) console.warn(`  ! ${p.slug}: image not found, skipped: ${g.src}`);
+    return found;
+  });
+  if (shots.length) S.push({ id: 'pictures', label: 'Pictures', html: `
     <h2>The project in pictures</h2>
     ${p.galleryIntro ? `<p class="pa-intro">${md(p.galleryIntro)}</p>` : ''}
-    <div class="pa-gallery pa-gallery--ui">${p.gallery.map(shotV2).join('')}</div>` });
+    <div class="pa-gallery pa-gallery--ui">${shots.map(shotV2).join('')}</div>` });
 
   // The problem and the solution
   if (p.problem && p.solution) S.push({ id: 'solution', label: 'Problem and solution', html: `

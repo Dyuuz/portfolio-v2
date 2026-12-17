@@ -82,6 +82,23 @@
       "text": "Places the order through the API, with a fresh unique request ID, and prints the reply."
     }
   ],
+  "gallery": [
+    {
+      "src": "/img/projects/sportmarket/login-session.jpg",
+      "alt": "Signing in to Sportmarket Pro and saving the session",
+      "caption": "Signing in and saving the session."
+    },
+    {
+      "src": "/img/projects/sportmarket/event-search.jpg",
+      "alt": "Finding the event through Sportmarket Pro search",
+      "caption": "Finding the event through the site's search."
+    },
+    {
+      "src": "/img/projects/sportmarket/order-reply.jpg",
+      "alt": "The order request and Sportmarket reply",
+      "caption": "The betslip and order sent through the API, with Sportmarket's reply."
+    }
+  ],
   "problem": "Placing a bet by hand on Sportmarket Pro means signing in, searching for the game and entering the order every time. Signing in afresh for every automated run is slow, and clicking through the site is the slowest part of the order.",
   "solution": "A script that signs in once and saves the session. From then on it goes straight to finding the event and sends the order through the API, which is the part that has to be fast.",
   "benefits": [

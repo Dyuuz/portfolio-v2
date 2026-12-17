@@ -90,6 +90,23 @@
       "text": "Logs every placed leg to Google Sheets and checks delayed bets once the placement delay has passed."
     }
   ],
+  "gallery": [
+    {
+      "src": "/img/projects/surebet-betpawa/live-run.jpg",
+      "alt": "The bot building a combo and placing it on BetPawa",
+      "caption": "The bot building a combo and placing it on BetPawa."
+    },
+    {
+      "src": "/img/projects/surebet-betpawa/bet-placed.jpg",
+      "alt": "A placed bet and the BetPawa reply",
+      "caption": "A placed bet and BetPawa's reply."
+    },
+    {
+      "src": "/img/projects/surebet-betpawa/bets-sheet.jpg",
+      "alt": "Google Sheet log of placed legs",
+      "caption": "Every placed leg logged to Google Sheets."
+    }
+  ],
   "problem": "Spotting opportunities is easy to describe and hard to keep up. Selections need combining, the price tolerance applied and the bet placed before the odds move, over and over, without a login lapsing.",
   "solution": "A bot that runs the loop for you. It builds the combo, sends it with a price cushion on every leg, remembers selections that are offline or invalid, and signs itself back in when the session expires.",
   "benefits": [

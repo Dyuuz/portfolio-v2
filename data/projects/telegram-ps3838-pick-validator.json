@@ -86,6 +86,23 @@
       "text": "Fetches PS3838's live line and passes only if it is available and the price is at least the price in the message."
     }
   ],
+  "gallery": [
+    {
+      "src": "/img/projects/ps3838/telegram-pick.jpg",
+      "alt": "A sports pick posted in a Telegram channel",
+      "caption": "A pick posted in the Telegram channel."
+    },
+    {
+      "src": "/img/projects/ps3838/parsed-match.jpg",
+      "alt": "The pick parsed and matched to a PS3838 fixture",
+      "caption": "The pick parsed and matched to a PS3838 fixture."
+    },
+    {
+      "src": "/img/projects/ps3838/line-check.jpg",
+      "alt": "The live PS3838 line checked against the pick price",
+      "caption": "The live PS3838 line checked against the price in the pick."
+    }
+  ],
   "problem": "Picks arrive as casual chat messages, each in a slightly different format. Turning one into the right bet on the right market by hand is slow, and the price has often moved by the time it is done.",
   "solution": "A pipeline that reads the message the moment it arrives, identifies the exact fixture and line on PS3838 and only proceeds when the live price still matches the pick. Anything unclear is logged and skipped, never guessed.",
   "benefits": [

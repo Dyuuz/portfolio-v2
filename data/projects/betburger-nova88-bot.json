@@ -90,6 +90,23 @@
       "text": "Places the bet through Nova88's betting API using the signed-in session, then logs the outcome to Google Sheets."
     }
   ],
+  "gallery": [
+    {
+      "src": "/img/projects/nova88/config-edito.png",
+      "alt": "Desktop editor for the bot's rules",
+      "caption": "The desktop editor where you set your rules."
+    },
+    {
+      "src": "/img/projects/nova88/live-ru.jpg",
+      "alt": "The bot polling BetBurger and placing bets on Nova88",
+      "caption": "The bot running: polling BetBurger, checking rules, quoting and placing on Nova88."
+    },
+    {
+      "src": "/img/projects/nova88/audit-shee.jpg",
+      "alt": "Google Sheet audit log of every bet attempt",
+      "caption": "Every attempt, placed or rejected, logged to Google Sheets."
+    }
+  ],
   "problem": "BetBurger value bets are short-lived, and placing them by hand on Nova88 is slow and easy to get wrong: the wrong market, the wrong line, or one bet too many on the same match.",
   "solution": "A bot that acts within seconds but inside rules you set. It quotes every bet live before placing it, enforces per-match limits and duplicate blocking, keeps the Nova88 session alive and records every outcome.",
   "benefits": [

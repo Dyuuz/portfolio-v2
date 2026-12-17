@@ -90,6 +90,23 @@
       "text": "Appends opportunities of at least 1.5% to Google Sheets, with both bookmaker links, and locks them for 24 hours."
     }
   ],
+  "gallery": [
+    {
+      "src": "/img/projects/odds-api/live-run.jpg",
+      "alt": "Live odds stream with candidate arbitrage flagged",
+      "caption": "Live odds streaming in and candidate arbitrage being flagged."
+    },
+    {
+      "src": "/img/projects/odds-api/verified-arb.jpg",
+      "alt": "An arbitrage candidate confirmed by the REST re-check",
+      "caption": "A candidate re-priced through the REST API and confirmed."
+    },
+    {
+      "src": "/img/projects/odds-api/arb-sheet.jpg",
+      "alt": "Google Sheet of confirmed arbitrage opportunities",
+      "caption": "Confirmed opportunities logged to Google Sheets with both bookmaker links."
+    }
+  ],
   "problem": "Arbitrage windows are brief, and a streamed price can be out of date by the time it is read. Nobody can scan three bookmakers by eye, and acting on an unverified gap means chasing something that has already gone.",
   "solution": "A detector that evaluates every update as it streams, flags cross-bookmaker gaps immediately and records an opportunity only after a fresh price check confirms the margin is still there.",
   "benefits": [
