@@ -1,0 +1,197 @@
+{
+  "slug": "betburger-nova88-bot",
+  "category": "data",
+  "order": 3,
+  "title": "BetBurger to Nova88 value-bet bot",
+  "tagline": "Turns BetBurger value bets into bets placed on Nova88 within seconds, inside rules you set from a desktop editor.",
+  "description": "A Python bot that polls BetBurger for live and prematch value bets, filters them against your rules and places the matching bets on Nova88 through a signed-in session, with duplicate and per-match limits, multi-account support and a Google Sheets log.",
+  "status": "Sports betting automation",
+  "intro": {
+    "type": "Automated value-bet betting bot with a desktop settings editor, built in Python",
+    "platforms": [
+      {
+        "name": "BetBurger",
+        "role": "The value-bet source. Its live and prematch feeds are polled every two seconds."
+      },
+      {
+        "name": "Nova88",
+        "role": "Where bets are quoted and placed, using a signed-in browser session."
+      },
+      {
+        "name": "Google Sheets",
+        "role": "Where every attempt is recorded."
+      }
+    ],
+    "text": [
+      "This bot connects **BetBurger** to **Nova88**. It polls BetBurger's live and prematch value-bet feeds, filters each bet against your sports, leagues, bet types, odds and timing rules, asks Nova88 for a live quote and places the bet.",
+      "Rules are set in a desktop editor before each run, and every attempt, whether placed, pending, rejected or failed, is added to a Google Sheet."
+    ]
+  },
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Automated betting bot with a desktop editor, built in Python"
+    },
+    {
+      "k": "Reads from",
+      "v": "BetBurger, live and prematch value bets"
+    },
+    {
+      "k": "Places on",
+      "v": "Nova88"
+    },
+    {
+      "k": "You control",
+      "v": "Sports, leagues, bet types, odds ranges, timing and per-match limits, from a desktop editor"
+    },
+    {
+      "k": "Accounts",
+      "v": "One account, or several with a browser profile and proxy each"
+    },
+    {
+      "k": "You see",
+      "v": "Every attempt logged to Google Sheets"
+    }
+  ],
+  "results": [
+    {
+      "value": "2s",
+      "label": "BetBurger is polled every two seconds, live and prematch"
+    },
+    {
+      "value": "15",
+      "label": "Bet types supported, from 1X2 and totals to handicaps and corners"
+    },
+    {
+      "value": "70",
+      "label": "Sports recognised from BetBurger's feed"
+    },
+    {
+      "value": "2",
+      "label": "Calls per bet: a live quote from Nova88, then the order"
+    }
+  ],
+  "summary": "It polls BetBurger for value bets, checks each against your rules, gets a live quote from Nova88, places the bet and writes down what happened.",
+  "flow": [
+    {
+      "name": "Poll",
+      "text": "Fetches BetBurger's live and prematch value bets every two seconds and keeps the ones for Nova88."
+    },
+    {
+      "name": "Filter",
+      "text": "Checks each bet against your sports, leagues (matched by name similarity), bet types, odds range and prematch time window."
+    },
+    {
+      "name": "Quote",
+      "text": "Holds a slot against your per-match limits and asks Nova88 for a live quote. The bet continues only if the quote comes back clean."
+    },
+    {
+      "name": "Place",
+      "text": "Places the bet through Nova88's betting API using the signed-in session, then logs the outcome to Google Sheets."
+    }
+  ],
+  "problem": "BetBurger value bets are short-lived, and placing them by hand on Nova88 is slow and easy to get wrong: the wrong market, the wrong line, or one bet too many on the same match.",
+  "solution": "A bot that acts within seconds but inside rules you set. It quotes every bet live before placing it, enforces per-match limits and duplicate blocking, keeps the Nova88 session alive and records every outcome.",
+  "benefits": [
+    {
+      "title": "Fast, hands-off placement",
+      "body": "BetBurger is polled every two seconds, and qualifying bets are quoted and placed without anyone watching the screen."
+    },
+    {
+      "title": "Your rules, in a desktop editor",
+      "body": "Sports, leagues (blacklist or whitelist), bet types, odds ranges, timing and limits are set in a form that checks your entries before the bot starts. No code."
+    },
+    {
+      "title": "Limits per match",
+      "body": "The total bets and the number of different bet types per match are capped. The same selection is never placed twice, and live and prematch are tracked separately."
+    },
+    {
+      "title": "A live quote before every bet",
+      "body": "Nova88 is asked for a quote first, and the order is sent only if the reply is clean."
+    },
+    {
+      "title": "Keeps its session alive",
+      "body": "The page is refreshed every 10 minutes, expired logins are recovered and backup domains are tried if the site goes down."
+    },
+    {
+      "title": "A full audit trail",
+      "body": "Every attempt is logged to Google Sheets with its status and Nova88's reply."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "The same bet shows up again and again",
+      "handled": "The same match, market, line and side is blocked from being placed twice, with live and prematch tracked separately."
+    },
+    {
+      "risk": "Too many bets on one match",
+      "handled": "Total bets and different bet types per match are capped by your limits. A slot is held while a bet is in flight and released if it fails."
+    },
+    {
+      "risk": "The login expires or the session goes stale",
+      "handled": "The session is refreshed every 10 minutes. On a rejected request the page is reloaded and retried, then signed in again, up to five times in a row."
+    },
+    {
+      "risk": "Nova88 goes down",
+      "handled": "The bot works through your backup domains in order. It does not fail over when the problem is your own network."
+    },
+    {
+      "risk": "Nova88 says the bet is still being processed",
+      "handled": "It is logged as pending and counted toward your limits, so the same bet is not repeated."
+    },
+    {
+      "risk": "The bot restarts mid-session",
+      "handled": "Bet counts are saved to disk with atomic writes, so your limits still hold after a restart."
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Quote first, then place",
+      "why": "Every bet is quoted by Nova88 before the order is sent, so a line that has moved is caught before any money does."
+    },
+    {
+      "decision": "Use the browser only for the session",
+      "why": "Playwright signs in and captures the session headers. Bets then go out as direct requests, which is faster and sturdier than clicking."
+    },
+    {
+      "decision": "Reserve a slot before betting",
+      "why": "A slot is held in memory while a bet is in flight and saved to disk only once Nova88 accepts it, so a crash cannot leave phantom limits behind."
+    },
+    {
+      "decision": "Validate settings before the bot starts",
+      "why": "The desktop editor checks odds ranges, proxy details and limits before Run Bot, so a typo never reaches a live run."
+    }
+  ],
+  "techStack": [
+    {
+      "name": "Python and asyncio",
+      "role": "The core language, running polling and betting without blocking."
+    },
+    {
+      "name": "aiohttp",
+      "role": "Polls the BetBurger feeds."
+    },
+    {
+      "name": "httpx",
+      "role": "Sends the quote and order requests to Nova88."
+    },
+    {
+      "name": "Playwright",
+      "role": "Signs in, keeps persistent browser profiles and captures session headers."
+    },
+    {
+      "name": "PySide6",
+      "role": "The desktop editor where you set your rules."
+    },
+    {
+      "name": "RapidFuzz",
+      "role": "Matches league names against your list."
+    },
+    {
+      "name": "gspread",
+      "role": "Writes the audit trail to Google Sheets."
+    }
+  ],
+  "ctaHeading": "Want a bot like this for your own sportsbook?",
+  "ctaText": "I build automation that acts quickly, stays inside your rules and recovers when sessions expire."
+}
