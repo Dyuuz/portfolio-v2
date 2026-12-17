@@ -625,3 +625,15 @@ strong { font-weight: 600; }
   .milestones strong { grid-row: 1 / span 2; align-self: center; min-width: 3.2ch; font-size: 1.5rem; }
   .milestones small { grid-column: 2; }
 }
+
+/* Projects: first 3 cards, "View all" reveals the rest */
+.card.is-collapsed { display: none !important; }
+.projects-more { display: flex; justify-content: center; margin-top: 1.8rem; }
+.projects-more__btn .ico { transition: transform .25s var(--ease); }
+.projects-more__btn:hover .ico { transform: translateY(2px); }
+.projects-more.is-open .projects-more__btn .ico { transform: rotate(180deg); }
+.projects-more.is-open .projects-more__btn:hover .ico { transform: rotate(180deg) translateY(2px); }
+@media (prefers-reduced-motion: no-preference) {
+  .card--enter { animation: cardEnter .5s var(--ease) both; }
+  @keyframes cardEnter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}

@@ -127,6 +127,47 @@
     });
   });
 
+  /*  Project sections: show the first 3 cards, reveal the rest on request
+      (a section with 3 or fewer projects gets no button; without JS everything stays visible)  */
+  var PROJECT_LIMIT = 3;
+  $$('[data-tabs="projects"] .tabs__panel').forEach(function (panel) {
+    var cards = $$('.card', panel);
+    if (cards.length <= PROJECT_LIMIT) return;
+    var extra = cards.slice(PROJECT_LIMIT);
+    var wrap = el('div', 'projects-more');
+    var btn = el('button', 'btn btn--ghost projects-more__btn');
+    var label = el('span');
+    btn.type = 'button';
+    btn.setAttribute('data-track', 'projects_view_all');
+    btn.setAttribute('data-track-label', panel.id.replace('panel-', ''));
+    btn.appendChild(label);
+    btn.appendChild(svg('i-down'));
+    wrap.appendChild(btn);
+    panel.appendChild(wrap);
+
+    function render(open, byUser) {
+      extra.forEach(function (c) {
+        c.classList.toggle('is-collapsed', !open);
+        if (open && byUser && !reduceMotion) {
+          c.classList.add('card--enter');
+          c.addEventListener('animationend', function done() { c.classList.remove('card--enter'); c.removeEventListener('animationend', done); });
+        }
+      });
+      btn.setAttribute('aria-expanded', String(open));
+      wrap.classList.toggle('is-open', open);
+      label.textContent = open ? 'Show fewer projects' : 'View all ' + cards.length + ' projects';
+    }
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      render(open, true);
+      if (!open) { // keep the section in view after it shrinks
+        var top = panel.getBoundingClientRect().top;
+        if (top < 0) panel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+    render(false, false);
+  });
+
   /*  Social posts renderer  */
   var data = window.SOCIAL_CONTENT || {};
 var icons = { linkedin: 'i-linkedin', x: 'i-x', medium: 'i-medium', instagram: 'i-instagram' };
