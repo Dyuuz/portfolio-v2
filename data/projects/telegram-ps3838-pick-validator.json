@@ -1,0 +1,185 @@
+{
+  "slug": "telegram-ps3838-pick-validator",
+  "category": "data",
+  "order": 8,
+  "title": "Telegram to PS3838 pick validator",
+  "tagline": "Reads sports picks posted in a Telegram channel, finds the same game on PS3838 and checks the live price before any stake.",
+  "description": "A Python pipeline that listens to a Telegram channel for sports picks, parses each message, matches it to the right fixture on PS3838 and checks PS3838's live line, proceeding only when the price is at least as good as the pick.",
+  "status": "Sports betting automation",
+  "intro": {
+    "type": "Message-to-market matching pipeline, built in Python",
+    "platforms": [
+      {
+        "name": "Telegram",
+        "role": "The channel that posts the picks, monitored through a user account."
+      },
+      {
+        "name": "PS3838",
+        "role": "Supplies the fixtures and the live line, through its API."
+      }
+    ],
+    "text": [
+      "This project watches a **Telegram** channel for sports picks, turns each free-text message into structured data and finds the same game on **PS3838**. It then fetches PS3838's live line and confirms the price is at least as good as the one in the pick.",
+      "In this version it stops at that decision. The PS3838 bet request is already written but not switched on, so nothing is staked until it is enabled. Every parse, match and price decision is logged."
+    ]
+  },
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Message-to-market pipeline, built in Python"
+    },
+    {
+      "k": "Reads from",
+      "v": "A Telegram channel"
+    },
+    {
+      "k": "Checks on",
+      "v": "PS3838 fixtures and live lines"
+    },
+    {
+      "k": "Covers",
+      "v": "Soccer, basketball, baseball, tennis and MMA"
+    },
+    {
+      "k": "Bet types",
+      "v": "Spread, moneyline, totals and team totals"
+    },
+    {
+      "k": "You see",
+      "v": "Each parse, match and price decision in the logs"
+    }
+  ],
+  "results": [
+    {
+      "value": "±10 min",
+      "label": "Start-time tolerance when matching a pick to a fixture"
+    },
+    {
+      "value": "4",
+      "label": "Bet types understood: spread, moneyline, total and team total"
+    },
+    {
+      "value": "5",
+      "label": "Sports supported"
+    },
+    {
+      "value": "10s",
+      "label": "Timeout on every PS3838 request"
+    }
+  ],
+  "summary": "It reads a pick as soon as it is posted on Telegram, finds the same game on PS3838 and checks the live price, then logs the decision.",
+  "flow": [
+    {
+      "name": "Listen",
+      "text": "Receives each new message posted in the Telegram channel."
+    },
+    {
+      "name": "Parse",
+      "text": "Reads the sport, league, teams, kick-off time, market, handicap, side and price from the free text."
+    },
+    {
+      "name": "Match",
+      "text": "Finds the league by name, the teams by exact name and the fixture within ten minutes of the kick-off, then picks the active one."
+    },
+    {
+      "name": "Check",
+      "text": "Fetches PS3838's live line and passes only if it is available and the price is at least the price in the message."
+    }
+  ],
+  "problem": "Picks arrive as casual chat messages, each in a slightly different format. Turning one into the right bet on the right market by hand is slow, and the price has often moved by the time it is done.",
+  "solution": "A pipeline that reads the message the moment it arrives, identifies the exact fixture and line on PS3838 and only proceeds when the live price still matches the pick. Anything unclear is logged and skipped, never guessed.",
+  "benefits": [
+    {
+      "title": "Reacts as picks are posted",
+      "body": "Each message is processed the moment it arrives in the channel."
+    },
+    {
+      "title": "Understands free-text picks",
+      "body": "It extracts the market, handicap, side and price even from loosely formatted messages, and handles both 12-hour and 24-hour times."
+    },
+    {
+      "title": "Will not take a worse price",
+      "body": "The live PS3838 price must be at least the price in the pick, or the pick is logged and dropped."
+    },
+    {
+      "title": "Never guesses",
+      "body": "If the message cannot be parsed or the fixture cannot be found, nothing proceeds and the reason is logged."
+    },
+    {
+      "title": "A clear trail",
+      "body": "The raw message, the parsed pick, the matched fixture and the line response are all logged."
+    },
+    {
+      "title": "Built to go further",
+      "body": "The PS3838 bet request is already written, so enabling placement means adding stake rules, not new plumbing."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "The message cannot be parsed",
+      "handled": "It is logged as a warning with the reason, and nothing is sent."
+    },
+    {
+      "risk": "The time has no AM/PM, or is in 24-hour form",
+      "handled": "It is inferred from the hour, and a 24-hour time with a marker is converted correctly."
+    },
+    {
+      "risk": "No fixture matches the league and teams",
+      "handled": "The attempt ends with a logged reason. No fixture is ever assumed."
+    },
+    {
+      "risk": "The match has already started or is not open",
+      "handled": "Only active fixtures are considered, and the one with the latest version is chosen."
+    },
+    {
+      "risk": "The line is unavailable or the price is worse",
+      "handled": "It is logged and the flow stops before anything could be staked."
+    },
+    {
+      "risk": "A PS3838 request fails",
+      "handled": "Each request has a ten-second timeout, and the failure is logged and the pick dropped."
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Exact team names, fuzzy league names",
+      "why": "Leagues are written many ways, but backing the wrong team is costly, so teams must match exactly."
+    },
+    {
+      "decision": "The price must be at least the pick's price",
+      "why": "It keeps the bot from taking a line that has moved against the pick."
+    },
+    {
+      "decision": "Keep placement switched off",
+      "why": "The bet request is built, but staking waits until stake rules are decided, so validation can run safely first."
+    },
+    {
+      "decision": "Read Telegram as a user account",
+      "why": "It can follow a channel the account has joined without needing bot permissions, and it only reads."
+    }
+  ],
+  "techStack": [
+    {
+      "name": "Python and asyncio",
+      "role": "The core language, with an asynchronous Telegram listener."
+    },
+    {
+      "name": "Telethon",
+      "role": "Listens to the Telegram channel."
+    },
+    {
+      "name": "requests",
+      "role": "Calls the PS3838 fixtures and line endpoints."
+    },
+    {
+      "name": "thefuzz",
+      "role": "Matches league names with a similarity score."
+    },
+    {
+      "name": "python-dotenv",
+      "role": "Loads credentials from the environment."
+    }
+  ],
+  "ctaHeading": "Need to act on messages from a chat channel?",
+  "ctaText": "I build pipelines that read a message, work out exactly what it means and check it against a live market before anything happens."
+}
