@@ -1,0 +1,177 @@
+{
+  "slug": "sportmarket-order-automation",
+  "category": "data",
+  "order": 9,
+  "title": "Sportmarket Pro session and order automation",
+  "tagline": "Signs in to Sportmarket Pro once, remembers the session and places orders through its API instead of clicking through the site.",
+  "description": "A Python and Playwright script that signs in to Sportmarket Pro, reuses the saved session for 24 hours, finds a football event through the site's search and places an order through Sportmarket's API.",
+  "status": "Sports betting automation",
+  "intro": {
+    "type": "Session-persistent order automation, built in Python",
+    "platforms": [
+      {
+        "name": "Sportmarket Pro",
+        "role": "Signed in and searched through its website. Betslips and orders go through its API."
+      }
+    ],
+    "text": [
+      "This script automates **Sportmarket Pro**. It signs in through a real browser, saves the session so later runs skip the login, finds the football event in the site's search and then creates a betslip and places an order directly through Sportmarket's API.",
+      "It is a focused proof of concept: the event, price and stake are set in the script. It demonstrates the session and order handling that a full pipeline would build on."
+    ]
+  },
+  "facts": [
+    {
+      "k": "Type",
+      "v": "Order automation script, built in Python"
+    },
+    {
+      "k": "Works with",
+      "v": "Sportmarket Pro"
+    },
+    {
+      "k": "Session",
+      "v": "Saved for 24 hours: cookies, local storage and session storage"
+    },
+    {
+      "k": "Order",
+      "v": "A betslip, then an order, each with its own API call"
+    },
+    {
+      "k": "Settings",
+      "v": "Credentials in an environment file. Event, price and stake are set in the script"
+    },
+    {
+      "k": "You see",
+      "v": "Progress and Sportmarket's replies in the console"
+    }
+  ],
+  "results": [
+    {
+      "value": "24h",
+      "label": "How long a saved session is reused before signing in again"
+    },
+    {
+      "value": "2",
+      "label": "API calls to place an order: betslip, then order"
+    },
+    {
+      "value": "72h",
+      "label": "Default life of an open order"
+    },
+    {
+      "value": "Auto",
+      "label": "Event ID read from the site's own search results"
+    }
+  ],
+  "summary": "It signs in to Sportmarket Pro once, finds the event in the site's search and places the order through the API, reusing the saved session on later runs.",
+  "flow": [
+    {
+      "name": "Sign in",
+      "text": "Restores the saved session if it is under 24 hours old, otherwise signs in through the website and saves a new one."
+    },
+    {
+      "name": "Find",
+      "text": "Searches for the match on the football page and reads the event ID from the result's link."
+    },
+    {
+      "name": "Betslip",
+      "text": "Creates a betslip for that event through the Sportmarket API."
+    },
+    {
+      "name": "Order",
+      "text": "Places the order through the API, with a fresh unique request ID, and prints the reply."
+    }
+  ],
+  "problem": "Placing a bet by hand on Sportmarket Pro means signing in, searching for the game and entering the order every time. Signing in afresh for every automated run is slow, and clicking through the site is the slowest part of the order.",
+  "solution": "A script that signs in once and saves the session. From then on it goes straight to finding the event and sends the order through the API, which is the part that has to be fast.",
+  "benefits": [
+    {
+      "title": "Sign in once a day",
+      "body": "The full browser state, cookies plus local and session storage, is saved and restored for up to 24 hours."
+    },
+    {
+      "title": "Orders through the API",
+      "body": "The betslip and the order are sent as direct requests, using the session cookie from the browser."
+    },
+    {
+      "title": "No manual event lookup",
+      "body": "The event ID is read from the site's own search results, so it does not have to be looked up by hand."
+    },
+    {
+      "title": "A unique ID on every order",
+      "body": "Each order carries a freshly generated request ID."
+    },
+    {
+      "title": "Two ways to run",
+      "body": "Run the full flow, or run a test mode that checks the saved session."
+    },
+    {
+      "title": "Credentials kept out of the code",
+      "body": "The username and password are read from an environment file."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "The saved session is too old",
+      "handled": "Sessions of 24 hours or more are discarded and a fresh sign-in is done."
+    },
+    {
+      "risk": "The session file cannot be read",
+      "handled": "It is ignored and the script signs in again."
+    },
+    {
+      "risk": "Credentials are missing",
+      "handled": "The script stops with a clear message before doing anything."
+    },
+    {
+      "risk": "The sign-in form changes",
+      "handled": "The form fields are found automatically, and a clear error is raised if they cannot be."
+    },
+    {
+      "risk": "No matching event is found",
+      "handled": "A clear error is raised. The script never guesses an event."
+    },
+    {
+      "risk": "The API rejects the order",
+      "handled": "The raw reply is printed and the HTTP error is raised, so the reason is visible."
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Browser for discovery, API for the order",
+      "why": "The event ID only exists on the rendered page, but the order is far faster and sturdier as a direct request."
+    },
+    {
+      "decision": "Save the whole browser state",
+      "why": "Cookies alone are not always enough, so local and session storage are saved and restored too."
+    },
+    {
+      "decision": "Copy the session cookie into the API calls",
+      "why": "The API requests ride on the same signed-in session as the browser, with no separate login."
+    },
+    {
+      "decision": "Generate a unique ID per order",
+      "why": "Every order request is distinct, which makes each one traceable."
+    }
+  ],
+  "techStack": [
+    {
+      "name": "Python",
+      "role": "The core language."
+    },
+    {
+      "name": "Playwright",
+      "role": "Signs in, restores the session and searches for the event."
+    },
+    {
+      "name": "requests",
+      "role": "Sends the betslip and order requests to the Sportmarket API."
+    },
+    {
+      "name": "python-dotenv",
+      "role": "Loads the credentials from the environment."
+    }
+  ],
+  "ctaHeading": "Need to automate a platform that has no public API?",
+  "ctaText": "I build automation that signs in once, remembers the session and then talks to the platform directly where it counts."
+}
