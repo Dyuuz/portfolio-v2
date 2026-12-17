@@ -123,7 +123,7 @@
   <div class="container pa-layout">
     <aside class="pa-rail" aria-label="On this page">
       <p class="pa-rail__title">On this page</p>
-      <ul class="pa-toc"><li><a href="#overview">Overview</a></li><li><a href="#what">What it does</a></li><li><a href="#solution">Problem and solution</a></li><li><a href="#benefits">Benefits</a></li><li><a href="#risks">What can go wrong</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#stack">Tech stack</a></li></ul>
+      <ul class="pa-toc"><li><a href="#overview">Overview</a></li><li><a href="#what">What it does</a></li><li><a href="#pictures">Pictures</a></li><li><a href="#solution">Problem and solution</a></li><li><a href="#benefits">Benefits</a></li><li><a href="#risks">What can go wrong</a></li><li><a href="#decisions">Design decisions</a></li><li><a href="#stack">Tech stack</a></li></ul>
       <a class="pa-rail__back" href="/?cat=data#projects"><svg class="ico " aria-hidden="true"><use href="#i-back"/></svg> All data engineering</a>
     </aside>
     <div class="pa-body">
@@ -156,6 +156,58 @@
       <h3>Record</h3>
       <p>Logs every placed leg to Google Sheets and checks delayed bets once the placement delay has passed.</p>
     </li></ol></section>
+<section class="pa-sec" id="pictures" aria-label="Pictures">
+    <h2>The project in pictures</h2>
+
+    <div class="pa-gallery pa-gallery--ui">
+
+        <figure class="pa-shot">
+            <a class="pa-shot__frame"
+               href="/img/projects/betburger/audit-sheet.jpg"
+               target="_blank"
+               rel="noopener"
+               aria-label="Open full size: Google Sheet audit log of every bet attempt">
+                <img src="/img/projects/betburger/audit-sheet.jpg"
+                     alt="Google Sheet audit log of every bet attempt"
+                     loading="lazy"
+                     decoding="async"
+                     onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+            </a>
+            <figcaption>Every attempt, placed or rejected, logged to Google Sheets.</figcaption>
+        </figure>
+
+        <figure class="pa-shot">
+            <a class="pa-shot__frame"
+               href="/img/projects/betburger/config-editor.png"
+               target="_blank"
+               rel="noopener"
+               aria-label="Open full size: Desktop editor for the bot's rules">
+                <img src="/img/projects/betburger/config-editor.png"
+                     alt="Desktop editor for the bot's rules"
+                     loading="lazy"
+                     decoding="async"
+                     onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+            </a>
+            <figcaption>The desktop editor where you set your rules.</figcaption>
+        </figure>
+
+        <figure class="pa-shot">
+            <a class="pa-shot__frame"
+               href="/img/projects/betburger/live-run.jpg"
+               target="_blank"
+               rel="noopener"
+               aria-label="Open full size: The bot running: scanning BetBurger, checking rules and placing bets on Sbobet">
+                <img src="/img/projects/betburger/live-run.jpg"
+                     alt="The bot running: scanning BetBurger, checking rules and placing bets on Sbobet"
+                     loading="lazy"
+                     decoding="async"
+                     onerror="this.closest('figure').classList.add('is-missing');this.remove()">
+            </a>
+            <figcaption>The bot running: scanning BetBurger, checking and placing on Sbobet.</figcaption>
+        </figure>
+
+    </div>
+</section>
 <section class="pa-sec" id="solution" aria-label="Problem and solution">
     <h2>The problem, and the solution</h2>
     <div class="dx-ps">
