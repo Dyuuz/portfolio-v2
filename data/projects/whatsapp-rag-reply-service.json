@@ -1,0 +1,137 @@
+{
+  "slug": "whatsapp-rag-reply-service",
+  "category": "backend",
+  "order": 2,
+  "title": "WhatsApp RAG Reply Service",
+  "tagline": "A two-service backend that answers WhatsApp messages in your own voice, grounded in each contact's full conversation history with retrieval-augmented generation.",
+  "description": "WhatsApp RAG Reply Service: a Node.js WhatsApp bridge and a FastAPI service that retrieves relevant past messages with local embeddings and asks Claude or Gemini for a reply.",
+  "plain": "a personal assistant that replies to WhatsApp chats the way you would, and remembers what was said weeks or months ago.",
+  "role": "Backend engineer",
+  "status": "Personal project, working prototype",
+  "facts": [
+    { "k": "Services", "v": "WhatsApp bridge (Node.js) and reply service (FastAPI)" },
+    { "k": "Model providers", "v": "Claude or Gemini, chosen with one setting" },
+    { "k": "Storage", "v": "SQLite, with embeddings stored per message" }
+  ],
+  "stack": [
+    "FastAPI",
+    "Node.js",
+    "Baileys",
+    "RAG",
+    "Sentence Transformers",
+    "SQLite",
+    "Docker"
+  ],
+  "links": {},
+  "overview": {
+    "paragraphs": [
+      "This project splits a WhatsApp auto-reply assistant into two small services. A Node.js bridge holds the WhatsApp session and forwards each incoming message over HTTP. A FastAPI service decides whether and how to answer, then sends the reply text back for the bridge to deliver.",
+      "Replies are grounded in two layers of context. A recency window sends the last few messages as real conversation turns for flow. Semantic retrieval then searches that contact's entire history with locally computed embeddings and injects the most relevant older messages into the prompt, so the bot can recall something said months ago that would never fit in a short window.",
+      "The service is deliberately cautious. It only replies to contacts whose history has been seeded, skips groups, and holds back instead of guessing when nothing in the history is close enough to the incoming message."
+    ],
+    "useCases": [
+      "Replying in your own tone to people you chat with regularly",
+      "Recalling earlier facts, plans and inside jokes from a long chat history",
+      "Switching between Claude and Gemini without code changes",
+      "Seeding and cleaning chat history from WhatsApp exports with command-line tools"
+    ],
+    "status": "Both services, the seeding and maintenance scripts, and a Docker Compose setup are working. It is a personal-use prototype: the bridge uses Baileys, an unofficial WhatsApp Web client, so it is not a business messaging product.",
+    "positioning": "A compact example of a retrieval-augmented backend built from independent services: transport and AI logic are separate, the model provider is swappable, and the bot knows when not to answer."
+  },
+  "featuresTitle": "What it does",
+  "features": [
+    {
+      "title": "Per-contact semantic memory",
+      "body": "Every message is embedded locally with a 384-dimension sentence-transformers model and stored in SQLite beside its text. At reply time the top matches from that contact's whole history are retrieved by cosine similarity.",
+      "plain": "It can remember what was said long ago, not just the last few messages."
+    },
+    {
+      "title": "Recency window plus retrieval",
+      "body": "The last few messages go to the model as real turns, while retrieved older messages are added to the system prompt as reference material and de-duplicated against the window.",
+      "plain": "Good flow in the moment, with long-term memory behind it."
+    },
+    {
+      "title": "Confidence gate",
+      "body": "If a contact has history but nothing retrieved is similar enough to the incoming message, the service returns no reply instead of guessing.",
+      "plain": "On unfamiliar topics it stays quiet and leaves the message to you."
+    },
+    {
+      "title": "Generic style fallback",
+      "body": "A shared pool of your own messages, built from every seeded chat, supplies tone examples when nothing relevant is retrieved. They are labelled in the prompt as style reference only, not facts about the contact.",
+      "plain": "A sensible voice even for topics a contact has never discussed with you."
+    },
+    {
+      "title": "Swappable model provider",
+      "body": "One setting selects Claude or Gemini. Only the chosen provider's key is required, and startup fails with a clear message if it is missing.",
+      "plain": "Change the AI model without touching code."
+    },
+    {
+      "title": "Opt-in per contact",
+      "body": "A contact with no stored history gets no auto-reply. Contacts are enabled by seeding their history from a WhatsApp export, and groups are ignored.",
+      "plain": "Nobody is auto-answered unless you chose them."
+    },
+    {
+      "title": "Natural pacing",
+      "body": "The bridge shows a typing indicator, waits a configurable random delay, quotes the original message, and can reply to stickers with one from a saved pool.",
+      "plain": "Replies arrive at a human pace."
+    },
+    {
+      "title": "Seeding and maintenance tools",
+      "body": "Command-line scripts parse WhatsApp exports with dry-run support, batch-seed many contacts, backfill missing embeddings, build the style pool and clean unwanted messages.",
+      "plain": "The data pipeline around the model is as scripted as the model call."
+    }
+  ],
+  "qualitiesTitle": "What it was built to get right",
+  "qualities": [
+    {
+      "title": "Separation of concerns",
+      "body": "The bridge only moves messages. All retrieval and model logic lives behind one `POST /reply` endpoint, so either side can be replaced or tested alone.",
+      "plain": "The WhatsApp plumbing and the AI logic never get tangled."
+    },
+    {
+      "title": "Reliability",
+      "body": "The bridge queues sends while disconnected, reconnects automatically and falls back to a static reply if the service is down or slow. The service returns clear errors when the model fails or answers empty.",
+      "plain": "A hiccup in one part does not take the whole thing down."
+    },
+    {
+      "title": "Safe defaults",
+      "body": "Both services authenticate with a shared API key. The reply service refuses to start without one unless auth is explicitly disabled for local use, and secrets, session files, chat exports and the database are excluded from version control.",
+      "plain": "Private data and credentials stay out of the code."
+    },
+    {
+      "title": "Cost and privacy awareness",
+      "body": "Embeddings run locally, so retrieval needs no extra API key or per-message cost, and history stays in a local SQLite file. Only the assembled prompt goes to the chosen model provider.",
+      "plain": "Your chat archive is not uploaded anywhere to be searched."
+    }
+  ],
+  "architecture": {
+    "intro": "Two containers behind one Docker Compose file.",
+    "layers": [
+      {
+        "name": "WhatsApp bridge",
+        "detail": "Node.js with Baileys keeps the linked-device session, filters to individual chats, forwards text to the reply service with an API key and sends the answer back after a short typing delay.",
+        "tags": ["Node.js", "Baileys", "Express"]
+      },
+      {
+        "name": "Reply service",
+        "detail": "A FastAPI endpoint stores the incoming message, builds the recency window, runs semantic retrieval, applies the confidence gate and style fallback, then calls the configured model and stores the reply.",
+        "tags": ["FastAPI", "Pydantic", "Claude", "Gemini"]
+      },
+      {
+        "name": "Memory",
+        "detail": "SQLite holds every message with its embedding as a BLOB. Retrieval scores one contact's vectors by cosine similarity, which suits chat-sized histories.",
+        "tags": ["SQLite", "sentence-transformers", "NumPy"]
+      },
+      {
+        "name": "Data tooling",
+        "detail": "Scripts for dry-run seeding from exports, batch seeding, embedding backfill, style-pool building and history cleaning.",
+        "tags": ["Python", "CLI"]
+      }
+    ]
+  },
+  "results": [
+    { "value": "2", "label": "Independent services, joined by a single HTTP endpoint" },
+    { "value": "2", "label": "Model providers behind one setting" },
+    { "value": "384", "label": "Dimensions in the local embeddings, with no per-call embedding cost" }
+  ]
+}
