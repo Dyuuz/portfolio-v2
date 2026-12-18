@@ -104,6 +104,14 @@
       "plain": "Your chat archive is not uploaded anywhere to be searched."
     }
   ],
+  "galleryIntro": "This project is a backend, so its interface is its interactive API documentation.",
+  "gallery": [
+    {
+      "src": "/img/projects/whatsapp-rag-reply-service/api-docs.png",
+      "alt": "WhatsApp RAG Reply Service API documentation",
+      "caption": "API docs: the reply, history, retrieval and health endpoints."
+    }
+  ],
   "architecture": {
     "intro": "Two containers behind one Docker Compose file.",
     "layers": [

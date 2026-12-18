@@ -95,11 +95,39 @@
           <h1 class="pa-title">WhatsApp RAG Reply Service</h1>
           <p class="pa-lede">A two-service backend that answers WhatsApp messages in your own voice, grounded in each contact's full conversation history with retrieval-augmented generation.</p>
           <p class="pa-plain"><strong>In short:</strong> a personal assistant that replies to WhatsApp chats the way you would, and remembers what was said weeks or months ago.</p>
-          <div class="pa-actions"></div>
+          <div class="pa-actions">
+            <a class="btn btn--ghost"
+              href="https://github.com/Dyuuz/whatsapp-rag-reply-service.git"
+              target="_blank"
+              rel="noopener"
+              data-track="project_link"
+              data-track-label="whatsapp-rag:github">
+              View source <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>
+            </a>
+          </div>
         </div>
+
         <dl class="pa-facts">
-          <div><dt>Type</dt><dd>Backend Service</dd></div><div><dt>My role</dt><dd>Backend engineer</dd></div><div><dt>Status</dt><dd>Personal project, working prototype</dd></div><div><dt>Services</dt><dd>WhatsApp bridge (Node.js) and reply service (FastAPI)</dd></div><div><dt>Model providers</dt><dd>Claude or Gemini, chosen with one setting</dd></div><div><dt>Storage</dt><dd>SQLite, with embeddings stored per message</dd></div>
-          <div class="pa-facts__stack"><dt>Built with</dt><dd><ul class="chips chips--accent"><li>FastAPI</li><li>Node.js</li><li>Baileys</li><li>RAG</li><li>Sentence Transformers</li><li>SQLite</li><li>Docker</li></ul></dd></div>
+          <div><dt>Type</dt><dd>Backend Service</dd></div>
+          <div><dt>My role</dt><dd>Backend engineer</dd></div>
+          <div><dt>Status</dt><dd>Personal project, working prototype</dd></div>
+          <div><dt>Services</dt><dd>WhatsApp bridge (Node.js) and reply service (FastAPI)</dd></div>
+          <div><dt>Model providers</dt><dd>Claude or Gemini, chosen with one setting</dd></div>
+          <div><dt>Storage</dt><dd>SQLite, with embeddings stored per message</dd></div>
+          <div class="pa-facts__stack">
+            <dt>Built with</dt>
+            <dd>
+              <ul class="chips chips--accent">
+                <li>FastAPI</li>
+                <li>Node.js</li>
+                <li>Baileys</li>
+                <li>RAG</li>
+                <li>Sentence Transformers</li>
+                <li>SQLite</li>
+                <li>Docker</li>
+              </ul>
+            </dd>
+          </div>
         </dl>
       </div>
       
@@ -109,7 +137,7 @@
   <div class="container pa-layout">
     <aside class="pa-rail" aria-label="On this page">
       <p class="pa-rail__title">On this page</p>
-      <ul class="pa-toc"><li><a href="#overview">Overview</a></li><li><a href="#features">What it does</a></li><li><a href="#engineering">Engineering focus</a></li><li><a href="#architecture">How it is built</a></li><li><a href="#results">Results</a></li></ul>
+      <ul class="pa-toc"><li><a href="#overview">Overview</a></li><li><a href="#features">What it does</a></li><li><a href="#engineering">Engineering focus</a></li><li><a href="#interface">User Interface</a></li><li><a href="#architecture">How it is built</a></li><li><a href="#results">Results</a></li></ul>
       <a class="pa-rail__back" href="/?cat=backend#projects"><svg class="ico " aria-hidden="true"><use href="#i-back"/></svg> All backend services</a>
     </aside>
     <div class="pa-body">
@@ -183,6 +211,11 @@
           <p class="pa-feature__plain"><strong>In short:</strong> Your chat archive is not uploaded anywhere to be searched.</p>
         </li>
       </ul></section>
+<section class="pa-sec" id="interface" aria-label="User Interface"><h2>User Interface</h2>
+      <p class="pa-intro">This project is a backend, so its interface is its interactive API documentation.</p>
+      <div class="pa-gallery pa-gallery--ui">
+        <figure class="pa-shot"><a class="pa-shot__frame" href="/img/projects/whatsapp-rag-reply-service/api-docs.png" target="_blank" rel="noopener" aria-label="Open full size: WhatsApp RAG Reply Service API documentation"><img class="" src="/img/projects/whatsapp-rag-reply-service/api-docs.png" alt="WhatsApp RAG Reply Service API documentation" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()"></a><figcaption>API docs: the reply, history, retrieval and health endpoints.</figcaption></figure>
+      </div></section>
 <section class="pa-sec" id="architecture" aria-label="How it is built"><h2>How it is built</h2>
       <p class="pa-intro">Two containers behind one Docker Compose file.</p>
       <ol class="pa-layers">
