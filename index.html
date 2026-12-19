@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="home">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -17,8 +17,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="CSS/styles.css">
+  <link rel="stylesheet" href="CSS/home.css">
   <link rel="icon" type="image/png" sizes="32x32" href="/avatar.jpeg">
 
   <title>Olamilekan Oyesunle | Backend & Data Engineer</title>
@@ -92,8 +93,8 @@
 
     <nav class="nav__menu" id="nav-menu" aria-label="Primary">
       <ul class="nav__links">
+        <li><a href="#experience">Story</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#social">Social</a></li>
         <li><a href="#services">Services</a></li>
@@ -120,202 +121,320 @@
 <main id="main">
 
 <!--  HERO  -->
-<section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="hero__bg" aria-hidden="true"></div>
-  <div class="container hero__inner">
-    <div class="hero__copy">
-      <p class="status"><span class="status__dot" aria-hidden="true"></span> Available for work</p>
-      <p class="hero__role" aria-live="off"><span id="typed-text"></span><span class="caret" aria-hidden="true"></span></p>
-      <h1 class="hero__title" id="hero-title">
-        <!-- <span class="hero__name">Olamilekan Oyesunle</span> -->
+<section class="hero hx" id="top" aria-labelledby="hero-title">
+  <div class="hx__bg" aria-hidden="true"></div>
+  <div class="container hx__inner">
+    <div class="hx__copy">
+      <div class="hx__meta">
+        <p class="status"><span class="status__dot" aria-hidden="true"></span> Available for work</p>
+        <p class="hx__loc">Africa-based · Global impact</p>
+      </div>
+      <p class="hx__name">Olamilekan Oyesunle</p>
+      <p class="hero__role" aria-live="off"><span class="hx__prompt" aria-hidden="true">$</span> <span id="typed-text"></span><span class="caret" aria-hidden="true"></span></p>
+      <h1 class="hx__title" id="hero-title">
         Backend-focused software engineer, <em>full-stack</em> when the product needs it.
       </h1>
-      <p class="hero__desc">
+      <p class="hx__desc">
         Building <strong>scalable backend systems</strong>, real-time data pipelines,
-        and <strong>production-grade APIs</strong> engineered for reliability at scale.<br>
-        Africa-based · Global impact
+        and <strong>production-grade APIs</strong> engineered for reliability at scale.
       </p>
       <div class="hero__actions">
         <a href="#projects" class="btn btn--primary">View Projects <svg class="ico"><use href="#i-arrow"/></svg></a>
         <a href="#contact" class="btn btn--ghost">Get In Touch</a>
       </div>
+      <p class="hx__now"><span>Now</span> Full-Stack, Backend &amp; AI Engineer on freelance contracts, building whole products for founders, from the database to the dashboard.</p>
     </div>
 
-    <aside class="hero__card" aria-label="Focus areas">
-      <div class="hero__portrait">
-        <img src="/avatar.jpeg" alt="Portrait of Olamilekan Oyesunle" width="96" height="96" decoding="async">
-        <div>
-          <p class="hero__card-name">Olamilekan Oyesunle</p>
-          <p class="hero__card-sub">Software Engineer</p>
-        </div>
+    <aside class="console" aria-label="Focus areas">
+      <div class="console__bar" aria-hidden="true">
+        <span class="console__dots"><i></i><i></i><i></i></span>
+        <span class="console__req"><b>GET</b> /v1/engineers/lekan</span>
+        <span class="console__ok">200 OK</span>
       </div>
-      <ul class="focus">
-        <li><span class="focus__k">01</span><div><strong>Backend Systems &amp; APIs</strong><small>Django · FastAPI · REST</small></div></li>
-            <li><span class="focus__k">02</span><div><strong>Data Engineering</strong><small>Real-time data pipelines</small></div></li>
-            <li><span class="focus__k">03</span><div><strong>AI Integration</strong><small>LLM integration · Prompt engineering</small></div></li>
-            <li><span class="focus__k">04</span><div><strong>Full-Stack Delivery</strong><small>Django · JS · PSQL · Docker</small></div></li>
-      </ul>
+      <div class="console__body">
+        <div class="hero__portrait">
+          <img src="/avatar.jpeg" alt="Portrait of Olamilekan Oyesunle" width="96" height="96" decoding="async">
+          <div>
+            <p class="hero__card-name">Olamilekan Oyesunle</p>
+            <p class="hero__card-sub">Software Engineer</p>
+          </div>
+        </div>
+        <ul class="focus">
+          <li><span class="focus__k">01</span><div><strong>Backend Systems &amp; APIs</strong><small>Django · FastAPI · REST</small></div></li>
+          <li><span class="focus__k">02</span><div><strong>Data Engineering</strong><small>Real-time data pipelines</small></div></li>
+          <li><span class="focus__k">03</span><div><strong>AI Integration</strong><small>LLM integration · Prompt engineering</small></div></li>
+          <li><span class="focus__k">04</span><div><strong>Full-Stack Delivery</strong><small>Django · JS · PSQL · Docker</small></div></li>
+        </ul>
+      </div>
+      <div class="console__log" aria-hidden="true" data-log>
+        <p><time>live</time><span class="m">POST</span> /bookings <span class="s">201</span> <span class="t">38ms</span></p>
+        <p><time>live</time><span class="m">TASK</span> send_whatsapp_update <span class="s">ok</span></p>
+        <p><time>live</time><span class="m">GET</span> /api/odds/live <span class="s">200</span> <span class="t">12ms</span></p>
+      </div>
     </aside>
   </div>
 </section>
 
 <!--  TRACK RECORD  -->
-<section class="track" id="track" aria-labelledby="track-title">
-  <div class="container track__inner">
-    <div class="track__intro reveal">
+<section class="track tx" id="track" aria-labelledby="track-title">
+  <div class="container">
+    <div class="tx__head reveal">
       <p class="eyebrow">01 — Track Record</p>
-      <h2 class="track__title" id="track-title">Delivering quality results for <em>Founders across the globe.</em></h2>
+      <h2 class="tx__title" id="track-title">Delivering quality results for <em>Founders across the globe.</em></h2>
     </div>
-    <dl class="stats">
-      <div class="stat reveal">
+    <dl class="tx__stats">
+      <div class="tx__stat reveal">
         <dt>Years of Pro Experience</dt>
         <dd><span class="stat__n">2</span><span class="stat__u">+</span></dd>
       </div>
-      <div class="stat reveal">
+      <div class="tx__stat reveal">
         <dt>Star Ratings</dt>
         <dd><span class="stat__n">4.5</span><span class="stat__u"><svg class="ico ico--star"><use href="#i-star"/></svg></span></dd>
       </div>
-      <div class="stat reveal">
+      <div class="tx__stat reveal">
         <dt>Projects Completed</dt>
         <dd><span class="stat__n">10</span><span class="stat__u">+</span></dd>
       </div>
     </dl>
-    <p class="eyebrow">Measured impact</p>
-    <ul class="milestones reveal" aria-label="Measured impact">
-      <li><strong>60%</strong> less admin work for the business owner <small>MindyBrows</small></li>
-      <li><strong>70%</strong> less memory used on the server <small>BlockSigma · AWS EC2</small></li>
-      <li><strong>24/7</strong> self-recovering betting bots <small>BetBurger · Blogabet</small></li>
-      <li><strong>100%</strong> of enquiries tracked <small>Hom22Cleans</small></li>
+    <p class="tx__label">Measured impact</p>
+    <ul class="tx__impact" aria-label="Measured impact">
+      <li class="reveal"><strong>60%</strong><span>less admin work for the business owner</span><small>MindyBrows</small></li>
+      <li class="reveal"><strong>70%</strong><span>less memory used on the server</span><small>BlockSigma · AWS EC2</small></li>
+      <li class="reveal"><strong>24/7</strong><span>self-recovering betting bots</span><small>BetBurger · Blogabet</small></li>
+      <li class="reveal"><strong>100%</strong><span>of enquiries tracked</span><small>Hom22Cleans</small></li>
     </ul>
   </div>
 </section>
 
-<!--  TECHNICAL ARSENAL  -->
-<section class="section" id="skills" aria-labelledby="skills-title">
+<!--  WORK HISTORY, told as a story  -->
+<section class="section story" id="experience" aria-labelledby="exp-title">
   <div class="container">
     <header class="section__head reveal">
-      <p class="eyebrow">02 — Technical Arsenal</p>
-      <h2 class="section__title" id="skills-title">What I work with</h2>
-      <p class="section__lead">The tools behind the work, grouped by what they do for a product.</p>
+      <p class="eyebrow">02 — Work History</p>
+      <h2 class="section__title" id="exp-title">Where I've built</h2>
+      <p class="section__lead">The story so far, from a first production API to owning whole systems for founders. Read top to bottom, it is one engineer learning what it takes to keep software running when nobody is watching.</p>
     </header>
 
-    <div class="skills">
-      <article class="skill reveal">
-        <p class="skill__tag">Core</p>
-        <h3>Languages</h3>
-        <p class="skill__plain">What every project runs on.</p>
-        <ul class="chips"><li>Python</li><li>JavaScript</li><li>SQL</li></ul>
-      </article>
+    <ol class="acts">
+      <li class="act reveal">
+        <div class="act__rail" aria-hidden="true"><span class="act__node"></span></div>
+        <p class="act__label">Act I · Learning to build it right</p>
+        <p class="act__story">The first lesson was that a backend is a promise. Every endpoint has to say who is allowed in, answer quickly and keep working after the next change.</p>
+        <div class="act__jobs">
+          <div class="job">
+            <p class="job__date">Feb – Jun 2025</p>
+            <div class="job__body">
+              <h3 class="job__role">Backend Development Intern</h3>
+              <p class="job__co">Don Clem Technology · UK</p>
+              <p>Engineered secure, production-grade Django backend systems with RBAC-enforced REST APIs, optimized relational query performance, and test-driven implementations to ensure scalability and reliability.</p>
+            </div>
+          </div>
+        </div>
+      </li>
 
-      <article class="skill skill--xwide reveal">
-        <p class="skill__tag">Backend</p>
-        <h3>Frameworks &amp; APIs</h3>
-        <p class="skill__plain">The core that powers an app: handling requests, logic and business rules.</p>
-        <ul class="chips"><li>Django</li><li>Django REST Framework (DRF)</li><li>FastAPI</li><li>REST APIs</li><li>OpenAPI / Swagger</li></ul>
-      </article>
+      <li class="act reveal">
+        <div class="act__rail" aria-hidden="true"><span class="act__node"></span></div>
+        <p class="act__label">Act II · Shipping for real users</p>
+        <p class="act__story">Then came startups, where code meets customers on day one. Orders had to reach drivers, and a crypto prediction system had to keep up with the market on AWS EC2 without running out of memory.</p>
+        <div class="act__jobs">
+          <div class="job">
+            <p class="job__date">May – Jun 2025</p>
+            <div class="job__body">
+              <h3 class="job__role">Backend Developer</h3>
+              <p class="job__co">INSBRID — Early-Stage Startup · Saudi Arabia</p>
+              <p>Designed and integrated REST APIs to manage vendors, drivers, customers, and end-to-end order lifecycle workflows within a logistics platform, improving delivery accuracy and operational efficiency.</p>
+            </div>
+          </div>
+          <div class="job">
+            <p class="job__date">Jun – Jul 2025</p>
+            <div class="job__body">
+              <h3 class="job__role">Backend Developer</h3>
+              <p class="job__co">Asian — Early-Stage Startup</p>
+              <p>Engineered automated data pipeline and machine learning model workflows for a crypto prediction system, utilizing AWS EC2 to enhance backend performance, improve overall system efficiency, and reduce memory usage by 70%.</p>
+            </div>
+          </div>
+        </div>
+      </li>
 
-      <article class="skill reveal">
-        <p class="skill__tag">Frontend</p>
-        <h3>Web Interfaces</h3>
-        <p class="skill__plain">Where people meet the product.</p>
-        <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-      </article>
+      <li class="act reveal">
+        <div class="act__rail" aria-hidden="true"><span class="act__node"></span></div>
+        <p class="act__label">Act III · Going deeper</p>
+        <p class="act__story">Alongside the client work, a structured deep dive into the parts that decide whether a system scales: queries, caching, background jobs and how code gets to production.</p>
+        <div class="act__jobs">
+          <div class="job">
+            <p class="job__date">Jun 2025 – Feb 2026</p>
+            <div class="job__body">
+              <h3 class="job__role">Advanced Backend Engineering</h3>
+              <p class="job__co">ALX ProDev Program</p>
+              <p>Built and deployed scalable backend systems and robust REST APIs with advanced ORM/SQL optimization, authentication and middleware design, event-driven workflows, background job scheduling, caching strategies, and Docker-based deployments with CI/CD integration.</p>
+            </div>
+          </div>
+        </div>
+      </li>
 
-      <article class="skill skill--xwide reveal">
-        <p class="skill__tag">Storage</p>
-        <h3>Databases</h3>
-        <p class="skill__plain">Where information lives, kept fast, consistent and safe.</p>
-        <ul class="chips"><li>PostgreSQL</li><li>SQLite</li><li>Redis</li><li>Memcached</li><li>SQLAlchemy</li><li>Alembic</li><li>Cloudinary</li><li>Cloudflare R2</li></ul>
-      </article>
+      <li class="act act--now reveal">
+        <div class="act__rail" aria-hidden="true"><span class="act__node"></span></div>
+        <p class="act__label">Act IV · Owning the whole system</p>
+        <p class="act__story">Today the job is the whole product: the database, the API, the workers, the AI and the screen the customer sees. Systems that answer customers, move data and place bets around the clock.</p>
+        <div class="act__jobs">
+          <div class="job">
+            <p class="job__date">Dec 2025 – Present</p>
+            <div class="job__body">
+              <h3 class="job__role">Full-Stack, Backend &amp; AI Engineer</h3>
+              <p class="job__co">Freelance Contract <span class="badge">Current</span></p>
+              <p>Designing and delivering production systems for clients end to end: full-stack web platforms, secure backend services and APIs, real-time data pipelines and automation, and LLM-powered workflows. Delivered fast, built to last and easy to extend as your business grows.</p>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
 
-      <article class="skill skill--wide reveal">
-        <p class="skill__tag">Data</p>
-        <h3>Data Engineering</h3>
-        <p class="skill__plain">Moving live data from many sources into something usable.</p>
-        <ul class="chips"><li>Real-Time Data Pipelines</li><li>API Aggregation</li><li>Data Ingestion</li></ul>
-      </article>
+<!--  HOW I BUILD  -->
+<section class="section section--alt" id="principles" aria-labelledby="principles-title">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow">03 — How I Build</p>
+      <h2 class="section__title" id="principles-title">Rules the systems live by</h2>
+      <p class="section__lead">The same habits show up in every project, whether it is a booking site or a bot that runs all night. Each one comes from shipped work.</p>
+    </header>
 
-      <article class="skill skill--wide reveal">
-        <p class="skill__tag">AI</p>
-        <h3>AI Integration</h3>
-        <p class="skill__plain">Putting language models to work on your data and delivering the results automatically.</p>
-        <ul class="chips"><li>LLM/ML Integration</li><li>Prompt Engineering</li></ul>
+    <div class="rules">
+      <article class="rule reveal">
+        <code class="rule__code">log.record(decision)</code>
+        <h3>Every decision leaves a trail</h3>
+        <p>When something goes wrong at 3 a.m., the logs should already explain it. Every pick, bet attempt and customer enquiry is recorded with the reason behind it.</p>
+        <p class="rule__proof"><span>Shipped in</span> Blogabet to MadMarket · 100% of picks logged · Hom22Cleans · 100% of enquiries tracked</p>
       </article>
-
-      <article class="skill reveal">
-        <p class="skill__tag">Automation</p>
-        <h3>Workflows</h3>
-        <p class="skill__plain">Repetitive tasks that run on their own.</p>
-        <ul class="chips"><li>Scripting</li><li>Event-Driven Automation</li><li>Scheduled Jobs</li><li>Selenium</li><li>Playwright</li></ul>
+      <article class="rule reveal">
+        <code class="rule__code">retry(on=failure)</code>
+        <h3>Failure is a normal state</h3>
+        <p>Networks drop, sessions expire and sites change. Systems are built to retry, sign back in and reconnect on their own instead of waiting for a person.</p>
+        <p class="rule__proof"><span>Shipped in</span> BetBurger and Blogabet bots · 24/7, self-recovering</p>
       </article>
-
-      <article class="skill reveal">
-        <p class="skill__tag">Infrastructure</p>
-        <h3>DevOps</h3>
-        <p class="skill__plain">Shipping code safely and repeatably.</p>
-        <ul class="chips"><li>Docker</li><li>GitHub Actions</li><li>CI/CD</li><li>Linux</li></ul>
+      <article class="rule reveal">
+        <code class="rule__code">if seen(event.id): skip()</code>
+        <h3>The same action never runs twice</h3>
+        <p>Duplicate checks sit in front of anything that costs money or messages a customer, so a retry can never turn into a second bet or a second charge.</p>
+        <p class="rule__proof"><span>Shipped in</span> BetBurger to Sbobet · zero hedged or repeated bets · Odds-API detector · 24h duplicate lock</p>
       </article>
-
-      <article class="skill reveal">
-        <p class="skill__tag">Design</p>
-        <h3>Architecture</h3>
-        <p class="skill__plain">How the pieces fit together so a system can grow without breaking.</p>
-        <ul class="chips"><li>Microservices</li><li>Monolith</li><li>System Design</li></ul>
+      <article class="rule reveal">
+        <code class="rule__code">verify(price) → act()</code>
+        <h3>Check again before acting</h3>
+        <p>Live data goes stale in seconds. Prices are re-checked right before a decision, and an AI reply is only sent when it passes a confidence gate.</p>
+        <p class="rule__proof"><span>Shipped in</span> Arbitrage detector · re-priced before logging · WhatsApp RAG · confidence gate</p>
+      </article>
+      <article class="rule reveal">
+        <code class="rule__code">profile() → optimize()</code>
+        <h3>Measure, then optimize</h3>
+        <p>Performance work starts with numbers, not guesses. Find where the memory or time actually goes, then fix that.</p>
+        <p class="rule__proof"><span>Shipped in</span> BlockSigma · 70% less memory on AWS EC2</p>
+      </article>
+      <article class="rule reveal">
+        <code class="rule__code">schedule(task, human=None)</code>
+        <h3>Automate the busywork</h3>
+        <p>The best feature for a small business is often the job it no longer has to do by hand: sign-ups, payment checks and customer updates that run themselves.</p>
+        <p class="rule__proof"><span>Shipped in</span> MindyBrows · 60% less admin work</p>
       </article>
     </div>
   </div>
 </section>
 
-<!--  WORK HISTORY  -->
-<section class="section section--alt" id="experience" aria-labelledby="exp-title">
+<!--  TECHNICAL ARSENAL, as a layered system  -->
+<section class="section" id="skills" aria-labelledby="skills-title">
   <div class="container">
     <header class="section__head reveal">
-      <p class="eyebrow">03 — Work History</p>
-      <h2 class="section__title" id="exp-title">Where I've built</h2>
+      <p class="eyebrow">04 — Technical Arsenal</p>
+      <h2 class="section__title" id="skills-title">What I work with</h2>
+      <p class="section__lead">The tools behind the work, grouped by what they do for a product, and laid out the way a request travels through a system.</p>
     </header>
 
-    <ol class="timeline">
-      <li class="job reveal">
-        <p class="job__date">Dec 2025 – Present</p>
-        <div class="job__body">
-          <h3 class="job__role">Full-Stack, Backend &amp; AI Engineer</h3>
-          <p class="job__co">Freelance Contract <span class="badge">Current</span></p>
-          <p>Designing and delivering production systems for clients end to end: full-stack web platforms, secure backend services and APIs, real-time data pipelines and automation, and LLM-powered workflows. Delivered fast, built to last and easy to extend as your business grows.</p>
+    <div class="stack">
+      <div class="layer reveal">
+        <p class="layer__name"><span>L1</span> Client</p>
+        <div class="layer__row">
+          <article class="skill">
+            <p class="skill__tag">Frontend</p>
+            <h3>Web Interfaces</h3>
+            <p class="skill__plain">Where people meet the product.</p>
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </article>
         </div>
-      </li>
-      <li class="job reveal">
-        <p class="job__date">Jun 2025 – Feb 2026</p>
-        <div class="job__body">
-          <h3 class="job__role">Advanced Backend Engineering</h3>
-          <p class="job__co">ALX ProDev Program</p>
-          <p>Built and deployed scalable backend systems and robust REST APIs with advanced ORM/SQL optimization, authentication and middleware design, event-driven workflows, background job scheduling, caching strategies, and Docker-based deployments with CI/CD integration.</p>
+      </div>
+
+      <div class="layer reveal">
+        <p class="layer__name"><span>L2</span> API</p>
+        <div class="layer__row">
+          <article class="skill">
+            <p class="skill__tag">Backend</p>
+            <h3>Frameworks &amp; APIs</h3>
+            <p class="skill__plain">The core that powers an app: handling requests, logic and business rules.</p>
+            <ul class="chips"><li>Django</li><li>Django REST Framework (DRF)</li><li>FastAPI</li><li>REST APIs</li><li>OpenAPI / Swagger</li></ul>
+          </article>
         </div>
-      </li>
-      <li class="job reveal">
-        <p class="job__date">Jun – Jul 2025</p>
-        <div class="job__body">
-          <h3 class="job__role">Backend Developer</h3>
-          <p class="job__co">Asian — Early-Stage Startup</p>
-          <p>Engineered automated data pipeline and machine learning model workflows for a crypto prediction system, utilizing AWS EC2 to enhance backend performance, improve overall system efficiency, and reduce memory usage by 70%.</p>
+      </div>
+
+      <div class="layer reveal">
+        <p class="layer__name"><span>L3</span> Workers &amp; pipelines</p>
+        <div class="layer__row layer__row--3">
+          <article class="skill">
+            <p class="skill__tag">Data</p>
+            <h3>Data Engineering</h3>
+            <p class="skill__plain">Moving live data from many sources into something usable.</p>
+            <ul class="chips"><li>Real-Time Data Pipelines</li><li>API Aggregation</li><li>Data Ingestion</li></ul>
+          </article>
+          <article class="skill">
+            <p class="skill__tag">AI</p>
+            <h3>AI Integration</h3>
+            <p class="skill__plain">Putting language models to work on your data and delivering the results automatically.</p>
+            <ul class="chips"><li>LLM/ML Integration</li><li>Prompt Engineering</li></ul>
+          </article>
+          <article class="skill">
+            <p class="skill__tag">Automation</p>
+            <h3>Workflows</h3>
+            <p class="skill__plain">Repetitive tasks that run on their own.</p>
+            <ul class="chips"><li>Scripting</li><li>Event-Driven Automation</li><li>Scheduled Jobs</li><li>Selenium</li><li>Playwright</li></ul>
+          </article>
         </div>
-      </li>
-      <li class="job reveal">
-        <p class="job__date">May – Jun 2025</p>
-        <div class="job__body">
-          <h3 class="job__role">Backend Developer</h3>
-          <p class="job__co">INSBRID — Early-Stage Startup · Saudi Arabia</p>
-          <p>Designed and integrated REST APIs to manage vendors, drivers, customers, and end-to-end order lifecycle workflows within a logistics platform, improving delivery accuracy and operational efficiency.</p>
+      </div>
+
+      <div class="layer reveal">
+        <p class="layer__name"><span>L4</span> Storage</p>
+        <div class="layer__row">
+          <article class="skill">
+            <p class="skill__tag">Storage</p>
+            <h3>Databases</h3>
+            <p class="skill__plain">Where information lives, kept fast, consistent and safe.</p>
+            <ul class="chips"><li>PostgreSQL</li><li>SQLite</li><li>Redis</li><li>Memcached</li><li>SQLAlchemy</li><li>Alembic</li><li>Cloudinary</li><li>Cloudflare R2</li></ul>
+          </article>
         </div>
-      </li>
-      <li class="job reveal">
-        <p class="job__date">Feb – Jun 2025</p>
-        <div class="job__body">
-          <h3 class="job__role">Backend Development Intern</h3>
-          <p class="job__co">Don Clem Technology · UK</p>
-          <p>Engineered secure, production-grade Django backend systems with RBAC-enforced REST APIs, optimized relational query performance, and test-driven implementations to ensure scalability and reliability.</p>
+      </div>
+
+      <div class="layer layer--base reveal">
+        <p class="layer__name"><span>L0</span> Foundation</p>
+        <div class="layer__row layer__row--3">
+          <article class="skill">
+            <p class="skill__tag">Core</p>
+            <h3>Languages</h3>
+            <p class="skill__plain">What every project runs on.</p>
+            <ul class="chips"><li>Python</li><li>JavaScript</li><li>SQL</li></ul>
+          </article>
+          <article class="skill">
+            <p class="skill__tag">Infrastructure</p>
+            <h3>DevOps</h3>
+            <p class="skill__plain">Shipping code safely and repeatably.</p>
+            <ul class="chips"><li>Docker</li><li>GitHub Actions</li><li>CI/CD</li><li>Linux</li></ul>
+          </article>
+          <article class="skill">
+            <p class="skill__tag">Design</p>
+            <h3>Architecture</h3>
+            <p class="skill__plain">How the pieces fit together so a system can grow without breaking.</p>
+            <ul class="chips"><li>Microservices</li><li>Monolith</li><li>System Design</li></ul>
+          </article>
         </div>
-      </li>
-    </ol>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -323,7 +442,7 @@
 <section class="section" id="projects" aria-labelledby="projects-title">
   <div class="container">
     <header class="section__head reveal">
-      <p class="eyebrow">04 — Key Projects</p>
+      <p class="eyebrow">05 — Key Projects</p>
       <h2 class="section__title" id="projects-title">Systems I've shipped</h2>
       <p class="section__lead">Full-stack apps, backend services and automation pipelines, built around real business problems.</p>
     </header>
@@ -620,7 +739,7 @@
 <section class="section section--alt" id="social" aria-labelledby="social-title">
   <div class="container">
     <header class="section__head reveal">
-      <p class="eyebrow">05 — Social Media Proof</p>
+      <p class="eyebrow">06 — Social Media Proof</p>
       <h2 class="section__title" id="social-title">Notable posts &amp; content</h2>
       <p class="section__lead">Posts and write-ups I'm proud of, by platform.</p>
     </header>
@@ -659,7 +778,7 @@
 <section class="section" id="services" aria-labelledby="services-title">
   <div class="container">
     <header class="section__head reveal">
-      <p class="eyebrow">06 — What I Offer</p>
+      <p class="eyebrow">07 — What I Offer</p>
       <h2 class="section__title" id="services-title">My Services</h2>
       <p class="section__lead">From zero to production — I design and build scalable backend systems and the infrastructure that powers modern web platforms.</p>
     </header>
@@ -727,7 +846,7 @@
 <section class="section section--alt" id="testimonials" aria-labelledby="testi-title">
   <div class="container">
     <header class="section__head reveal">
-      <p class="eyebrow">07 — Social Proof</p>
+      <p class="eyebrow">08 — Social Proof</p>
       <h2 class="section__title" id="testi-title">What founders say</h2>
     </header>
 
@@ -777,7 +896,7 @@
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="container contact__inner">
     <div class="contact__copy reveal">
-      <p class="eyebrow">08 — Get In Touch</p>
+      <p class="eyebrow">09 — Get In Touch</p>
       <h2 class="contact__title" id="contact-title">Let's build <em>something.</em></h2>
       <p class="section__lead">Open to backend engineering roles, freelance contracts, and interesting collaborative projects.</p>
       <div class="contact__cta">
@@ -806,8 +925,8 @@
       <p>Full-Stack Builds · Clean APIs · Reliable Automation</p>
     </div>
     <nav class="footer__nav" aria-label="Footer">
+      <a href="#experience">Story</a>
       <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#services">Services</a>
       <a href="#contact">Contact</a>

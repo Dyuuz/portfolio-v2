@@ -38,6 +38,45 @@
     }
   }
 
+  /*  Hero console: a quiet stream of the kind of work these systems do  */
+  var logBox = $('[data-log]');
+  if (logBox) {
+    var logLines = [
+      ['POST', '/bookings', '201', '38ms'],
+      ['TASK', 'send_whatsapp_update', 'ok', ''],
+      ['GET', '/api/odds/live', '200', '12ms'],
+      ['CACHE', 'redis hit match:1832', 'hit', '0.4ms'],
+      ['WS', 'odds stream reconnected', 'ok', ''],
+      ['POST', '/api/v1/orders', '201', '41ms'],
+      ['CHECK', 'duplicate bet blocked', 'skip', ''],
+      ['TASK', 'reply_to_enquiry', 'ok', '1.2s'],
+      ['GET', '/api/docs', '200', '9ms'],
+      ['LLM', 'draft_reply confidence 0.91', 'ok', ''],
+      ['CRON', 'sync_sheet_log', 'ok', '']
+    ];
+    var stamp = function () { return new Date().toTimeString().slice(0, 8); };
+    var logRow = function (l) {
+      var p = el('p');
+      p.appendChild(el('time', '', stamp()));
+      p.appendChild(el('span', 'm', l[0]));
+      p.appendChild(document.createTextNode(' ' + l[1] + ' '));
+      p.appendChild(el('span', 's', l[2]));
+      if (l[3]) { p.appendChild(document.createTextNode(' ')); p.appendChild(el('span', 't', l[3])); }
+      return p;
+    };
+    $$('time', logBox).forEach(function (t) { t.textContent = stamp(); });
+    if (!reduceMotion) {
+      var li = 3;
+      setInterval(function () {
+        if (document.hidden) return;
+        var row = logRow(logLines[li++ % logLines.length]);
+        row.className = 'is-new';
+        logBox.appendChild(row);
+        while (logBox.children.length > 3) logBox.removeChild(logBox.firstElementChild);
+      }, 2400);
+    }
+  }
+
   /*  Theme toggle  */
   var themeBtn = $('#theme-toggle');
   if (themeBtn) {
