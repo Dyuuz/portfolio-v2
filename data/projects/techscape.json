@@ -10,7 +10,7 @@
   "status": "Live",
   "stack": ["Django", "PostgreSQL", "CKEditor5", "CMS"],
   "links": { "live": "https://techscape-9akf.onrender.com/", "github": "https://github.com/Dyuuz/Tech-Scape-Blog" },
-  "cover": { "src": "/img/projects/techscape/TecscapeTopics.jpg", "alt": "TechScape topics page" },
+  "cover": { "src": "/img/projects/techscape/TecscapeTopics.webp", "og": "/img/projects/techscape/TecscapeTopics.jpg", "alt": "TechScape topics page" },
   "overview": {
     "paragraphs": [
       "TechScape is a full-featured tech blog platform built to deliver curated content across software, hardware, blockchain, tech culture, and career development, with a reading experience designed around engagement and personalization. Built with Django and PostgreSQL, it supports rich-text blog posts, category-based browsing, and a full account system with email verification.",
@@ -37,16 +37,16 @@
     { "title": "Admin dashboard", "body": "Staff get full control over posts, categories and subscriber lists, including content moderation.", "plain": "One place to run the whole publication." }
   ],
   "gallery": [
-    { "src": "/img/projects/techscape/today_picks.jpg", "alt": "TechScape today's picks, view 1", "caption": "Today's picks, view 1." },
-    { "src": "/img/projects/techscape/today_picks_2.jpg", "alt": "TechScape today's picks, view 2", "caption": "Today's picks, view 2." },
-    { "src": "/img/projects/techscape/recents.jpg", "alt": "TechScape recent posts, view 1", "caption": "Recent posts, view 1." },
-    { "src": "/img/projects/techscape/recents_2.jpg", "alt": "TechScape recent posts, view 2", "caption": "Recent posts, view 2." },
-    { "src": "/img/projects/techscape/post_detail.jpg", "alt": "TechScape post detail page", "caption": "Post details." },
-    { "src": "/img/projects/techscape/popular.jpg", "alt": "TechScape popular posts, view 1", "caption": "Popular posts, view 1." },
-    { "src": "/img/projects/techscape/popular_2.jpg", "alt": "TechScape popular posts, view 2", "caption": "Popular posts, view 2." },
-    { "src": "/img/projects/techscape/login_fail.jpg", "alt": "TechScape failed login", "caption": "Login failed." },
-    { "src": "/img/projects/techscape/login_success.jpg", "alt": "TechScape successful login", "caption": "Login success." },
-    { "src": "/img/projects/techscape/profile.jpg", "alt": "TechScape profile page", "caption": "Profile page." },
-    { "src": "/img/projects/techscape/admin_dashboard.jpg", "alt": "TechScape admin dashboard", "caption": "Admin dashboard." }
+    { "src": "/img/projects/techscape/today_picks.webp", "alt": "TechScape today's picks, view 1", "caption": "Today's picks, view 1." },
+    { "src": "/img/projects/techscape/today_picks_2.webp", "alt": "TechScape today's picks, view 2", "caption": "Today's picks, view 2." },
+    { "src": "/img/projects/techscape/recents.webp", "alt": "TechScape recent posts, view 1", "caption": "Recent posts, view 1." },
+    { "src": "/img/projects/techscape/recents_2.webp", "alt": "TechScape recent posts, view 2", "caption": "Recent posts, view 2." },
+    { "src": "/img/projects/techscape/post_detail.webp", "alt": "TechScape post detail page", "caption": "Post details." },
+    { "src": "/img/projects/techscape/popular.webp", "alt": "TechScape popular posts, view 1", "caption": "Popular posts, view 1." },
+    { "src": "/img/projects/techscape/popular_2.webp", "alt": "TechScape popular posts, view 2", "caption": "Popular posts, view 2." },
+    { "src": "/img/projects/techscape/login_fail.webp", "alt": "TechScape failed login", "caption": "Login failed." },
+    { "src": "/img/projects/techscape/login_success.webp", "alt": "TechScape successful login", "caption": "Login success." },
+    { "src": "/img/projects/techscape/profile.webp", "alt": "TechScape profile page", "caption": "Profile page." },
+    { "src": "/img/projects/techscape/admin_dashboard.webp", "alt": "TechScape admin dashboard", "caption": "Admin dashboard." }
   ]
 }

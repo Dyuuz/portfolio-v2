@@ -19,7 +19,8 @@
     "live": "https://mindybrows.onrender.com/"
   },
   "cover": {
-    "src": "/img/projects/mindy_brows/hero.jpg",
+    "src": "/img/projects/mindy_brows/hero.webp",
+    "og": "/img/projects/mindy_brows/hero.jpg",
     "alt": "MindyBrows home page hero section"
   },
   "overview": {
@@ -92,37 +93,37 @@
   ],
   "gallery": [
     {
-      "src": "/img/projects/mindy_brows/home_section.jpg",
+      "src": "/img/projects/mindy_brows/home_section.webp",
       "alt": "MindyBrows home page makeup section",
       "caption": "Makeup section on the home page."
     },
     {
-      "src": "/img/projects/mindy_brows/home_class.jpg",
+      "src": "/img/projects/mindy_brows/home_class.webp",
       "alt": "Latest class shown on the home page",
       "caption": "Latest class shown on the home page."
     },
     {
-      "src": "/img/projects/mindy_brows/services.jpg",
+      "src": "/img/projects/mindy_brows/services.webp",
       "alt": "MindyBrows services page",
       "caption": "Services page."
     },
     {
-      "src": "/img/projects/mindy_brows/classes.jpg",
+      "src": "/img/projects/mindy_brows/classes.webp",
       "alt": "MindyBrows classes page",
       "caption": "Classes page."
     },
     {
-      "src": "/img/projects/mindy_brows/class_status.jpg",
+      "src": "/img/projects/mindy_brows/class_status.webp",
       "alt": "Class registration status page",
       "caption": "Class registration status page."
     },
     {
-      "src": "/img/projects/mindy_brows/class_admin_view.jpg",
+      "src": "/img/projects/mindy_brows/class_admin_view.webp",
       "alt": "Admin view of class registrations",
       "caption": "Admin view of class registrations."
     },
     {
-      "src": "/img/projects/mindy_brows/class_admin_search.jpg",
+      "src": "/img/projects/mindy_brows/class_admin_search.webp",
       "alt": "Admin search for class registrations",
       "caption": "Admin search across registrations."
     }

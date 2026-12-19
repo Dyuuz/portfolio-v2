@@ -88,17 +88,17 @@
   ],
   "gallery": [
     {
-      "src": "/img/projects/betburger/audit-sheet.jpg",
+      "src": "/img/projects/betburger/audit-sheet.webp",
       "alt": "Google Sheet audit log of every bet attempt",
       "caption": "Every attempt, placed or rejected, logged to Google Sheets."
     },
     {
-      "src": "/img/projects/betburger/config-editor.png",
+      "src": "/img/projects/betburger/config-editor.webp",
       "alt": "Desktop editor for the bot's rules",
       "caption": "The desktop editor where you set your rules."
     },
     {
-      "src": "/img/projects/betburger/live-run.jpg",
+      "src": "/img/projects/betburger/live-run.webp",
       "alt": "The bot running: scanning BetBurger, checking rules and placing bets on Sbobet",
       "caption": "The bot running: scanning BetBurger, checking and placing on Sbobet."
     }

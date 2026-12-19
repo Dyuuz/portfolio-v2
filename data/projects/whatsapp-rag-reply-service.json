@@ -107,7 +107,7 @@
   "galleryIntro": "This project is a backend, so its interface is its interactive API documentation.",
   "gallery": [
     {
-      "src": "/img/projects/whatsapp-rag-reply-service/api-docs.png",
+      "src": "/img/projects/whatsapp-rag-reply-service/api-docs.webp",
       "alt": "WhatsApp RAG Reply Service API documentation",
       "caption": "API docs: the reply, history, retrieval and health endpoints."
     }

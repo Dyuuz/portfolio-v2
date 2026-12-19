@@ -88,17 +88,17 @@
   ],
   "gallery": [
     {
-      "src": "/img/projects/blogabet/bot-startup.jpg",
+      "src": "/img/projects/blogabet/bot-startup.webp",
       "alt": "Bot startup loading Playwright browsers",
       "caption": "Bot startup loading playwright browsers"
     },
     {
-      "src": "/img/projects/blogabet/live-bot.jpg",
+      "src": "/img/projects/blogabet/live-bot.webp",
       "alt": "The pipeline running: reading Blogabet picks and placing bets on MadMarket",
       "caption": "The pipeline running: spotting Blogabet picks, reading them and placing bets on MadMarket."
     },
     {
-      "src": "/img/projects/blogabet/live-bet.jpg",
+      "src": "/img/projects/blogabet/live-bet.webp",
       "alt": "The same game recognised across Blogabet and MadMarket",
       "caption": "The same game recognised across Blogabet and MadMarket, despite different spellings."
     }
