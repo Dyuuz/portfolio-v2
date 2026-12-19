@@ -92,17 +92,17 @@
   ],
   "gallery": [
     {
-      "src": "/img/projects/nova88/config-editor.png",
+      "src": "/img/projects/nova88/config-editor.webp",
       "alt": "Desktop editor for the bot's rules",
       "caption": "The desktop editor where you set your rules."
     },
     {
-      "src": "/img/projects/nova88/live-run.png",
+      "src": "/img/projects/nova88/live-run.webp",
       "alt": "The bot polling BetBurger and placing bets on Nova88",
       "caption": "The bot running: polling BetBurger, checking rules, quoting and placing on Nova88."
     },
     {
-      "src": "/img/projects/nova88/audit-sheet.jpg",
+      "src": "/img/projects/nova88/audit-sheet.webp",
       "alt": "Google Sheet audit log of every bet attempt",
       "caption": "Every attempt, placed or rejected, logged to Google Sheets."
     }

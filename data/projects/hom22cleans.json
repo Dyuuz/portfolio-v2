@@ -102,17 +102,17 @@
       "caption": "Home page."
     },
     {
-      "src": "/img/projects/hom22cleans/services.jpg",
+      "src": "/img/projects/hom22cleans/services.webp",
       "alt": "Hom22Cleans services page",
       "caption": "Services page."
     },
     {
-      "src": "/img/projects/hom22cleans/contact.jpg",
+      "src": "/img/projects/hom22cleans/contact.webp",
       "alt": "Hom22Cleans contact and quote form",
       "caption": "Contact and quote form."
     },
     {
-      "src": "/img/projects/hom22cleans/confirmation_email.jpg",
+      "src": "/img/projects/hom22cleans/confirmation_email.webp",
       "alt": "Branded confirmation email sent to a customer",
       "caption": "Branded confirmation email sent to the customer."
     },
@@ -122,7 +122,7 @@
       "caption": "Admin ticket inbox with reply status."
     },
     {
-      "src": "/img/projects/hom22cleans/admin_reply_preview.jpg",
+      "src": "/img/projects/hom22cleans/admin_reply_preview.webp",
       "alt": "Admin reply composer with email preview",
       "caption": "Reply composer with desktop and mobile email preview."
     }

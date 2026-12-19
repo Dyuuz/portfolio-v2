@@ -92,12 +92,12 @@
   ],
   "gallery": [
     {
-      "src": "/img/projects/surebet-footballng/inputs.png",
+      "src": "/img/projects/surebet-footballng/inputs.webp",
       "alt": "Settings are read from a Google Sheet, so you control the bot by editing cells.",
       "caption": "Settings are read from a Google Sheet, so you control the bot by editing cells."
     },
     {
-      "src": "/img/projects/surebet-footballng/log.jpg",
+      "src": "/img/projects/surebet-footballng/log.webp",
       "alt": "Odds are verified on the betslip, so only bets that meet all conditions are placed.",
       "caption": "Odds are verified on the betslip, so only bets that meet all conditions are placed."
     }

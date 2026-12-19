@@ -7,8 +7,9 @@ import { esc, md, icon, chips, linkButtons, head, chromeTop, chromeBottom, pager
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap';
 
-const img = (i, cls = '') =>
-  `<img class="${cls}" src="${esc(i.src)}" alt="${esc(i.alt || '')}" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()">`;
+// Covers sit above the fold, so they load right away; everything else waits until it is scrolled near.
+const img = (i, cls = '', eager = false) =>
+  `<img class="${cls}" src="${esc(i.src)}" alt="${esc(i.alt || '')}" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.closest('figure').classList.add('is-missing');this.remove()">`;
 
 /** One picture + caption. Clicking opens the full-size image in a new tab. */
 const shot = g => `<figure class="pa-shot"><a class="pa-shot__frame" href="${esc(g.src)}" target="_blank" rel="noopener" aria-label="Open full size: ${esc(g.alt || g.caption || 'image')}">${img(g)}</a>${g.caption ? `<figcaption>${md(g.caption)}</figcaption>` : ''}</figure>`;
@@ -129,7 +130,7 @@ export function renderApp(p, siblings) {
     ...(p.facts || []).map(f => [f.k, f.v]),
   ].filter(Boolean);
 
-  return head({ title: p.title, description: p.description, slug: p.slug, cssFiles: ['/CSS/project-app.css'], fonts: FONTS, ogImage: p.cover?.src })
+  return head({ title: p.title, description: p.description, slug: p.slug, cssFiles: ['/CSS/project-app.css'], fonts: FONTS, ogImage: p.cover?.og || p.cover?.src })
     + chromeTop('pa', 'data-template="app"') + `
 <main id="main">
 <article>
@@ -152,7 +153,7 @@ export function renderApp(p, siblings) {
           <div class="pa-facts__stack"><dt>Built with</dt><dd>${chips(p.stack)}</dd></div>
         </dl>
       </div>
-      ${p.cover ? `<figure class="pa-cover"><div class="pa-cover__bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc((p.links?.live || p.links?.docs || '').replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span></div><div class="pa-cover__img">${img(p.cover)}</div></figure>` : ''}
+      ${p.cover ? `<figure class="pa-cover"><div class="pa-cover__bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc((p.links?.live || p.links?.docs || '').replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span></div><div class="pa-cover__img">${img(p.cover, "", true)}</div></figure>` : ''}
     </div>
   </header>
 

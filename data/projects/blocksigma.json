@@ -10,7 +10,7 @@
   "status": "Live",
   "stack": ["FastAPI", "LSTM", "XGBoost", "ML Pipelines", "Real-Time Data", "API Integrations", "Cloud Services"],
   "links": { "live": "https://blocksigma-vyk5.onrender.com/", "github": "https://github.com/Dyuuz/BlockSIgma" },
-  "cover": { "src": "/img/projects/blocksigma/main.jpg", "alt": "BlockSigma key features and how it works" },
+  "cover": { "src": "/img/projects/blocksigma/main.webp", "og": "/img/projects/blocksigma/main.jpg", "alt": "BlockSigma key features and how it works" },
   "overview": {
     "paragraphs": [
       "BlockSigma is a cryptocurrency prediction system built to help traders track and anticipate price movement across active USDT trading pairs on Binance. It generates price predictions on two timeframes, 4-hour and 12-hour, using LSTM and XGBoost models trained on live market data, giving users a data-driven view of where an asset's price may be headed next.",
@@ -34,14 +34,14 @@
     { "title": "Automated price-data pipeline", "body": "A price-tracking pipeline keeps asset and price data flowing automatically, feeding both the models and the dashboard.", "plain": "Fresh market data arrives without anyone touching it." }
   ],
   "gallery": [
-    { "src": "/img/projects/blocksigma/12hpage1.jpg", "alt": "BlockSigma 12-hour predictions, page 1", "caption": "12-hour predictions, page 1." },
-    { "src": "/img/projects/blocksigma/12hpage2.jpg", "alt": "BlockSigma 12-hour predictions, page 2", "caption": "12-hour predictions, page 2." },
-    { "src": "/img/projects/blocksigma/4hpage1.jpg", "alt": "BlockSigma 4-hour predictions, page 1", "caption": "4-hour predictions, page 1." },
-    { "src": "/img/projects/blocksigma/4hpage2.jpg", "alt": "BlockSigma 4-hour predictions, page 2", "caption": "4-hour predictions, page 2." },
-    { "src": "/img/projects/blocksigma/12h_data.jpg", "alt": "BlockSigma 12-hour prediction accuracy records", "caption": "12-hour prediction accuracy records." },
-    { "src": "/img/projects/blocksigma/12h_buy_data.jpg", "alt": "BlockSigma 12-hour buy prediction accuracy records", "caption": "12-hour buy prediction accuracy records." },
-    { "src": "/img/projects/blocksigma/4h_data.jpg", "alt": "BlockSigma 4-hour prediction accuracy records", "caption": "4-hour prediction accuracy records." },
-    { "src": "/img/projects/blocksigma/4h_buy_data.jpg", "alt": "BlockSigma 4-hour buy prediction accuracy records", "caption": "4-hour buy prediction accuracy records." }
+    { "src": "/img/projects/blocksigma/12hpage1.webp", "alt": "BlockSigma 12-hour predictions, page 1", "caption": "12-hour predictions, page 1." },
+    { "src": "/img/projects/blocksigma/12hpage2.webp", "alt": "BlockSigma 12-hour predictions, page 2", "caption": "12-hour predictions, page 2." },
+    { "src": "/img/projects/blocksigma/4hpage1.webp", "alt": "BlockSigma 4-hour predictions, page 1", "caption": "4-hour predictions, page 1." },
+    { "src": "/img/projects/blocksigma/4hpage2.webp", "alt": "BlockSigma 4-hour predictions, page 2", "caption": "4-hour predictions, page 2." },
+    { "src": "/img/projects/blocksigma/12h_data.webp", "alt": "BlockSigma 12-hour prediction accuracy records", "caption": "12-hour prediction accuracy records." },
+    { "src": "/img/projects/blocksigma/12h_buy_data.webp", "alt": "BlockSigma 12-hour buy prediction accuracy records", "caption": "12-hour buy prediction accuracy records." },
+    { "src": "/img/projects/blocksigma/4h_data.webp", "alt": "BlockSigma 4-hour prediction accuracy records", "caption": "4-hour prediction accuracy records." },
+    { "src": "/img/projects/blocksigma/4h_buy_data.webp", "alt": "BlockSigma 4-hour buy prediction accuracy records", "caption": "4-hour buy prediction accuracy records." }
   ],
   "results": [
     { "value": "70%", "label": "Memory usage optimized." }

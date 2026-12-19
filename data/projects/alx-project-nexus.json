@@ -11,7 +11,7 @@
   "facts": [{ "k": "Programme", "v": "ALX ProDev Advanced Backend Engineering" }],
   "stack": ["Django", "PostgreSQL", "Auth Systems", "REST API", "CI/CD"],
   "links": { "docs": "https://stockbridge-m2zc.onrender.com/api/docs", "github": "https://github.com/Dyuuz/alx-project-nexus" },
-  "cover": { "src": "/img/projects/alx_nexus/ecom_design.png", "alt": "ALX Project Nexus e-commerce design" },
+  "cover": { "src": "/img/projects/alx_nexus/ecom_design.webp", "og": "/img/projects/alx_nexus/ecom_design.png", "alt": "ALX Project Nexus e-commerce design" },
   "overview": {
     "paragraphs": [
       "StockBridge is a multi-vendor e-commerce platform in development, giving vendors a straightforward way to list and manage products, and giving customers a fast, reliable shopping experience from browsing to checkout. It supports product catalogs across multiple categories, vendor-managed inventory with real-time stock tracking, and a full cart-to-checkout purchase flow.",
@@ -45,16 +45,16 @@
   "qualitiesTitle": "What it was built to get right",
   "galleryIntro": "This project is a backend, so its interface is its interactive API documentation, shown here in two views.",
   "gallery": [
-    { "src": "/img/projects/alx_nexus/alx_nexus2.jpg", "alt": "ALX Project Nexus API docs", "caption": "API docs." },
-    { "src": "/img/projects/alx_nexus/alx_nexus1.jpg", "alt": "ALX Project Nexus API ReDoc", "caption": "API ReDoc." }
+    { "src": "/img/projects/alx_nexus/alx_nexus2.webp", "alt": "ALX Project Nexus API docs", "caption": "API docs." },
+    { "src": "/img/projects/alx_nexus/alx_nexus1.webp", "alt": "ALX Project Nexus API ReDoc", "caption": "API ReDoc." }
   ],
   "architecture": {
     "diagrams": [
-      { "src": "/img/projects/alx_nexus/SysArch.png", "alt": "ALX Project Nexus system architecture overview", "caption": "System architecture overview." },
-      { "src": "/img/projects/alx_nexus/ecom_design.png", "alt": "ALX Project Nexus entity relationship diagram", "caption": "Entity relationship diagram." },
-      { "src": "/img/projects/alx_nexus/UserAccount.png", "alt": "ALX Project Nexus user account lifecycle", "caption": "User account lifecycle." },
-      { "src": "/img/projects/alx_nexus/vendor_design.png", "alt": "ALX Project Nexus vendor lifecycle", "caption": "Vendor lifecycle." },
-      { "src": "/img/projects/alx_nexus/BankAccount.jpg", "alt": "ALX Project Nexus bank info lifecycle", "caption": "Bank info lifecycle." }
+      { "src": "/img/projects/alx_nexus/SysArch.webp", "alt": "ALX Project Nexus system architecture overview", "caption": "System architecture overview." },
+      { "src": "/img/projects/alx_nexus/ecom_design.webp", "alt": "ALX Project Nexus entity relationship diagram", "caption": "Entity relationship diagram." },
+      { "src": "/img/projects/alx_nexus/UserAccount.webp", "alt": "ALX Project Nexus user account lifecycle", "caption": "User account lifecycle." },
+      { "src": "/img/projects/alx_nexus/vendor_design.webp", "alt": "ALX Project Nexus vendor lifecycle", "caption": "Vendor lifecycle." },
+      { "src": "/img/projects/alx_nexus/BankAccount.webp", "alt": "ALX Project Nexus bank info lifecycle", "caption": "Bank info lifecycle." }
     ]
   }
 }

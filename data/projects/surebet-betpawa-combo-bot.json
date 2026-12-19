@@ -92,12 +92,12 @@
   ],
   "gallery": [
     {
-      "src": "/img/projects/surebet-betpawa/bot_browser.jpg",
+      "src": "/img/projects/surebet-betpawa/bot_browser.webp",
       "alt": "Playwright opens the signed-in BetPawa dashboard to capture the live session.",
       "caption": "Playwright opens the signed-in BetPawa dashboard to capture the live session."
     },
     {
-      "src": "/img/projects/surebet-betpawa/log.jpg",
+      "src": "/img/projects/surebet-betpawa/log.webp",
       "alt": "Betslips are verified so only bets that meet all conditions are placed.",
       "caption": "Betslips are verified so only bets that meet all conditions are placed."
     }

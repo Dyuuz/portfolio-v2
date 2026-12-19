@@ -92,12 +92,12 @@
   ],
   "gallery": [
     {
-      "src": "/img/projects/odds-api/audit-sheet.png",
+      "src": "/img/projects/odds-api/audit-sheet.webp",
       "alt": "Every arbitrage opportunity logged to Google Sheets.",
       "caption": "Every arbitrage opportunity logged to Google Sheets."
     },
     {
-      "src": "/img/projects/odds-api/log.png",
+      "src": "/img/projects/odds-api/log.webp",
       "alt": "Live odds streaming logs with arbitrage being flagged.",
       "caption": "Live odds streaming logs with arbitrage being flagged."
     }
