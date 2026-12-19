@@ -256,7 +256,6 @@ body.lb-open { overflow: hidden; }
   .dx-benefits { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 720px) {
-  .dx-hero .pa-facts { display: none; }
   .dx-results { grid-template-columns: 1fr 1fr; }
   .dx-results li { padding: 1.2rem; }
   .dx-flow, .dx-benefits, .dx-decisions { grid-template-columns: 1fr; }
