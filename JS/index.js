@@ -17,7 +17,7 @@
   });
 
   /*  Typed role line  */
-  var phrases = ['Backend Engineer', 'Automation Engineer', 'FullStack Engineer', 'API Systems Engineer', 'Systems Architect', 'Pipeline Builder'];
+  var phrases = ['Backend Engineer', 'Automation Engineer', 'FullStack Engineer', 'API Systems Engineer', 'Real-Time Systems Engineer', 'Pipeline Builder'];
   var typedEl = $('#typed-text');
   if (typedEl) {
     if (reduceMotion) {
