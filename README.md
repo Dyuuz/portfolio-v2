@@ -1,12 +1,12 @@
 # Hi, I'm **Lekan Oyesunle** 👋  
 
-Backend & Data Engineer focused on building scalable, service-oriented systems and real-time data workflows.
+Backend Engineer focused on building scalable, service-oriented systems and real-time data workflows.
 
 I design production-grade backend architectures with clean separation of concerns, optimized relational data models, transactional integrity, and reliability-driven automation.
 
 ⚙️ Backend Systems Architecture  
 🌐 Full-Stack Web Engineering  
-📡 Real-Time Data Engineering  
+📡 Real-Time Data Pipelines  
 🧠 Event-Driven & Automation Workflows  
 🐳 Dockerized Deployments with CI/CD  
 🗄️ PostgreSQL Performance Optimization  
@@ -21,7 +21,7 @@ End-to-end web platforms combining scalable backend systems with modern frontend
 
 ## 🧠 Professional Experience
 
-### Backend & Data Engineer (Freelance Contract)  
+### Backend Engineer (Freelance Contract)  
 Built and deployed scalable backend systems with:
 
 - Advanced ORM & SQL optimization  
@@ -62,7 +62,7 @@ Reduced administrative workload by **60%**.
 ---
 
 ### 📈 BlockSigma — Real-Time ML Forecasting System  
-Integrated data engineering pipelines with automated prediction workflows using FastAPI.
+Integrated data pipelines with automated prediction workflows using FastAPI.
 
 ---
 
@@ -83,7 +83,7 @@ Django-based content platform with PostgreSQL and CKEditor5 for dynamic article 
 **Languages:** Python, JavaScript, SQL  
 **Frameworks:** Django, FastAPI  
 **Architecture:** System Design, Microservices, Layered Architecture, Caching, Event-Driven Systems  
-**Data Engineering:** Real-Time Pipelines, API Aggregation, ML Workflow Integration  
+**Data Pipelines:** Real-Time Pipelines, API Aggregation, ML Workflow Integration  
 **Databases:** PostgreSQL, Relational Data Modeling, Query Optimization  
 **DevOps:** Docker, CI/CD (GitHub Actions), AWS EC2  
 **Automation:** Event-Driven & Scheduled Automation, Selenium, Playwright  
