@@ -20,7 +20,7 @@ export const chips = (list = [], cls = 'chips--accent') =>
 export const CATEGORIES = {
   app:     { label: 'Full-Stack Applications', param: 'fullstack' },
   backend: { label: 'Backend Services',        param: 'backend' },
-  data:    { label: 'Data Engineering',        param: 'data' },
+  data:    { label: 'Data Pipelines & Automation', param: 'data' },
 };
 
 /** Primary link buttons (live site, GitHub, API docs ...). */
